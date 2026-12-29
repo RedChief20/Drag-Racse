@@ -359,18 +359,65 @@ function drawWheel(ctx,x,y,r,style=0){const rim=activeBuild().rimStyle||0;ctx.fi
 const carSprites={},paintedSprites={};[['civic-stock','./civic-stock.png'],['civic-lowered','./civic-lowered.png'],['civic-drag','./civic-drag.png']].forEach(([k,src])=>{const im=new Image();im.onload=()=>{if(typeof drawGarage==='function'){drawGarage();drawTrack();drawTune();previewParts('Appearance');if(k==='civic-stock'&&$('dealer').classList.contains('active'))renderCatalog()}};im.src=src;carSprites[k]=im;});
 function paintedSprite(key,paint){const base=carSprites[key];if(!base||!base.complete||!base.naturalWidth)return base;const color=paint||'#8d55d9',cacheKey=key+'|'+color;if(paintedSprites[cacheKey])return paintedSprites[cacheKey];const cv=document.createElement('canvas'),cx=cv.getContext('2d',{willReadFrequently:true});cv.width=base.naturalWidth;cv.height=base.naturalHeight;cx.drawImage(base,0,0);if(color.toLowerCase()!=='#8d55d9'){const im=cx.getImageData(0,0,cv.width,cv.height),d=im.data;const hex=color.replace('#','');const tr=parseInt(hex.slice(0,2),16),tg=parseInt(hex.slice(2,4),16),tb=parseInt(hex.slice(4,6),16);for(let i=0;i<d.length;i+=4){const r=d[i],g=d[i+1],b=d[i+2];if(d[i+3]>30&&r>18&&b>r*1.08&&b>g*1.28&&r>g*1.2){const lum=(r*.30+g*.59+b*.11)/100;const f=Math.max(.35,Math.min(1.65,lum));d[i]=Math.min(255,tr*f);d[i+1]=Math.min(255,tg*f);d[i+2]=Math.min(255,tb*f)}}cx.putImageData(im,0,0)}paintedSprites[cacheKey]=cv;return cv}
 function spriteFor(model){if(model?.id===0){const b=activeBuild();return Number(b.bodykit)===3?'civic-drag':(Number(b.bodykit)||b.stance)?'civic-lowered':'civic-stock'}return null}
-function drawCivicWing(ctx,level){
- const rect=(x,y,w,h,c)=>{ctx.fillStyle=c;ctx.fillRect(x,y,w,h)};
- const black='#0b0c14';
- if(Number(level)===1){
-  rect(4,26,10,6,black);rect(8,29,30,4,black);rect(5,26,10,1,'#85899c')
- }else if(Number(level)===2){
-  for(const x of [13,31]){
-   rect(x,13,4,19,black);rect(x+1,15,1,14,'#9396aa');rect(x-2,29,9,3,black)
-  }
-  rect(-3,9,49,5,black);rect(-2,9,47,1,'#afb7c7');
-  rect(-4,7,10,11,black);rect(-3,8,7,2,'#ee5350');rect(42,8,4,8,black)
+// Rear mounting points measured at half sprite resolution, indexed by car ID.
+// Optional third coordinate trims a baked-in wing up to this x. Negative x marks roof mounts.
+const mounts=[
+ null,[-49,7],null,[24,33,51],[23,33,45],[22,31],[22,32,49],[24,31,44],[22,26],[20,33,38],
+ [25,33],null,[26,30,39],[25,32,54],[24,32,52],[25,34,44],[24,33,32],[22,32,35],[24,30],[-55,12],
+ [22,32,45],[25,30,59],null,[26,34,36],[23,31,55],[23,31,51],[24,31,48],[29,30], [28,33,49],[24,31,50],
+ [23,32,43],[25,33,48],[22,37],[23,35],[26,37],[-59,6], [24,30],[23,30,37],[-51,8],[30,42],
+ [24,36,58],[25,38,51],[24,35,48],[24,37,56],[24,35,57],[25,32,57],[23,31,58],[22,37,43],[24,36,56],[-56,11],
+ [-51,12],[22,32,31],[-55,11],[-53,5],[22,33,35],[-39,6],[20,37,41],[22,33,44],[22,32,30],[23,33],
+ [22,36],[23,34],[24,34],[22,33],[24,32],[22,35,51],[21,35],[23,32],[-50,9],[24,34],
+ [-56,11],[-49,6],[-52,8],[-59,9],[-58,11],[-57,6],[-49,9],[-45,11],[22,34,36],[-52,11],
+ [22,34,43],[-57,11],[-54,9],[24,34,55],[23,32,35],[23,33,52],[22,30,39],[20,24],[19,24],[20,29,30],
+ [22,33,34],[31,41,61],[24,39,51],[24,40,55],[24,32],[23,26],[23,23],[21,23],[22,27],[21,30]
+];
+function drawSpoiler(g,level,paint,x,y,unit,roof=false){
+ if(!level)return;
+ g.save();g.translate(x,y);g.scale(unit,unit);
+ const ink='#0b0d19',light=tint(paint,55);
+ function shape(color,...points){
+  g.fillStyle=color;g.beginPath();g.moveTo(points[0],points[1]);
+  for(let i=2;i<points.length;i+=2)g.lineTo(points[i],points[i+1]);
+  g.closePath();g.fill()
  }
+ if(roof)g.translate(-10,0);
+ if(Number(level)===1){
+  shape(ink,-18,-8,-10,-8,8,-3,20,-2,18,3,-13,3);
+  shape(paint,-15,-6,-10,-6,9,-1,16,1,-12,1);
+  shape(light,-15,-7,-10,-7,8,-2,-11,-5)
+ }else{
+  const top=roof?-8:-26;
+  for(const a of (roof?[6,14]:[-7,6])){
+   shape(ink,a-6,top+2,a-2,top+2,a+3,1,a+5,3,a-2,3);
+   shape('#788397',a-5,top+4,a-4,top+4,a+1,-1,a,-1)
+  }
+  g.translate(0,top);
+  shape(ink,-23,-2,17,0,20,4,-21,4);
+  shape('#929db1',-21,-1,16,1,16,2,-21,1);
+  shape(ink,-24,-4,-14,-3,-12,5,-21,6);
+  shape(paint,-22,-2,-16,-1,-15,3,-20,4);
+  shape(light,-22,-2,-16,-1,-16,0,-22,-1)
+ }
+ g.restore()
+}
+function drawBody(g,cv,level,paint,x,y,unit,cut,roof=false,overhang=false){
+ if(level&&cut){
+  g.save();g.beginPath();g.rect(0,0,cv.width,cv.height);
+  g.moveTo(0,0);g.lineTo(cut,0);
+  if(overhang){g.lineTo(140,0);g.lineTo(140,16);g.lineTo(86,49)}
+  g.lineTo(cut,y-3*unit);
+  g.lineTo(cut-9*unit,y);g.lineTo(0,y);g.closePath();g.clip('evenodd');g.drawImage(cv,0,0);g.restore()
+  // Continue the deck outline across the area formerly under the factory wing.
+  const start=x-6*unit, end=cut+unit;
+  g.beginPath();g.moveTo(start,y);g.lineTo(cut-10*unit,y);
+  g.lineTo(end,y-3*unit);g.lineTo(end,y+unit);g.lineTo(start,y+unit);
+  g.fillStyle=paint;g.fill();
+  g.beginPath();g.moveTo(start,y);g.lineTo(cut-10*unit,y);g.lineTo(end,y-3*unit);
+  g.lineWidth=1.5*unit;g.strokeStyle='#141423';g.stroke()
+ }else g.drawImage(cv,0,0);
+ drawSpoiler(g,level,paint,x,y,unit,roof)
 }
 // Source-space bounds, wheel centres and deck anchors for the three painted cars.
 const art61={
@@ -415,20 +462,10 @@ function drawDetailed(g,x,y,s,id,b){
  g.save();g.imageSmoothingEnabled=true;g.imageSmoothingQuality='medium';
  g.translate(x+s*(350-a.w*k)/2,y+124*s);g.scale(s*k,s*k);g.translate(-a.left,-a.bottom);
  g.save();g.translate(0,a.bottom);g.scale(1,1-drop/cv.height);g.translate(0,-a.bottom);
- if(b.spoilerLevel){
-  g.save();g.beginPath();g.rect(a.left,a.top,a.w,cv.height);
-  if(id===2)g.rect(166,843,120,56);
-  else g.rect(a.left,a.top,a.cut-a.left,a.deck-a.top);
-  g.clip('evenodd');g.drawImage(cv,a.left,a.top);g.restore();
-  const sx=id===2?286:121,sy=id===2?875:a.deck;
-  g.fillStyle='#141727';
-  if(b.spoilerLevel===2){
-   const h=id===2?29:79;
-   for(const dx of [-13,25])g.fillRect(sx+dx,sy-h,10,h+10);
-   g.fillRect(sx-65,sy-h,128,14);g.fillRect(sx-66,sy-h-4,23,29);
-   g.fillStyle='#80879a';g.fillRect(sx-62,sy-h,120,3);
-  }else{g.fillRect(sx-32,sy-13,74,19);g.fillStyle=paint;g.fillRect(sx-30,sy-12,70,6)}
- }else g.drawImage(cv,a.left,a.top);
+ g.save();g.translate(a.left,a.top);
+ if(id===2)drawBody(g,cv,b.spoilerLevel,paint,210,30,3,0,true);
+ else drawBody(g,cv,b.spoilerLevel,paint,82,a.deck-a.top,3,id===11?184:a.cut-a.left);
+ g.restore();
  const base=a.bottom-34;
  if(b.bodykit){
   const rear=a.wheels[0],front=a.wheels[1];
@@ -514,7 +551,8 @@ function render62(g,x,y,s,c,b,paint){
  g.save();g.translate(x+s*(350-w*k)/2,y+124*s);g.scale(s*k,s*k);g.translate(0,-h);
  g.imageSmoothingEnabled=true;
  g.save();g.translate(0,drop);g.scale(1,1-drop/h);
- g.drawImage(cv,0,0);
+ const [mx,my,cut]=mounts[c.id];
+ drawBody(g,cv,b.spoilerLevel,paint,2*Math.abs(mx),2*my,2,2*(cut||0),mx<0,c.id===80);
  const box=(x,y,w,h,color)=>{g.fillStyle=color;g.fillRect(x,y,w,h)};
  if(b.bodykit){
   box(a+r,h-24,f-a-2*r,12,tint(paint,-50));
@@ -526,14 +564,6 @@ function render62(g,x,y,s,c,b,paint){
    g.lineWidth=2;g.strokeStyle=tint(paint,30);g.stroke()
   }
   if(b.bodykit===3){box(-3,h-29,a-r,11,'#181928');box(f+r,h-14,w-f-r+4,6,'#161622')}
- }
- if(b.spoilerLevel){
-  const hatch=/[hw]/.test(profiles[c.id][8]),sx=hatch?w*.16:w*.084;
-  const sy=hatch?17:deck-t;
-  const lift=b.spoilerLevel===2?(hatch?25:62):14;
-  for(const dx of [-13,17])box(sx+dx,sy-lift,6,lift+8,'#171926');
-  box(sx-43,sy-lift,82,9,'#0c0c18');box(sx-43,sy-lift,80,2,tint(paint,45));
-  box(sx-43,sy-lift-3,13,16,'#10121c')
  }
  if(b.hoodStyle){
   box(f-55,h*.35,52,12,tint(paint,-32));box(f-54,h*.35,50,3,tint(paint,46));
@@ -560,8 +590,8 @@ function drawCar(ctx,x,y,s,color,model){
  const drop=(custom.stance||0)*4;
  const spriteKey=model.id===0&&!ctx.canvas.id.startsWith("preview-")?spriteFor(model):model.id===0?"civic-stock":null,baseSprite=spriteKey&&carSprites[spriteKey],sprite=baseSprite&&model&&model.id===0?paintedSprite(spriteKey,color):baseSprite;
  if(sprite&&sprite.complete!==false&&sprite.width||sprite&&sprite.naturalWidth){const sw=sprite.naturalWidth||sprite.width,sh0=sprite.naturalHeight||sprite.height;ctx.save();ctx.translate(x,y);ctx.scale(s,s);ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='medium';const sh=350*sh0/sw;ctx.translate(0,drop);ctx.scale(1,1-drop/sh);
- if(['civic-stock','civic-lowered','civic-drag'].includes(spriteKey))drawCivicWing(ctx,custom.spoilerLevel);
  ctx.drawImage(sprite,0,0,350,sh);
+ drawSpoiler(ctx,custom.spoilerLevel,color,21,32,1);
  if(spriteKey.startsWith('civic-')&&spriteKey!=='civic-hatch'){
   if(custom.bodykit===2){
    ctx.strokeStyle=tint(color,38);ctx.lineWidth=4;
