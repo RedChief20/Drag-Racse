@@ -10,3 +10,7 @@ A 6.3 után a bbef3c0 és e61db55 javította a Ducktail és GT szárnyakat és a
 ## Tuningáruház és tornák
 
 Elkészült a három kategóriás kosár és a négy meglévő táv mellé három kieséses kupa. A körök és trófeák a játékmentésben maradnak. A tests/cups.cjs Playwright és Chromium mellett a projekt gyökeréből futtatható a node tests/cups.cjs paranccsal. 390 px szélességen sikerült a vásárlás, újratöltés, négy sima táv, kiesés és három kupagyőzelem gyorsított tesztje. A döntőkhöz fejlesztett tesztautót használtunk. Következő feladat a nehézség és az érintős kezelés ellenőrzése valós időben.
+
+## Fekvő mobilnézet
+
+Álló telefonon forgatási útmutató, fekvő nézetben rögzített menü és teljes képernyő gomb. Álló helyzetbe fordításkor a folyamatban lévő futam visszaáll a rajthoz. Chromium érintésemulációval 568×320, 667×375 és 844×390 méreten ellenőrizve (node tests/landscape.cjs), a tests/cups.cjs is sikerült. Következő ellenőrzés a fizikai telefonok biztonsági margója és az iOS főképernyős indítás.

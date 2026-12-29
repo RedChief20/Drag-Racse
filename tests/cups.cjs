@@ -12,7 +12,7 @@ await p.route('**/index.html',r=>r.fulfill({contentType:'text/html',body:fs.read
  if(running)throw Error('timeout');return [meters,$('raceStatus').textContent,state.money]
  }};render();resetRace();
 if(`)}))
-await p.setViewportSize({width:390,height:844})
+await p.setViewportSize({width:844,height:390})
 await p.goto('http://127.0.0.1:8765/index.html')
 const click=s=>p.click(s),mode=i=>click('#modes button:nth-child('+(i+1)+')'),run=win=>p.evaluate(w=>api.run(w),win)
 await click('[data-tab=tune]');await click('#ecu + div button:nth-child(2)');await click('#categories button:nth-child(2)');await click('#turbo + div button:nth-child(2)');console.log(await p.innerText('#cart'))
@@ -32,6 +32,6 @@ for(let i of [1,2,3]){
  assert.equal(await p.evaluate(i=>api.state.trophies[i],i),1)
 }
 await mode(0);assert(!await p.isDisabled('#distance'));assert(!errors.length)
-assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth),390)
+assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth),844)
 }finally{await b.close()}
 })()

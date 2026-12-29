@@ -1,0 +1,23 @@
+const {chromium}=require('playwright'),fs=require('fs'),assert=require('assert');
+(async()=>{
+let b=await chromium.launch({executablePath:process.env.CHROMIUM || '/usr/bin/chromium'});
+try{
+let p=await b.newPage({hasTouch:true,isMobile:true,serviceWorkers:'block'}),errors=[];
+await p.route('**/*',r=>!r.request().url().startsWith('http://127.')?r.abort():r.fulfill({path:'.'+new URL(r.request().url()).pathname}));p.setDefaultTimeout(5000)
+p.on('pageerror',e=>{errors.push(e);console.log(e.message)});
+await p.setViewportSize({width:390,height:844});await p.goto('http://127.0.0.1:8765/index.html')
+assert(await p.isVisible('#rotate'))
+for(let [width,height] of [[844,390],[568,320],[667,375]]){
+await p.setViewportSize({width,height});await p.waitForTimeout(150)
+assert(await p.isVisible('#expand'));await p.tap('[data-tab=garage]');await p.screenshot({path:'/tmp/g'+width+'.png'})
+await p.tap('[data-tab=race]');await p.tap('#modes button:last-child')
+assert(await p.isVisible('#expand'));assert(await p.evaluate(()=>document.querySelector('#gas').getBoundingClientRect().bottom<=innerHeight))
+await p.screenshot({path:'/tmp/r'+width+'.png'})
+console.log(width,await p.evaluate(()=>['.wrap','#race','#raceOptions','.tabs','#garage'].map(s=>{let e=document.querySelector(s);return [s,e.scrollWidth-e.clientWidth,e.scrollHeight-e.clientHeight]})))
+}
+await p.tap('#startRace');await p.waitForTimeout(2500);await p.screenshot({path:'/tmp/busy.png'})
+await p.setViewportSize({width:375,height:667});await p.waitForTimeout(200);assert(await p.isVisible('#rotate'))
+await p.setViewportSize({width:667,height:375});await p.waitForTimeout(200);assert(await p.isEnabled('#startRace'))
+await p.tap('#expand');await p.waitForTimeout(150);assert(await p.evaluate(()=>!!document.fullscreenElement));await p.tap('#expand');assert(!errors.length)
+}finally{await b.close()}
+})()
