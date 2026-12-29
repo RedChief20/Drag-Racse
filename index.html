@@ -2,7 +2,7 @@
 <html lang="hu">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<meta name="theme-color" content="#101018"><title>Drag Racse 5.8 – Pixel art garage</title>
+<meta name="theme-color" content="#101018"><title>Drag Racse 5.9 – Pixel art garage</title>
 <link rel="manifest" href="./manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Drag Racse"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="apple-touch-icon" href="./icon-192.png">
 <style>
 :root{--bg:#0b0c12;--panel:#171923;--panel2:#202331;--line:#393b4b;--purple:#a879ff;--gold:#ffbf58;--green:#62e6a1;--muted:#a5a8b8;--red:#ff6677}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#39304f 0,#171722 35%,#090a0f 78%);color:#f6f3ff;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh;padding-bottom:env(safe-area-inset-bottom)}button,select{font:inherit;color:inherit}button{border:1px solid #56516d;background:linear-gradient(#383548,#262536);border-radius:10px;padding:11px 13px;font-weight:850;box-shadow:0 3px 0 #09090d;touch-action:manipulation;cursor:pointer}button:active{transform:translateY(2px);box-shadow:0 1px 0 #09090d}button:disabled{opacity:.42;cursor:not-allowed}.primary{background:linear-gradient(135deg,#a16aff,#7041d4);border:0}.good{background:linear-gradient(135deg,#169a62,#08633f);border-color:#45d899}.danger{background:linear-gradient(135deg,#b54457,#762737)}select{width:100%;background:#10121c;border:1px solid #49465b;border-radius:9px;padding:10px;min-width:0}.top{max-width:900px;margin:auto;padding:17px 14px 8px;display:flex;justify-content:space-between;align-items:center;gap:12px}.brand{font-weight:1000;font-size:26px;letter-spacing:2px}.brand span{color:var(--purple)}.version{font-size:10px;color:#d4c2ff;border:1px solid #625080;padding:5px 8px;border-radius:20px;white-space:nowrap}.wrap{max-width:900px;margin:auto;padding:0 12px 30px}.wallet{display:flex;gap:8px;align-items:center;background:#171824;border:1px solid var(--line);border-radius:12px;padding:10px 13px;font-weight:900}.wallet b{color:var(--gold)}.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:12px 0}.tab{font-size:12px;padding:12px 4px;color:#c9c5d8}.tab.active{background:linear-gradient(135deg,#9b68f4,#5d39a9);border-color:#b69aff;color:white}.screen{display:none}.screen.active{display:block}.panel{background:linear-gradient(145deg,#222433f2,#141620f5);border:1px solid #3c3d50;border-radius:16px;padding:14px;margin:10px 0;box-shadow:0 12px 28px #0005,inset 0 1px #ffffff0a}.row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.muted{color:var(--muted);font-size:12px;line-height:1.45}.eyebrow{font-size:10px;letter-spacing:1.5px;color:#b9a6df;text-transform:uppercase}.carname{font-size:21px;font-weight:950;margin-top:3px}.chip{font-size:10px;border-radius:20px;background:#302442;color:#e3d3ff;padding:5px 9px}.art{width:100%;height:auto;display:block;background:#10131c;border:1px solid #3d3c50;border-radius:12px;image-rendering:pixelated}.specs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}.spec{background:#10121b;border:1px solid #343647;border-radius:10px;padding:9px;text-align:center}.spec strong{display:block;font-size:17px}.spec span{font-size:10px;color:var(--muted)}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:9px}.field label{display:block;color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:1px;margin:0 0 5px}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.actions button{flex:1}.racehud{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.racehud .spec strong{font-variant-numeric:tabular-nums}.track{background:#0d1018;border:1px solid #38394a;border-radius:12px;overflow:hidden}.track canvas{width:100%;height:auto;display:block;image-rendering:pixelated}.lights{display:flex;gap:7px}.light{width:13px;height:13px;border-radius:50%;background:#444451}.light.on{background:#ffc65c;box-shadow:0 0 12px #ffc65c}.light.go{background:#4de89a;box-shadow:0 0 14px #4de89a}.pedals{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:8px;margin-top:10px}.pedals button{min-height:65px;font-size:14px}.gas{background:linear-gradient(145deg,#15965e,#075b39)}.shift{background:linear-gradient(145deg,#774bd3,#452584)}.brake{background:linear-gradient(145deg,#b34455,#762536)}.nitro{background:linear-gradient(145deg,#167da1,#10415d);border-color:#58d7ff}.nitro:active{filter:brightness(1.25)}.progress{height:9px;background:#080a10;border-radius:20px;overflow:hidden;margin-top:8px}.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,#8c5bea,#5ce4a0)}.carlist{display:grid;grid-template-columns:1fr 1fr;gap:8px}.carcard{background:#10121b;border:1px solid #36384a;border-radius:11px;padding:10px}.carcard strong{display:block;font-size:13px}.carcard small{color:var(--muted)}.notice{padding:10px;border:1px solid #4a3e65;background:#211c30;border-radius:10px;font-size:12px;color:#d6c9f3;margin-top:10px}.footer{text-align:center;color:#77798a;font-size:10px;padding:14px}@media(min-width:650px){.garagecols{display:grid;grid-template-columns:1.25fr .75fr;gap:10px}.garagecols .panel{margin:10px 0}}@media(max-width:390px){.brand{font-size:22px}.tab{font-size:10px}.carname{font-size:18px}.specs{gap:5px}.spec{padding:7px 4px}}
@@ -33,9 +33,16 @@ button,select{touch-action:manipulation;min-height:44px}
 .order output{font:bold 14px monospace;text-align:center;padding:5px}
 .order button{font-size:clamp(10px,2.7vw,14px);padding:5px;min-width:0}
 #fitCanvas{max-width:520px;justify-self:center}
+</style><style>
+.catalog-preview{cursor:zoom-in}
+#viewer{width:min(92vw,760px);box-sizing:border-box;background:#151f22;color:#eef8fc;border:2px solid #68dfce;padding:14px}
+#viewer::backdrop{background:#040916dc}
+#viewer canvas{width:100%;image-rendering:pixelated;margin:10px 0}
+#viewer .row{margin-top:12px}
+#viewer button{flex:1}
 </style></head>
 <body>
-<header class="top"><div class="brand">DRAG <span>RACSE</span></div><div class="version">5.8 • PIXEL DRAG / PARTS SHOP</div></header>
+<header class="top"><div class="brand">DRAG <span>RACSE</span></div><div class="version">5.9 • PIXEL DRAG / PARTS SHOP</div></header>
 <main class="wrap">
 <div class="row"><div class="muted">A saját garázsod • 100 autó • Kezdőautó: Civic EK4 VTi</div><div class="wallet">CREDIT <b id="money">2 500 ₡</b></div></div>
 <nav class="tabs"><button class="tab active" data-tab="garage">GARÁZS</button><button class="tab" data-tab="race">VERSENY</button><button class="tab" data-tab="tune">DYNO / TUNING</button><button class="tab" data-tab="dealer">AUTÓKERESKEDÉS</button></nav>
@@ -58,62 +65,245 @@ button,select{touch-action:manipulation;min-height:44px}
 </div><div class="row" style="margin-top:12px"><span class="muted">A fényezés színenként 250 ₡. A saját színeidre ingyen visszaválthatsz.</span><div class="order"><canvas class="art" id="fitCanvas" width="420" height="155" aria-label="Külső előnézete"></canvas><output id="noteAppearance" aria-live="polite"></output><button id="undoAppearance">VISSZAÁLLÍTÁS</button><button class="primary" id="applyAppearance">KÜLSŐ ELEMEK MEGVÉTELE</button></div></div>
 </div></section>
 <section id="dealer" class="screen"><div class="panel"><div class="eyebrow">100 modellből álló kínálat</div><div class="carname">Autókereskedés</div><p class="muted">A teljesítmény- és árértékek játékegyensúlyhoz készültek; nem minden adat gyári specifikáció. A kezdő Civic ingyenes, a többi autó megvásárolható.</p><div class="catalog-tools"><input id="carSearch" placeholder="Keresés márka vagy modell szerint" style="min-width:0;width:100%;background:#10121c;color:white;border:1px solid #49465b;border-radius:9px;padding:10px"><select id="carFilter"><option value="all">Minden kategória</option><option value="owned">Saját autók</option><option value="available">Megvásárolható</option><option value="FWD">Elsőkerék-hajtás</option><option value="RWD">Hátsókerék-hajtás</option><option value="AWD">Összkerékhajtás</option></select></div><div class="catalog-count" id="catalogCount">100 modell</div><div class="catalog" id="catalog"></div><div class="notice" id="dealerMessage">A Civic EK4 a garázsodban vár.</div></div></section>
-<div class="footer">DRAG RACSE 5.8 • PIXEL DRAG PROJECT • MOBILE WEB</div>
+<div class="footer">DRAG RACSE 5.9 • PIXEL DRAG PROJECT • MOBILE WEB</div>
 </main>
+<dialog id="viewer" aria-labelledby="modelName"><div class="eyebrow" id="modelIndex"></div><div class="carname" id="modelName"></div><canvas width="720" height="264" id="preview-large"></canvas><div id="modelStats"></div><div class="row"><button id="prevModel" aria-label="Előző modell">◀</button><button id="closeModel">BEZÁRÁS</button><button id="nextModel" aria-label="Következő modell">▶</button></div></dialog>
 <script>
 (()=>{'use strict';
 const $=id=>document.getElementById(id);const KEY='dragRacseV53';const defaults={money:2500,hasCivic:true,active:'civic',wins:0,races:0,ecu:0,turbo:0,gearbox:0,tires:0,paint:'#8d55d9',wheel:'street',bodykit:0,rimStyle:0,spoilerLevel:0,hoodStyle:0};let state;try{let saved=localStorage.getItem(KEY);if(!saved)saved=localStorage.getItem('dragRacseV52');state={...defaults,...JSON.parse(saved||'{}')}}catch(e){state={...defaults}};state.bestTimes=state.bestTimes||{};state.ownedCars=Array.isArray(state.ownedCars)?state.ownedCars.map(String):['civic'];if(state.hasCivic&&!state.ownedCars.includes('civic')&&!state.ownedCars.includes('0'))state.ownedCars.unshift('civic');state.activeCarId=String(state.activeCarId??state.active??'civic');state.carBuilds=state.carBuilds&&typeof state.carBuilds==='object'?state.carBuilds:{};
 function blankBuild(){return {engineSwap:0,nitroLevel:0,ecu:0,turbo:0,gearbox:0,tires:0,intake:0,exhaust:0,camshaft:0,intercooler:0,fuelSystem:0,clutch:0,paint:'#8d55d9',bodykit:0,rimStyle:0,spoilerLevel:0,hoodStyle:0}}function buildFor(id){const k=String(id==='civic'?'civic':id);if(!state.carBuilds[k])state.carBuilds[k]=blankBuild();return state.carBuilds[k]}let drawingBuild=null;function activeBuild(){return drawingBuild||buildFor(String(state.activeCarId||'civic')==='0'?'civic':state.activeCarId||'civic')}
 // Migrate legacy shared upgrades to the starting Civic only.
 if(!state._buildMigration){const b=buildFor('civic');['ecu','turbo','gearbox','tires','paint','bodykit','rimStyle','spoilerLevel','hoodStyle'].forEach(k=>{if(state[k]!==undefined)b[k]=state[k]});state._buildMigration=true;}
-const CARS=[{"id":0,"name":"Honda Civic EK4 VTi","year":1998,"engine":"B16A2","hp":160,"torque":150,"drive":"FWD","price":0,"body":"sedan","make":"Honda"},{"id":1,"name":"Honda Civic EG6 SiR","year":1996,"engine":"NA I4/I6/V6","hp":183,"torque":167,"drive":"RWD","price":7000,"body":"coupe","make":"Honda"},{"id":2,"name":"Honda Civic EK9 Type R","year":2007,"engine":"NA I4/I6/V6","hp":230,"torque":239,"drive":"AWD","price":8500,"body":"sedan","make":"Honda"},{"id":3,"name":"Honda Integra DC2 Type R","year":2018,"engine":"NA I4/I6/V6","hp":277,"torque":324,"drive":"FWD","price":10000,"body":"sport","make":"Honda"},{"id":4,"name":"Honda Integra DC5 Type R","year":1984,"engine":"NA I4/I6/V6","hp":324,"torque":275,"drive":"RWD","price":11500,"body":"muscle","make":"Honda"},{"id":5,"name":"Honda S2000 AP1","year":1995,"engine":"NA I4/I6/V6","hp":371,"torque":364,"drive":"AWD","price":13000,"body":"hatch","make":"Honda"},{"id":6,"name":"Honda NSX NA1","year":2006,"engine":"NA I4/I6/V6","hp":418,"torque":464,"drive":"FWD","price":14500,"body":"coupe","make":"Honda"},{"id":7,"name":"Honda Prelude Type S","year":2017,"engine":"NA I4/I6/V6","hp":465,"torque":367,"drive":"RWD","price":13400,"body":"sedan","make":"Honda"},{"id":8,"name":"Honda CRX SiR","year":1983,"engine":"NA I4/I6/V6","hp":512,"torque":471,"drive":"AWD","price":14900,"body":"sport","make":"Honda"},{"id":9,"name":"Honda Accord Euro R","year":1994,"engine":"NA I4/I6/V6","hp":119,"torque":125,"drive":"FWD","price":5800,"body":"muscle","make":"Honda"},{"id":10,"name":"Toyota AE86 Trueno","year":2005,"engine":"NA I4/I6/V6","hp":166,"torque":196,"drive":"RWD","price":7300,"body":"hatch","make":"Toyota"},{"id":11,"name":"Toyota Supra MK4 RZ","year":2016,"engine":"NA I4/I6/V6","hp":213,"torque":183,"drive":"AWD","price":8800,"body":"coupe","make":"Toyota"},{"id":12,"name":"Toyota Supra MK5","year":1982,"engine":"NA I4/I6/V6","hp":260,"torque":257,"drive":"FWD","price":10300,"body":"sedan","make":"Toyota"},{"id":13,"name":"Toyota MR2 SW20 Turbo","year":1993,"engine":"Turbo I4/I6/V6","hp":307,"torque":344,"drive":"RWD","price":11800,"body":"sport","make":"Toyota"},{"id":14,"name":"Toyota Celica GT-Four","year":2004,"engine":"NA I4/I6/V6","hp":354,"torque":283,"drive":"AWD","price":10700,"body":"muscle","make":"Toyota"},{"id":15,"name":"Toyota Corolla Levin","year":2015,"engine":"NA I4/I6/V6","hp":401,"torque":373,"drive":"FWD","price":12200,"body":"hatch","make":"Toyota"},{"id":16,"name":"Toyota Chaser JZX100","year":1981,"engine":"NA I4/I6/V6","hp":448,"torque":475,"drive":"RWD","price":13700,"body":"coupe","make":"Toyota"},{"id":17,"name":"Toyota Mark II Tourer V","year":1992,"engine":"NA I4/I6/V6","hp":495,"torque":589,"drive":"AWD","price":15200,"body":"sedan","make":"Toyota"},{"id":18,"name":"Toyota Altezza RS200","year":2003,"engine":"Turbo I4/I6/V6","hp":542,"torque":472,"drive":"FWD","price":16700,"body":"sport","make":"Toyota"},{"id":19,"name":"Toyota GR Yaris","year":2014,"engine":"NA I4/I6/V6","hp":149,"torque":149,"drive":"RWD","price":7700,"body":"muscle","make":"Toyota"},{"id":20,"name":"Nissan Skyline R32 GT-R","year":1980,"engine":"Turbo I4/I6/V6","hp":316,"torque":357,"drive":"AWD","price":12000,"body":"hatch","make":"Nissan"},{"id":21,"name":"Nissan Skyline R33 GT-R","year":1991,"engine":"Turbo I4/I6/V6","hp":363,"torque":294,"drive":"FWD","price":10900,"body":"coupe","make":"Nissan"},{"id":22,"name":"Nissan Skyline R34 GT-R","year":2002,"engine":"Turbo I4/I6/V6","hp":410,"torque":385,"drive":"RWD","price":12400,"body":"sedan","make":"Nissan"},{"id":23,"name":"Nissan Silvia S13","year":2013,"engine":"NA I4/I6/V6","hp":337,"torque":361,"drive":"AWD","price":11000,"body":"sport","make":"Nissan"},{"id":24,"name":"Nissan Silvia S14","year":2024,"engine":"NA I4/I6/V6","hp":384,"torque":461,"drive":"FWD","price":12500,"body":"muscle","make":"Nissan"},{"id":25,"name":"Nissan Silvia S15","year":1990,"engine":"NA I4/I6/V6","hp":431,"torque":379,"drive":"RWD","price":14000,"body":"hatch","make":"Nissan"},{"id":26,"name":"Nissan 180SX Type X","year":2001,"engine":"NA I4/I6/V6","hp":478,"torque":483,"drive":"AWD","price":15500,"body":"coupe","make":"Nissan"},{"id":27,"name":"Nissan 350Z","year":2012,"engine":"NA I4/I6/V6","hp":525,"torque":599,"drive":"FWD","price":17000,"body":"sedan","make":"Nissan"},{"id":28,"name":"Nissan 370Z Nismo","year":2023,"engine":"NA I4/I6/V6","hp":132,"torque":108,"drive":"RWD","price":5400,"body":"sport","make":"Nissan"},{"id":29,"name":"Nissan GT-R R35","year":1989,"engine":"Turbo I4/I6/V6","hp":299,"torque":284,"drive":"AWD","price":9800,"body":"muscle","make":"Nissan"},{"id":30,"name":"Mazda RX-7 FC Turbo","year":2000,"engine":"Turbo I4/I6/V6","hp":226,"torque":244,"drive":"FWD","price":8400,"body":"hatch","make":"Mazda"},{"id":31,"name":"Mazda RX-7 FD","year":2011,"engine":"Rotary","hp":273,"torque":330,"drive":"RWD","price":9900,"body":"coupe","make":"Mazda"},{"id":32,"name":"Mazda MX-5 NA","year":2022,"engine":"NA I4/I6/V6","hp":320,"torque":285,"drive":"AWD","price":11400,"body":"sedan","make":"Mazda"},{"id":33,"name":"Mazda MX-5 NB","year":1988,"engine":"NA I4/I6/V6","hp":367,"torque":374,"drive":"FWD","price":12900,"body":"sport","make":"Mazda"},{"id":34,"name":"Mazda MX-5 ND","year":1999,"engine":"NA I4/I6/V6","hp":414,"torque":476,"drive":"RWD","price":14400,"body":"muscle","make":"Mazda"},{"id":35,"name":"Mazda 323 GTX","year":2010,"engine":"NA I4/I6/V6","hp":461,"torque":383,"drive":"AWD","price":13300,"body":"hatch","make":"Mazda"},{"id":36,"name":"Mazda MX-3 V6","year":2021,"engine":"V6","hp":508,"torque":488,"drive":"FWD","price":14800,"body":"coupe","make":"Mazda"},{"id":37,"name":"Mazda RX-8","year":1987,"engine":"Rotary","hp":115,"torque":125,"drive":"RWD","price":5700,"body":"sedan","make":"Mazda"},{"id":38,"name":"Mazda 3 MPS","year":1998,"engine":"NA I4/I6/V6","hp":162,"torque":198,"drive":"AWD","price":7200,"body":"sport","make":"Mazda"},{"id":39,"name":"Mazda Cosmo Sport","year":2009,"engine":"Rotary","hp":209,"torque":188,"drive":"FWD","price":8700,"body":"muscle","make":"Mazda"},{"id":40,"name":"Mitsubishi Lancer Evo III","year":2020,"engine":"Turbo I4/I6/V6","hp":256,"torque":264,"drive":"RWD","price":10200,"body":"hatch","make":"Mitsubishi"},{"id":41,"name":"Mitsubishi Lancer Evo VI","year":1986,"engine":"Turbo I4/I6/V6","hp":303,"torque":351,"drive":"AWD","price":11700,"body":"coupe","make":"Mitsubishi"},{"id":42,"name":"Mitsubishi Lancer Evo VIII","year":1997,"engine":"Turbo I4/I6/V6","hp":350,"torque":294,"drive":"FWD","price":10600,"body":"sedan","make":"Mitsubishi"},{"id":43,"name":"Mitsubishi Lancer Evo IX","year":2008,"engine":"Turbo I4/I6/V6","hp":397,"torque":385,"drive":"RWD","price":12100,"body":"sport","make":"Mitsubishi"},{"id":44,"name":"Mitsubishi Lancer Evo X","year":2019,"engine":"Turbo I4/I6/V6","hp":444,"torque":488,"drive":"AWD","price":13600,"body":"muscle","make":"Mitsubishi"},{"id":45,"name":"Mitsubishi Eclipse GSX","year":1985,"engine":"NA I4/I6/V6","hp":491,"torque":383,"drive":"FWD","price":15100,"body":"hatch","make":"Mitsubishi"},{"id":46,"name":"Mitsubishi 3000GT VR-4","year":1996,"engine":"NA I4/I6/V6","hp":538,"torque":490,"drive":"RWD","price":16600,"body":"coupe","make":"Mitsubishi"},{"id":47,"name":"Mitsubishi Galant VR-4","year":2007,"engine":"NA I4/I6/V6","hp":145,"torque":151,"drive":"AWD","price":7600,"body":"sedan","make":"Mitsubishi"},{"id":48,"name":"Subaru Impreza WRX STI GC8","year":2018,"engine":"Turbo I4/I6/V6","hp":192,"torque":225,"drive":"FWD","price":9100,"body":"sport","make":"Subaru"},{"id":49,"name":"Subaru Impreza WRX STI GD","year":1984,"engine":"Turbo I4/I6/V6","hp":239,"torque":203,"drive":"RWD","price":7900,"body":"muscle","make":"Subaru"},{"id":50,"name":"Subaru Impreza WRX STI GR","year":1995,"engine":"Turbo I4/I6/V6","hp":286,"torque":280,"drive":"AWD","price":9400,"body":"hatch","make":"Subaru"},{"id":51,"name":"Subaru BRZ","year":2006,"engine":"NA I4/I6/V6","hp":333,"torque":370,"drive":"FWD","price":10900,"body":"coupe","make":"Subaru"},{"id":52,"name":"Suzuki Swift GTI","year":2017,"engine":"NA I4/I6/V6","hp":380,"torque":300,"drive":"RWD","price":12400,"body":"sedan","make":"Suzuki"},{"id":53,"name":"Suzuki Swift Sport","year":1983,"engine":"NA I4/I6/V6","hp":427,"torque":393,"drive":"AWD","price":13900,"body":"sport","make":"Suzuki"},{"id":54,"name":"Suzuki Cappuccino","year":1994,"engine":"NA I4/I6/V6","hp":474,"torque":498,"drive":"FWD","price":15500,"body":"muscle","make":"Suzuki"},{"id":55,"name":"Suzuki Alto Works","year":2005,"engine":"NA I4/I6/V6","hp":521,"torque":615,"drive":"RWD","price":17000,"body":"hatch","make":"Suzuki"},{"id":56,"name":"BMW M3 E30","year":2016,"engine":"NA I4/I6/V6","hp":128,"torque":110,"drive":"AWD","price":5300,"body":"coupe","make":"BMW"},{"id":57,"name":"BMW M3 E36","year":1982,"engine":"NA I4/I6/V6","hp":175,"torque":173,"drive":"FWD","price":6800,"body":"sedan","make":"BMW"},{"id":58,"name":"BMW M3 E46","year":1993,"engine":"NA I4/I6/V6","hp":222,"torque":249,"drive":"RWD","price":8300,"body":"sport","make":"BMW"},{"id":59,"name":"BMW M3 E92","year":2004,"engine":"NA I4/I6/V6","hp":269,"torque":215,"drive":"AWD","price":9800,"body":"muscle","make":"BMW"},{"id":60,"name":"BMW M5 E39","year":2015,"engine":"NA I4/I6/V6","hp":316,"torque":294,"drive":"FWD","price":11300,"body":"hatch","make":"BMW"},{"id":61,"name":"BMW 335i E92","year":1981,"engine":"NA I4/I6/V6","hp":363,"torque":385,"drive":"RWD","price":12800,"body":"coupe","make":"BMW"},{"id":62,"name":"BMW 1M Coupe","year":1992,"engine":"NA I4/I6/V6","hp":410,"torque":488,"drive":"AWD","price":14300,"body":"sedan","make":"BMW"},{"id":63,"name":"BMW M2","year":2003,"engine":"NA I4/I6/V6","hp":457,"torque":398,"drive":"FWD","price":13200,"body":"sport","make":"BMW"},{"id":64,"name":"BMW M4","year":2014,"engine":"NA I4/I6/V6","hp":504,"torque":504,"drive":"RWD","price":14700,"body":"muscle","make":"BMW"},{"id":65,"name":"Mercedes-Benz 190E Evo II","year":1980,"engine":"Turbo I4/I6/V6","hp":111,"torque":125,"drive":"AWD","price":5600,"body":"hatch","make":"Mercedes-Benz"},{"id":66,"name":"Mercedes-Benz C32 AMG","year":1991,"engine":"Turbo I4/I6/V6","hp":158,"torque":128,"drive":"FWD","price":7100,"body":"coupe","make":"Mercedes-Benz"},{"id":67,"name":"Mercedes-Benz C63 AMG","year":2002,"engine":"Turbo I4/I6/V6","hp":205,"torque":193,"drive":"RWD","price":8600,"body":"sedan","make":"Mercedes-Benz"},{"id":68,"name":"Mercedes-Benz A45 AMG","year":2013,"engine":"Turbo I4/I6/V6","hp":252,"torque":270,"drive":"AWD","price":10100,"body":"sport","make":"Mercedes-Benz"},{"id":69,"name":"Mercedes-Benz CLK 63 AMG","year":2024,"engine":"Turbo I4/I6/V6","hp":299,"torque":359,"drive":"FWD","price":11600,"body":"muscle","make":"Mercedes-Benz"},{"id":70,"name":"Audi RS2 Avant","year":1990,"engine":"Turbo I4/I6/V6","hp":346,"torque":304,"drive":"RWD","price":10500,"body":"hatch","make":"Audi"},{"id":71,"name":"Audi S3 8L","year":2001,"engine":"NA I4/I6/V6","hp":393,"torque":397,"drive":"AWD","price":12000,"body":"coupe","make":"Audi"},{"id":72,"name":"Audi RS4 B5","year":2012,"engine":"Turbo I4/I6/V6","hp":440,"torque":502,"drive":"FWD","price":13500,"body":"sedan","make":"Audi"},{"id":73,"name":"Audi RS4 B7","year":2023,"engine":"Turbo I4/I6/V6","hp":487,"torque":399,"drive":"RWD","price":15000,"body":"sport","make":"Audi"},{"id":74,"name":"Audi RS6 C6","year":1989,"engine":"Turbo I4/I6/V6","hp":534,"torque":507,"drive":"AWD","price":16500,"body":"muscle","make":"Audi"},{"id":75,"name":"Volkswagen Golf GTI Mk2","year":2000,"engine":"NA I4/I6/V6","hp":141,"torque":152,"drive":"FWD","price":7500,"body":"hatch","make":"Volkswagen"},{"id":76,"name":"Volkswagen Golf GTI Mk5","year":2011,"engine":"NA I4/I6/V6","hp":188,"torque":227,"drive":"RWD","price":9000,"body":"coupe","make":"Volkswagen"},{"id":77,"name":"Volkswagen Golf R Mk7","year":2022,"engine":"NA I4/I6/V6","hp":235,"torque":209,"drive":"AWD","price":7800,"body":"sedan","make":"Volkswagen"},{"id":78,"name":"Volkswagen Corrado VR6","year":1988,"engine":"NA I4/I6/V6","hp":282,"torque":288,"drive":"FWD","price":9300,"body":"sport","make":"Volkswagen"},{"id":79,"name":"Volkswagen Scirocco R","year":1999,"engine":"NA I4/I6/V6","hp":329,"torque":378,"drive":"RWD","price":10800,"body":"muscle","make":"Volkswagen"},{"id":80,"name":"Ford Escort RS Cosworth","year":2010,"engine":"Turbo I4/I6/V6","hp":376,"torque":312,"drive":"AWD","price":12300,"body":"hatch","make":"Ford"},{"id":81,"name":"Ford Focus RS Mk2","year":2021,"engine":"Turbo I4/I6/V6","hp":423,"torque":406,"drive":"FWD","price":13900,"body":"coupe","make":"Ford"},{"id":82,"name":"Ford Focus RS Mk3","year":1987,"engine":"Turbo I4/I6/V6","hp":470,"torque":512,"drive":"RWD","price":15400,"body":"sedan","make":"Ford"},{"id":83,"name":"Ford Mustang Foxbody","year":1998,"engine":"V8","hp":517,"torque":631,"drive":"AWD","price":16900,"body":"sport","make":"Ford"},{"id":84,"name":"Ford Mustang GT 2015","year":2009,"engine":"V8","hp":124,"torque":112,"drive":"FWD","price":5200,"body":"muscle","make":"Ford"},{"id":85,"name":"Ford Mustang Shelby GT500","year":2020,"engine":"V8","hp":291,"torque":300,"drive":"RWD","price":9600,"body":"hatch","make":"Ford"},{"id":86,"name":"Chevrolet Camaro SS","year":1986,"engine":"V8","hp":218,"torque":253,"drive":"AWD","price":8200,"body":"coupe","make":"Chevrolet"},{"id":87,"name":"Chevrolet Corvette C5","year":1997,"engine":"V8","hp":265,"torque":223,"drive":"FWD","price":9700,"body":"sedan","make":"Chevrolet"},{"id":88,"name":"Chevrolet Corvette C6 Z06","year":2008,"engine":"V8","hp":432,"torque":419,"drive":"RWD","price":14100,"body":"sport","make":"Chevrolet"},{"id":89,"name":"Dodge Challenger SRT Hellcat","year":2019,"engine":"V8","hp":479,"torque":527,"drive":"AWD","price":15600,"body":"muscle","make":"Dodge"},{"id":90,"name":"Dodge Charger SRT","year":1985,"engine":"NA I4/I6/V6","hp":406,"torque":317,"drive":"FWD","price":14200,"body":"hatch","make":"Dodge"},{"id":91,"name":"Porsche 911 Turbo 930","year":1996,"engine":"Turbo I4/I6/V6","hp":453,"torque":412,"drive":"RWD","price":13100,"body":"coupe","make":"Porsche"},{"id":92,"name":"Porsche 911 GT3 997","year":2007,"engine":"NA I4/I6/V6","hp":620,"torque":645,"drive":"AWD","price":17500,"body":"sedan","make":"Porsche"},{"id":93,"name":"Porsche Cayman GT4","year":2018,"engine":"NA I4/I6/V6","hp":107,"torque":125,"drive":"FWD","price":5500,"body":"sport","make":"Porsche"},{"id":94,"name":"Ferrari F355","year":1984,"engine":"NA I4/I6/V6","hp":154,"torque":131,"drive":"RWD","price":7000,"body":"muscle","make":"Ferrari"},{"id":95,"name":"Ferrari 360 Modena","year":1995,"engine":"NA I4/I6/V6","hp":201,"torque":197,"drive":"AWD","price":8500,"body":"hatch","make":"Ferrari"},{"id":96,"name":"Lamborghini Gallardo","year":2006,"engine":"NA I4/I6/V6","hp":248,"torque":275,"drive":"FWD","price":10000,"body":"coupe","make":"Lamborghini"},{"id":97,"name":"Lamborghini Huracan","year":2017,"engine":"NA I4/I6/V6","hp":415,"torque":328,"drive":"RWD","price":14400,"body":"sedan","make":"Lamborghini"},{"id":98,"name":"McLaren 570S","year":1983,"engine":"NA I4/I6/V6","hp":462,"torque":425,"drive":"AWD","price":13300,"body":"sport","make":"McLaren"},{"id":99,"name":"Lotus Elise","year":1994,"engine":"NA I4/I6/V6","hp":389,"torque":408,"drive":"FWD","price":11900,"body":"muscle","make":"Lotus"}];state.ownedCars=Array.isArray(state.ownedCars)?state.ownedCars.map(String):['civic'];state.activeCarId=state.activeCarId||'civic';state.money=Number.isFinite(+state.money)?Math.max(0,+state.money):defaults.money;state.wins=Math.max(0,Number(state.wins)||0);state.races=Math.max(0,Number(state.races)||0);['ecu','turbo','gearbox','tires','bodykit','rimStyle','spoilerLevel','hoodStyle'].forEach(k=>{state[k]=Math.max(0,Number(state[k])||0)});if(!state.hasCivic&&!state.ownedCars.length){state.hasCivic=true;state.ownedCars=['civic'];state.activeCarId='civic'}function activeModel(){return CARS.find(c=>c.id===0&&state.activeCarId==='civic')||CARS.find(c=>String(c.id)===String(state.activeCarId))||CARS[0]}function carOwned(id){return state.ownedCars.includes(String(id))||(id===0&&state.hasCivic)}
+const CARS=[{"id":0,"name":"Honda Civic EK4 VTi","year":1998,"engine":"B16A2","hp":160,"torque":150,"drive":"FWD","price":0,"body":"sedan","make":"Honda"},{"id":1,"name":"Honda Civic EG6 SiR","year":1996,"engine":"NA I4/I6/V6","hp":183,"torque":167,"drive":"RWD","price":7000,"body":"coupe","make":"Honda"},{"id":2,"name":"Honda Civic EK9 Type R","year":2007,"engine":"NA I4/I6/V6","hp":230,"torque":239,"drive":"AWD","price":8500,"body":"sedan","make":"Honda"},{"id":3,"name":"Honda Integra DC2 Type R","year":2018,"engine":"NA I4/I6/V6","hp":277,"torque":324,"drive":"FWD","price":10000,"body":"sport","make":"Honda"},{"id":4,"name":"Honda Integra DC5 Type R","year":1984,"engine":"NA I4/I6/V6","hp":324,"torque":275,"drive":"RWD","price":11500,"body":"muscle","make":"Honda"},{"id":5,"name":"Honda S2000 AP1","year":1995,"engine":"NA I4/I6/V6","hp":371,"torque":364,"drive":"AWD","price":13000,"body":"hatch","make":"Honda"},{"id":6,"name":"Honda NSX NA1","year":2006,"engine":"NA I4/I6/V6","hp":418,"torque":464,"drive":"FWD","price":14500,"body":"coupe","make":"Honda"},{"id":7,"name":"Honda Prelude Type S","year":2017,"engine":"NA I4/I6/V6","hp":465,"torque":367,"drive":"RWD","price":13400,"body":"sedan","make":"Honda"},{"id":8,"name":"Honda CRX SiR","year":1983,"engine":"NA I4/I6/V6","hp":512,"torque":471,"drive":"AWD","price":14900,"body":"sport","make":"Honda"},{"id":9,"name":"Honda Accord Euro R","year":1994,"engine":"NA I4/I6/V6","hp":119,"torque":125,"drive":"FWD","price":5800,"body":"muscle","make":"Honda"},{"id":10,"name":"Toyota AE86 Trueno","year":2005,"engine":"NA I4/I6/V6","hp":166,"torque":196,"drive":"RWD","price":7300,"body":"hatch","make":"Toyota"},{"id":11,"name":"Toyota Supra MK4 RZ","year":2016,"engine":"NA I4/I6/V6","hp":213,"torque":183,"drive":"AWD","price":8800,"body":"coupe","make":"Toyota"},{"id":12,"name":"Toyota Supra MK5","year":1982,"engine":"NA I4/I6/V6","hp":260,"torque":257,"drive":"FWD","price":10300,"body":"sedan","make":"Toyota"},{"id":13,"name":"Toyota MR2 SW20 Turbo","year":1993,"engine":"Turbo I4/I6/V6","hp":307,"torque":344,"drive":"RWD","price":11800,"body":"sport","make":"Toyota"},{"id":14,"name":"Toyota Celica GT-Four","year":2004,"engine":"NA I4/I6/V6","hp":354,"torque":283,"drive":"AWD","price":10700,"body":"muscle","make":"Toyota"},{"id":15,"name":"Toyota Corolla Levin","year":2015,"engine":"NA I4/I6/V6","hp":401,"torque":373,"drive":"FWD","price":12200,"body":"hatch","make":"Toyota"},{"id":16,"name":"Toyota Chaser JZX100","year":1981,"engine":"NA I4/I6/V6","hp":448,"torque":475,"drive":"RWD","price":13700,"body":"coupe","make":"Toyota"},{"id":17,"name":"Toyota Mark II Tourer V","year":1992,"engine":"NA I4/I6/V6","hp":495,"torque":589,"drive":"AWD","price":15200,"body":"sedan","make":"Toyota"},{"id":18,"name":"Toyota Altezza RS200","year":2003,"engine":"Turbo I4/I6/V6","hp":542,"torque":472,"drive":"FWD","price":16700,"body":"sport","make":"Toyota"},{"id":19,"name":"Toyota GR Yaris","year":2014,"engine":"NA I4/I6/V6","hp":149,"torque":149,"drive":"RWD","price":7700,"body":"muscle","make":"Toyota"},{"id":20,"name":"Nissan Skyline R32 GT-R","year":1980,"engine":"Turbo I4/I6/V6","hp":316,"torque":357,"drive":"AWD","price":12000,"body":"hatch","make":"Nissan"},{"id":21,"name":"Nissan Skyline R33 GT-R","year":1991,"engine":"Turbo I4/I6/V6","hp":363,"torque":294,"drive":"FWD","price":10900,"body":"coupe","make":"Nissan"},{"id":22,"name":"Nissan Skyline R34 GT-R","year":2002,"engine":"Turbo I4/I6/V6","hp":410,"torque":385,"drive":"RWD","price":12400,"body":"sedan","make":"Nissan"},{"id":23,"name":"Nissan Silvia S13","year":2013,"engine":"NA I4/I6/V6","hp":337,"torque":361,"drive":"AWD","price":11000,"body":"sport","make":"Nissan"},{"id":24,"name":"Nissan Silvia S14","year":2024,"engine":"NA I4/I6/V6","hp":384,"torque":461,"drive":"FWD","price":12500,"body":"muscle","make":"Nissan"},{"id":25,"name":"Nissan Silvia S15","year":1990,"engine":"NA I4/I6/V6","hp":431,"torque":379,"drive":"RWD","price":14000,"body":"hatch","make":"Nissan"},{"id":26,"name":"Nissan 180SX Type X","year":2001,"engine":"NA I4/I6/V6","hp":478,"torque":483,"drive":"AWD","price":15500,"body":"coupe","make":"Nissan"},{"id":27,"name":"Nissan 350Z","year":2012,"engine":"NA I4/I6/V6","hp":525,"torque":599,"drive":"FWD","price":17000,"body":"sedan","make":"Nissan"},{"id":28,"name":"Nissan 370Z Nismo","year":2023,"engine":"NA I4/I6/V6","hp":132,"torque":108,"drive":"RWD","price":5400,"body":"sport","make":"Nissan"},{"id":29,"name":"Nissan GT-R R35","year":1989,"engine":"Turbo I4/I6/V6","hp":299,"torque":284,"drive":"AWD","price":9800,"body":"muscle","make":"Nissan"},{"id":30,"name":"Mazda RX-7 FC Turbo","year":2000,"engine":"Turbo I4/I6/V6","hp":226,"torque":244,"drive":"FWD","price":8400,"body":"hatch","make":"Mazda"},{"id":31,"name":"Mazda RX-7 FD","year":2011,"engine":"Rotary","hp":273,"torque":330,"drive":"RWD","price":9900,"body":"coupe","make":"Mazda"},{"id":32,"name":"Mazda MX-5 NA","year":2022,"engine":"NA I4/I6/V6","hp":320,"torque":285,"drive":"AWD","price":11400,"body":"sedan","make":"Mazda"},{"id":33,"name":"Mazda MX-5 NB","year":1988,"engine":"NA I4/I6/V6","hp":367,"torque":374,"drive":"FWD","price":12900,"body":"sport","make":"Mazda"},{"id":34,"name":"Mazda MX-5 ND","year":1999,"engine":"NA I4/I6/V6","hp":414,"torque":476,"drive":"RWD","price":14400,"body":"muscle","make":"Mazda"},{"id":35,"name":"Mazda 323 GTX","year":2010,"engine":"NA I4/I6/V6","hp":461,"torque":383,"drive":"AWD","price":13300,"body":"hatch","make":"Mazda"},{"id":36,"name":"Mazda MX-3 V6","year":2021,"engine":"V6","hp":508,"torque":488,"drive":"FWD","price":14800,"body":"coupe","make":"Mazda"},{"id":37,"name":"Mazda RX-8","year":1987,"engine":"Rotary","hp":115,"torque":125,"drive":"RWD","price":5700,"body":"sedan","make":"Mazda"},{"id":38,"name":"Mazda 3 MPS","year":1998,"engine":"NA I4/I6/V6","hp":162,"torque":198,"drive":"AWD","price":7200,"body":"sport","make":"Mazda"},{"id":39,"name":"Mazda Cosmo Sport","year":2009,"engine":"Rotary","hp":209,"torque":188,"drive":"FWD","price":8700,"body":"muscle","make":"Mazda"},{"id":40,"name":"Mitsubishi Lancer Evo III","year":2020,"engine":"Turbo I4/I6/V6","hp":256,"torque":264,"drive":"RWD","price":10200,"body":"hatch","make":"Mitsubishi"},{"id":41,"name":"Mitsubishi Lancer Evo VI","year":1986,"engine":"Turbo I4/I6/V6","hp":303,"torque":351,"drive":"AWD","price":11700,"body":"coupe","make":"Mitsubishi"},{"id":42,"name":"Mitsubishi Lancer Evo VIII","year":1997,"engine":"Turbo I4/I6/V6","hp":350,"torque":294,"drive":"FWD","price":10600,"body":"sedan","make":"Mitsubishi"},{"id":43,"name":"Mitsubishi Lancer Evo IX","year":2008,"engine":"Turbo I4/I6/V6","hp":397,"torque":385,"drive":"RWD","price":12100,"body":"sport","make":"Mitsubishi"},{"id":44,"name":"Mitsubishi Lancer Evo X","year":2019,"engine":"Turbo I4/I6/V6","hp":444,"torque":488,"drive":"AWD","price":13600,"body":"muscle","make":"Mitsubishi"},{"id":45,"name":"Mitsubishi Eclipse GSX","year":1985,"engine":"NA I4/I6/V6","hp":491,"torque":383,"drive":"FWD","price":15100,"body":"hatch","make":"Mitsubishi"},{"id":46,"name":"Mitsubishi 3000GT VR-4","year":1996,"engine":"NA I4/I6/V6","hp":538,"torque":490,"drive":"RWD","price":16600,"body":"coupe","make":"Mitsubishi"},{"id":47,"name":"Mitsubishi Galant VR-4","year":2007,"engine":"NA I4/I6/V6","hp":145,"torque":151,"drive":"AWD","price":7600,"body":"sedan","make":"Mitsubishi"},{"id":48,"name":"Subaru Impreza WRX STI GC8","year":2018,"engine":"Turbo I4/I6/V6","hp":192,"torque":225,"drive":"FWD","price":9100,"body":"sport","make":"Subaru"},{"id":49,"name":"Subaru Impreza WRX STI GD","year":1984,"engine":"Turbo I4/I6/V6","hp":239,"torque":203,"drive":"RWD","price":7900,"body":"muscle","make":"Subaru"},{"id":50,"name":"Subaru Impreza WRX STI GR","year":1995,"engine":"Turbo I4/I6/V6","hp":286,"torque":280,"drive":"AWD","price":9400,"body":"hatch","make":"Subaru"},{"id":51,"name":"Subaru BRZ","year":2006,"engine":"NA I4/I6/V6","hp":333,"torque":370,"drive":"FWD","price":10900,"body":"coupe","make":"Subaru"},{"id":52,"name":"Suzuki Swift GTI","year":2017,"engine":"NA I4/I6/V6","hp":380,"torque":300,"drive":"RWD","price":12400,"body":"sedan","make":"Suzuki"},{"id":53,"name":"Suzuki Swift Sport","year":1983,"engine":"NA I4/I6/V6","hp":427,"torque":393,"drive":"AWD","price":13900,"body":"sport","make":"Suzuki"},{"id":54,"name":"Suzuki Cappuccino","year":1994,"engine":"NA I4/I6/V6","hp":474,"torque":498,"drive":"FWD","price":15500,"body":"muscle","make":"Suzuki"},{"id":55,"name":"Suzuki Alto Works","year":2005,"engine":"NA I4/I6/V6","hp":521,"torque":615,"drive":"RWD","price":17000,"body":"hatch","make":"Suzuki"},{"id":56,"name":"BMW M3 E30","year":2016,"engine":"NA I4/I6/V6","hp":128,"torque":110,"drive":"AWD","price":5300,"body":"coupe","make":"BMW"},{"id":57,"name":"BMW M3 E36","year":1982,"engine":"NA I4/I6/V6","hp":175,"torque":173,"drive":"FWD","price":6800,"body":"sedan","make":"BMW"},{"id":58,"name":"BMW M3 E46","year":1993,"engine":"NA I4/I6/V6","hp":222,"torque":249,"drive":"RWD","price":8300,"body":"sport","make":"BMW"},{"id":59,"name":"BMW M3 E92","year":2004,"engine":"NA I4/I6/V6","hp":269,"torque":215,"drive":"AWD","price":9800,"body":"muscle","make":"BMW"},{"id":60,"name":"BMW M5 E39","year":2015,"engine":"NA I4/I6/V6","hp":316,"torque":294,"drive":"FWD","price":11300,"body":"hatch","make":"BMW"},{"id":61,"name":"BMW 335i E92","year":1981,"engine":"NA I4/I6/V6","hp":363,"torque":385,"drive":"RWD","price":12800,"body":"coupe","make":"BMW"},{"id":62,"name":"BMW 1M Coupe","year":1992,"engine":"NA I4/I6/V6","hp":410,"torque":488,"drive":"AWD","price":14300,"body":"sedan","make":"BMW"},{"id":63,"name":"BMW M2","year":2003,"engine":"NA I4/I6/V6","hp":457,"torque":398,"drive":"FWD","price":13200,"body":"sport","make":"BMW"},{"id":64,"name":"BMW M4","year":2014,"engine":"NA I4/I6/V6","hp":504,"torque":504,"drive":"RWD","price":14700,"body":"muscle","make":"BMW"},{"id":65,"name":"Mercedes-Benz 190E Evo II","year":1980,"engine":"Turbo I4/I6/V6","hp":111,"torque":125,"drive":"AWD","price":5600,"body":"hatch","make":"Mercedes-Benz"},{"id":66,"name":"Mercedes-Benz C32 AMG","year":1991,"engine":"Turbo I4/I6/V6","hp":158,"torque":128,"drive":"FWD","price":7100,"body":"coupe","make":"Mercedes-Benz"},{"id":67,"name":"Mercedes-Benz C63 AMG","year":2002,"engine":"Turbo I4/I6/V6","hp":205,"torque":193,"drive":"RWD","price":8600,"body":"sedan","make":"Mercedes-Benz"},{"id":68,"name":"Mercedes-Benz A45 AMG","year":2013,"engine":"Turbo I4/I6/V6","hp":252,"torque":270,"drive":"AWD","price":10100,"body":"sport","make":"Mercedes-Benz"},{"id":69,"name":"Mercedes-Benz CLK 63 AMG","year":2024,"engine":"Turbo I4/I6/V6","hp":299,"torque":359,"drive":"FWD","price":11600,"body":"muscle","make":"Mercedes-Benz"},{"id":70,"name":"Audi RS2 Avant","year":1990,"engine":"Turbo I4/I6/V6","hp":346,"torque":304,"drive":"RWD","price":10500,"body":"hatch","make":"Audi"},{"id":71,"name":"Audi S3 8L","year":2001,"engine":"NA I4/I6/V6","hp":393,"torque":397,"drive":"AWD","price":12000,"body":"coupe","make":"Audi"},{"id":72,"name":"Audi RS4 B5","year":2012,"engine":"Turbo I4/I6/V6","hp":440,"torque":502,"drive":"FWD","price":13500,"body":"sedan","make":"Audi"},{"id":73,"name":"Audi RS4 B7","year":2023,"engine":"Turbo I4/I6/V6","hp":487,"torque":399,"drive":"RWD","price":15000,"body":"sport","make":"Audi"},{"id":74,"name":"Audi RS6 C6","year":1989,"engine":"Turbo I4/I6/V6","hp":534,"torque":507,"drive":"AWD","price":16500,"body":"muscle","make":"Audi"},{"id":75,"name":"Volkswagen Golf GTI Mk2","year":2000,"engine":"NA I4/I6/V6","hp":141,"torque":152,"drive":"FWD","price":7500,"body":"hatch","make":"Volkswagen"},{"id":76,"name":"Volkswagen Golf GTI Mk5","year":2011,"engine":"NA I4/I6/V6","hp":188,"torque":227,"drive":"RWD","price":9000,"body":"coupe","make":"Volkswagen"},{"id":77,"name":"Volkswagen Golf R Mk7","year":2022,"engine":"NA I4/I6/V6","hp":235,"torque":209,"drive":"AWD","price":7800,"body":"sedan","make":"Volkswagen"},{"id":78,"name":"Volkswagen Corrado VR6","year":1988,"engine":"NA I4/I6/V6","hp":282,"torque":288,"drive":"FWD","price":9300,"body":"sport","make":"Volkswagen"},{"id":79,"name":"Volkswagen Scirocco R","year":1999,"engine":"NA I4/I6/V6","hp":329,"torque":378,"drive":"RWD","price":10800,"body":"muscle","make":"Volkswagen"},{"id":80,"name":"Ford Escort RS Cosworth","year":2010,"engine":"Turbo I4/I6/V6","hp":376,"torque":312,"drive":"AWD","price":12300,"body":"hatch","make":"Ford"},{"id":81,"name":"Ford Focus RS Mk2","year":2021,"engine":"Turbo I4/I6/V6","hp":423,"torque":406,"drive":"FWD","price":13900,"body":"coupe","make":"Ford"},{"id":82,"name":"Ford Focus RS Mk3","year":1987,"engine":"Turbo I4/I6/V6","hp":470,"torque":512,"drive":"RWD","price":15400,"body":"sedan","make":"Ford"},{"id":83,"name":"Ford Mustang Foxbody","year":1998,"engine":"V8","hp":517,"torque":631,"drive":"AWD","price":16900,"body":"sport","make":"Ford"},{"id":84,"name":"Ford Mustang GT 2015","year":2009,"engine":"V8","hp":124,"torque":112,"drive":"FWD","price":5200,"body":"muscle","make":"Ford"},{"id":85,"name":"Ford Mustang Shelby GT500","year":2020,"engine":"V8","hp":291,"torque":300,"drive":"RWD","price":9600,"body":"hatch","make":"Ford"},{"id":86,"name":"Chevrolet Camaro SS","year":1986,"engine":"V8","hp":218,"torque":253,"drive":"AWD","price":8200,"body":"coupe","make":"Chevrolet"},{"id":87,"name":"Chevrolet Corvette C5","year":1997,"engine":"V8","hp":265,"torque":223,"drive":"FWD","price":9700,"body":"sedan","make":"Chevrolet"},{"id":88,"name":"Chevrolet Corvette C6 Z06","year":2008,"engine":"V8","hp":432,"torque":419,"drive":"RWD","price":14100,"body":"sport","make":"Chevrolet"},{"id":89,"name":"Dodge Challenger SRT Hellcat","year":2019,"engine":"V8","hp":479,"torque":527,"drive":"AWD","price":15600,"body":"muscle","make":"Dodge"},{"id":90,"name":"Dodge Charger SRT","year":1985,"engine":"NA I4/I6/V6","hp":406,"torque":317,"drive":"FWD","price":14200,"body":"hatch","make":"Dodge"},{"id":91,"name":"Porsche 911 Turbo 930","year":1996,"engine":"Turbo I4/I6/V6","hp":453,"torque":412,"drive":"RWD","price":13100,"body":"coupe","make":"Porsche"},{"id":92,"name":"Porsche 911 GT3 997","year":2007,"engine":"NA I4/I6/V6","hp":620,"torque":645,"drive":"AWD","price":17500,"body":"sedan","make":"Porsche"},{"id":93,"name":"Porsche Cayman GT4","year":2018,"engine":"NA I4/I6/V6","hp":107,"torque":125,"drive":"FWD","price":5500,"body":"sport","make":"Porsche"},{"id":94,"name":"Ferrari F355","year":1984,"engine":"NA I4/I6/V6","hp":154,"torque":131,"drive":"RWD","price":7000,"body":"muscle","make":"Ferrari"},{"id":95,"name":"Ferrari 360 Modena","year":1995,"engine":"NA I4/I6/V6","hp":201,"torque":197,"drive":"AWD","price":8500,"body":"hatch","make":"Ferrari"},{"id":96,"name":"Lamborghini Gallardo","year":2006,"engine":"NA I4/I6/V6","hp":248,"torque":275,"drive":"FWD","price":10000,"body":"coupe","make":"Lamborghini"},{"id":97,"name":"Lamborghini Huracan","year":2017,"engine":"NA I4/I6/V6","hp":415,"torque":328,"drive":"RWD","price":14400,"body":"sedan","make":"Lamborghini"},{"id":98,"name":"McLaren 570S","year":1983,"engine":"NA I4/I6/V6","hp":462,"torque":425,"drive":"AWD","price":13300,"body":"sport","make":"McLaren"},{"id":99,"name":"Lotus Elise","year":1994,"engine":"NA I4/I6/V6","hp":389,"torque":408,"drive":"FWD","price":11900,"body":"muscle","make":"Lotus"}];state.ownedCars=Array.isArray(state.ownedCars)?state.ownedCars.map(String):['civic'];state.activeCarId=state.activeCarId||'civic';state.money=Number.isFinite(+state.money)?Math.max(0,+state.money):defaults.money;state.wins=Math.max(0,Number(state.wins)||0);state.races=Math.max(0,Number(state.races)||0);['ecu','turbo','gearbox','tires','bodykit','rimStyle','spoilerLevel','hoodStyle'].forEach(k=>{state[k]=Math.max(0,Number(state[k])||0)});if(!state.hasCivic&&!state.ownedCars.length){state.hasCivic=true;state.ownedCars=['civic'];state.activeCarId='civic'}function activeModel(){return CARS.find(c=>c.id===0&&state.activeCarId==='civic')||CARS.find(c=>String(c.id)===String(state.activeCarId))||CARS[0]}function carOwned(id){return state.ownedCars.includes(String(id))||(id===0&&(state.hasCivic||state.ownedCars.includes('civic')))}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){$('raceStatus').textContent='A mentés nem érhető el ebben a böngészőben.'}render()}
 function fmt(n){return Math.round(n).toLocaleString('hu-HU')+' ₡'}const SWAPS=[{name:'Gyári motor',hp:1,tq:1},{name:'Honda K20A',hp:1.28,tq:1.18},{name:'Nissan RB26DETT',hp:1.72,tq:1.65},{name:'Toyota 2JZ-GTE',hp:1.82,tq:1.9},{name:'GM LS V8',hp:1.95,tq:2.25}];function hp(b=activeBuild()){const e=SWAPS[b.engineSwap||0];const factor=[1,1.035,1.075,1.12][b.intake||0]*[1,1.025,1.06,1.10][b.exhaust||0]*[1,1.035,1.075,1.12][b.camshaft||0]*[1,1.01,1.035,1.06][b.intercooler||0]*[1,1.02,1.05,1.08][b.fuelSystem||0];return Math.round(activeModel().hp*e.hp*[1,1.12,1.25,1.4][b.ecu]*[1,1.22,1.48,1.78][b.turbo]*[1,1.03,1.08][b.gearbox]*factor+[0,50,100,150][b.nitroLevel||0])}function tq(b=activeBuild()){const e=SWAPS[b.engineSwap||0];return Math.round(activeModel().torque*e.tq*[1,1.08,1.17,1.28][b.ecu]*[1,1.3,1.62,1.95][b.turbo]*[1,1.01,1.025,1.04][b.camshaft||0])}
 
 function px(ctx,x,y,w,h,c){ctx.fillStyle=c;ctx.fillRect(Math.round(x),Math.round(y),Math.round(w),Math.round(h))}
 function tint(hex,amt){const h=(hex||'#7b5cff').replace('#','');const step=v=>Math.max(0,Math.min(255,v+amt));const n=parseInt(h.length===3?h.split('').map(x=>x+x).join(''):h,16);const r=step((n>>16)&255),g=step((n>>8)&255),b=step(n&255);return '#'+[r,g,b].map(v=>v.toString(16).padStart(2,'0')).join('')}
-function carProfile(model){
-  const name=(model?.name||'').toLowerCase(), make=(model?.make||'').toLowerCase();
-  let type='sedan';
-  if(/mustang|camaro|challenger|charger|hellcat|foxbody|shelby/.test(name)) type='muscle';
-  else if(/ferrari|lamborghini|mclaren|nsx|gallardo|huracan|911|cayman|lotus|mr2|corvette|f355|360 modena/.test(name)) type='supercar';
-  else if(/mx-5|miata|s2000|cappuccino/.test(name)) type='roadster';
-  else if(/golf|yaris|swift|alto|impreza|wrx|sti|evo|focus|escort|a45|s3|civic eg6|ek9|gr yaris/.test(name) || model.body==='hatch') type='hatch';
-  else if(/avant|wagon/.test(name)) type='wagon';
-  else if(/supra|rx-7|rx-8|silvia|180sx|350z|370z|skyline|integra|celica|prelude|brz|ae86|levin|corrado|scirocco|coupe|gt3|gt4/.test(name) || model.body==='coupe' || model.body==='sport') type='coupe';
-  if(/mustang|camaro|challenger|charger|hellcat|corvette|foxbody/.test(name)) type='muscle';
-  if(/civic ek4|civic ek9|civic eg6|golf|swift|yaris|focus|escort|crx|gr yaris|a45|s3 8l/.test(name)) type='hatch';
-  if(/s2000|mx-5|miata|cappuccino|elise/.test(name)) type='roadster';
-  if(/supra|skyline|silvia|180sx|350z|370z|nsx|rx-7|rx-8|911|cayman|f355|360 modena|gallardo|huracan|570s/.test(name)) type='coupe';
-  if(/avant|tourer v|mark ii/.test(name)) type='wagon';
-  const profiles={
-    sedan:{nose:54,roofX:115,roofW:118,roofH:30,tail:46,bodyH:26,cabinInset:16,wheel1:95,wheel2:246,rearDrop:2,frontDrop:0,spoiler:false},
-    hatch:{nose:40,roofX:110,roofW:104,roofH:34,tail:32,bodyH:27,cabinInset:12,wheel1:90,wheel2:228,rearDrop:8,frontDrop:0,spoiler:true},
-    coupe:{nose:62,roofX:125,roofW:98,roofH:28,tail:34,bodyH:24,cabinInset:12,wheel1:97,wheel2:246,rearDrop:1,frontDrop:1,spoiler:true},
-    roadster:{nose:60,roofX:140,roofW:62,roofH:22,tail:28,bodyH:22,cabinInset:10,wheel1:98,wheel2:235,rearDrop:2,frontDrop:2,spoiler:false},
-    muscle:{nose:72,roofX:122,roofW:102,roofH:24,tail:40,bodyH:25,cabinInset:12,wheel1:98,wheel2:252,rearDrop:0,frontDrop:2,spoiler:true},
-    supercar:{nose:76,roofX:145,roofW:78,roofH:20,tail:30,bodyH:18,cabinInset:8,wheel1:104,wheel2:244,rearDrop:1,frontDrop:5,spoiler:true},
-    wagon:{nose:48,roofX:108,roofW:126,roofH:31,tail:44,bodyH:26,cabinInset:16,wheel1:94,wheel2:240,rearDrop:6,frontDrop:0,spoiler:true}
-  };
-  const p={...profiles[type]};
-  p.type=type;
-  p.light = /ferrari|lamborghini|mclaren|porsche/.test(name)?'#ffb357':'#f1e5b4';
-  p.tailLight = /skyline|supra|corvette|ferrari/.test(name)?'#ff6a78':'#e34e5f';
-  p.scoop = /turbo|wrx|sti|evo|gtr|gt-r|hellcat/.test(name) || /turbo/i.test(model.engine||'');
-  p.wide = (model.hp||0)>=360 || /gt-r|v8|amg|m[2345]|rs|evo|sti|supra|gallardo|huracan|mclaren/.test(name);
-  p.lux = /mercedes|audi|bmw|porsche/.test(make);
-  p.windowSplit = p.type==='sedan'||p.type==='wagon';
-  p.ride = p.type==='supercar'?-3:p.type==='muscle'?1:0;
-  p.exhaust = /v8|amg|mustang|camaro|challenger|charger|corvette/.test(name+ ' '+(model.engine||'').toLowerCase())?2:1;
-  p.spoiler = p.spoiler || (model.hp||0)>420;
-  return p;
+// Catalog index: axle centres, cabin start, roof endpoints, windshield foot,
+// roof and belt heights, silhouette and equipment flags. Right-facing, 175×62.
+const profiles=`
+33 141 39 61 96 124 6 26 s
+27 141 10 29 89 125 6 25 h
+26 142 8 25 88 124 5 24 ht
+35 140 17 58 92 126 10 27 ft
+34 142 14 51 93 131 7 24 ft
+32 138 55 68 87 106 12 30 o
+35 139 42 79 107 137 16 32 mv
+36 139 37 63 94 124 11 27 c
+29 137 9 44 87 125 9 25 f
+35 143 37 57 98 129 6 24 s
+31 139 9 49 91 120 8 26 fpb
+37 139 16 62 91 121 11 26 ft
+31 142 20 57 80 111 12 23 fv
+35 140 50 75 110 137 12 30 mpv
+33 140 14 56 93 129 10 26 fq
+34 138 33 58 94 122 9 27 cb
+36 145 38 59 103 131 8 26 sb
+37 144 36 57 102 130 8 25 s
+32 141 34 56 99 128 6 23 st
+24 142 10 35 89 126 2 21 h
+36 140 32 59 98 124 10 27 ct
+36 142 29 61 97 128 9 25 ct
+35 142 34 59 97 124 8 23 ctb
+35 140 36 60 97 123 11 29 cb
+36 141 34 61 96 124 10 26 c
+34 139 31 60 94 125 10 25 ct
+35 139 13 61 97 123 10 28 fpt
+32 141 17 64 87 117 10 24 f
+30 141 16 62 84 115 10 23 ft
+33 143 25 61 96 126 7 22 ft
+36 139 12 59 93 120 10 28 fp
+34 139 19 63 89 118 13 29 ft
+32 137 52 64 84 108 11 31 op
+33 138 51 64 83 108 11 30 o
+30 140 49 63 81 105 13 26 o
+26 141 8 21 93 122 4 25 hb
+28 136 12 50 93 129 8 25 f
+32 143 30 59 94 124 9 24 r
+28 142 9 35 94 131 4 22 h4q
+39 137 33 60 95 118 12 31 cb
+32 139 36 54 100 126 6 25 stq
+30 141 33 53 99 128 5 24 stq
+31 140 32 55 97 127 6 23 stq
+31 140 31 54 98 128 6 23 stqb
+29 141 29 55 98 129 5 21 stq
+33 138 13 58 92 130 10 26 ft
+35 140 14 64 94 127 11 26 fpt
+36 142 36 57 101 129 7 25 sbq
+33 140 33 54 99 125 6 26 stq
+32 139 32 53 98 125 5 24 stq
+27 141 10 30 92 129 4 22 h4qt
+32 141 26 61 89 117 11 26 c
+24 141 8 18 92 122 3 26 hb
+25 142 9 27 89 127 2 21 h
+32 136 55 67 86 110 10 29 o
+24 144 8 14 96 125 2 25 hbq
+34 142 36 50 96 119 6 26 cbt
+33 144 35 56 96 121 7 25 cb
+32 144 34 56 95 122 7 25 c
+33 145 29 57 93 121 8 24 c
+35 144 37 56 99 124 6 25 sb
+33 145 30 58 94 122 8 25 c
+30 145 33 52 91 120 5 22 c
+31 145 31 55 90 119 6 23 c
+33 146 22 58 91 120 8 23 f
+34 141 35 51 98 120 5 26 sbt
+34 143 34 55 98 126 6 25 s
+33 144 34 54 98 125 6 23 s
+25 142 9 27 90 132 3 21 h4
+35 143 32 57 95 124 8 26 c
+36 138 9 20 101 128 5 26 wb
+26 139 9 25 93 127 4 24 h
+35 139 8 22 98 126 5 25 w
+35 140 34 56 98 127 6 24 s
+36 141 9 24 99 129 5 23 w
+25 141 8 18 92 120 3 26 hb
+26 140 9 25 91 130 3 23 h
+26 143 8 24 92 129 3 22 h4
+32 139 11 48 94 125 9 26 fb
+28 141 10 40 90 128 7 21 h
+29 139 9 30 95 126 5 25 htq
+27 141 10 30 94 133 3 22 htq
+26 142 9 31 94 133 3 21 h4t
+36 140 12 52 90 117 8 27 fb
+34 143 13 60 86 113 10 25 fL
+35 143 15 61 85 113 10 24 fLtq
+35 141 29 58 87 117 11 22 cL
+35 142 14 67 86 112 15 28 fp
+34 144 17 66 85 113 14 27 fv
+35 143 35 57 93 118 8 23 cLbq
+34 145 28 54 99 126 6 22 sL
+34 139 13 63 99 124 8 28 fP
+32 141 14 64 98 126 10 26 fPt
+32 142 17 66 97 125 12 26 fPtv
+35 141 45 76 107 138 14 30 mpv
+33 142 29 75 103 140 14 29 mv
+32 142 31 73 102 144 16 28 mvb
+31 144 26 75 101 146 16 27 mv
+31 143 24 72 102 142 15 28 mv
+29 142 43 69 102 136 13 29 mv
+`.trim().split('\n').map(line=>line.split(' ').map((v,i)=>i===8?v:+v));
+const modelCache=new Map();
+function pixelModel(model,paint,b){
+ const id=model.id,key=[id,paint,b.stance,b.rimStyle,b.spoilerLevel,b.bodykit,b.hoodStyle,b.decal].join('/');
+ if(modelCache.has(key))return modelCache.get(key);
+ const cv=document.createElement('canvas');cv.width=175;cv.height=62;
+ const g=cv.getContext('2d'),[rear,front,start,a,z,end,top,belt,flags]=profiles[id];
+ const has=f=>flags.includes(f),hatch=has('h')||has('w'),open=has('o'),four=has('s')||has('w')||has('4')||has('r');
+ const y=belt+(b.stance||0)*2,t=top+(b.stance||0)*2,base=54+(b.stance||0)*2;
+ const compact=[1,2,8,19,32,33,34,35,52,53,54,55,71,75,76,77,99].includes(id);
+ const ink='#090e1b',black='#141927',bright=tint(paint,69),light=tint(paint,32),shade=tint(paint,-40),deep=tint(paint,-79);
+ const width=[54,55].includes(id)?.76:compact?.87:has('h')||open?.92:1;
+ const offset=(175-width*175)/2;
+ g.translate(offset,0);g.scale(width,1);
+ const rect=(x,y,w,h,c)=>px(g,x,y,w,h,c);
+ const path=(p,c,edge=null)=>poly(g,p,c,edge,1);
+ const line=(p,c,width=1)=>{g.beginPath();for(const [x,y] of p)g.lineTo(x,y);g.lineWidth=width;g.strokeStyle=c;g.stroke()};
+ const disk=(x,y,r,c)=>{g.fillStyle=c;g.beginPath();g.arc(x,y,r,0,Math.PI*2);g.fill()};
+ const old=has('b'),low=has('m')||has('P'),nose=old?2:low?9:5;
+ const pillar=Math.round((a+z)*.5)+(four?0:-7);
+ // Cabin, windscreen and reflected sky
+ if(!open){
+  const arc=has('P')||[11,12,27,28,31,95,98,99].includes(id);
+  const roof=arc?[[start-3,y+3],[a-22,t+9],[a-8,t+2],[a+6,t],[z-8,t],[z+4,t+3],[end+3,y+4]]:[[start-3,y+3],[a-7,t+3],[a,t],[z-5,t],[z+4,t+2],[end+3,y+4]];
+  path(roof,paint,ink);
+  line([[a-7,t+3],[a,t+1],[z-4,t+1],[z+4,t+3]],bright);
+  const win=[[start+6,y],[a+2,t+3],[z-3,t+3],[z+4,t+5],[end-3,y+2]];
+  path(win,'#182639',ink);g.save();g.clip();
+  rect(0,t+4,175,4,'#405976');rect(0,t+8,175,4,'#30445f');
+  for(const x of [a+10,z-7])path([[x,t],[x+10,t],[x-3,y],[x-13,y]],'#d0f7ff2b');
+  for(const x of [pillar-7,z-6]){rect(x,y-8,5,9,black);rect(x-1,y-9,6,4,black)}
+  line([[pillar+2,t],[pillar-1,y+2]],ink,3);
+  if(hatch||has('f'))line([[a+7,t],[a+2,y]],ink,2);
+  g.restore();
+ }else{
+  rect(start,y-5,16,6,black);rect(a,y-9,6,10,ink);
+  path([[z-1,t+1],[end,y+2],[end-7,y+3],[z,t+5]],'#64849e',ink);
+  line([[z,t],[end,y]],'#bfddeb')
+ }
+ // Body panels
+ const contour=[[4,y+5],[7,y-1],[start,y-1],[end,y+1],[front+7,y+3],[167,y+4+nose],[172,y+10+nose],[171,base-3],[164,base],[10,base],[3,base-5]];
+ path(contour,paint,ink);g.save();g.clip();
+ rect(0,y+11,175,20,shade);rect(0,base-7,175,8,deep);
+ rect(0,base-3,175,2,shade);
+ path([[5,y+5],[end,y+3],[168,y+7],[front,y+6],[rear,y+8]],light);
+ line([[6,y+1],[start,y],[end,y+2],[front+7,y+4],[168,y+5+nose]],bright);
+ line([[8,y+7],[front,y+5]],bright);
+ line([[rear,base-7],[front-8,base-10]],paint);
+ if(old){rect(1,y+12,173,3,black);rect(0,y+12,172,1,'#697078')}
+ if(has('L')){rect(8,y+5,53,4,black);rect(61,y+5,16,2,black)}
+ const door=Math.min(end-4,front-13);
+ for(const x of four?[rear+9,pillar,door]:[Math.max(rear+15,pillar-5),door]){
+  line([[x,y+1],[x+1,base-12],[x-2,base-5]],'#10152899');
+  if(x!==door){rect(x+3,y+4,7,2,deep);rect(x+3,y+4,6,1,bright)}
+ }
+ if(has('v')){const x=has('m')?rear+14:front-21;path([[x,y+8],[x+12,y+6],[x+3,base-6],[x,base-7]],black);line([[x+12,y+7],[x+4,base-5]],light)}
+ // Tail lamps and front optics
+ rect(3,y+3,old?10:14,6,'#62172b');rect(4,y+3,old?8:12,3,'#ff4245');rect(4,y+4,6,1,'#ffb79b');
+ rect(4,y+7,7,1,'#ffd56d');
+ const ly=y+5+nose;
+ path([[old?161:153,ly-2],[169,ly-1],[171,ly+4],[162,ly+3]],ink);
+ path([[old?162:156,ly-1],[168,ly],[170,ly+3],[162,ly+2]],'#c5eafa');
+ rect(164,ly,5,1,'#fff');rect(169,ly+2,3,2,'#ffac34');
+ rect(159,base-7,14,4,ink);rect(160,base-6,5,1,'#adbdcd');
+ rect(3,base-6,12,2,ink);
+ for(const x of [rear,front]){
+  disk(x,50,14,b.bodykit===2?light:shade);disk(x,50,13,deep);disk(x,50,12,ink);
+ }
+ g.restore();
+ rect(door-4,y-2,7,3,ink);rect(door-4,y-3,6,2,light);
+ if(has('p')){
+  path([[146,y+4],[154,y-2],[160,y-2],[160,y+6]],shade,ink);rect(156,y-1,4,5,'#fff4bf')
+ }
+ if(id>=56&&id<=64){
+  rect(166,ly-1,5,5,ink);rect(168,ly,1,3,'#9babb4');
+  for(const x of [159,163])disk(x,ly+1,1.8,'#ffecbb');
+  rect(front-19,y+9,6,2,ink);rect(front-19,y+9,2,1,'#58d4ff')
+ }
+ if([20,21,22,29].includes(id)){
+  rect(4,y+2,16,8,deep);
+  for(const x of [8,15]){disk(x,y+6,3,'#ff4747');disk(x,y+6,1.5,'#98182e')}
+ }
+ if([83,84,85].includes(id)){
+  rect(4,y+1,14,9,ink);for(let x=6;x<17;x+=4)rect(x,y+2,2,7,'#ff3a4e')
+ }
+ if(has('w')){rect(a,t-2,z-a,2,black);rect(a+3,t-2,z-a-6,1,'#cbd3df')}
+ if([96,97].includes(id)){
+  path([[front+6,y+4],[172,y+10],[171,y+16],[159,y+11]],ink);
+  line([[155,y+6],[162,y+10],[169,y+10]],'#efffff',2);
+  path([[rear+15,y+6],[rear+37,y+5],[rear+22,base-4]],shade,ink)
+ }
+ if(id===10||id===15){rect(4,y+11,167,4,ink);rect(66,y+6,26,2,black)}
+ if(has('P')){path([[143,y+6],[152,y-1],[157,y],[167,y+10]],light);rect(6,y+3,23,3,'#d72f46')}
+ if(has('P'))disk(155,y+4,3,'#c4e7f2');
+ if(has('q')||b.hoodStyle){rect(end+2,y,13,3,shade);rect(end+3,y,12,1,bright);if(b.hoodStyle!==1)rect(end+12,y+1,4,2,ink)}
+ if(b.bodykit){rect(rear+11,base-2,front-rear-22,3,shade);rect(rear+11,base-2,front-rear-22,1,light);rect(front+11,base-2,22,2,ink)}
+ if(b.bodykit===3){rect(0,base-2,rear-11,3,black);disk(3,base+1,3,ink)}
+ if(b.decal){g.save();g.translate(0,y-24);g.scale(.5,.5);stripe(g,b);g.restore()}
+ const sy=hatch?t+3:y-1,sx=hatch?a+2:19;
+ if(b.spoilerLevel===2||(!b.spoilerLevel&&has('t'))){
+  const high=Math.max(2,sy-(b.spoilerLevel===2?11:7)),c=b.spoilerLevel===2?ink:shade;
+  rect(sx-6,high,2,sy-high+1,c);rect(sx+2,high,2,sy-high+1,c);
+  rect(sx-13,high-1,21,3,c);rect(sx-13,high-1,20,1,bright);rect(sx-13,high-2,3,5,c)
+ }else if(b.spoilerLevel||id===91)rect(sx-13,sy-2,17,3,deep);
+ for(const x of [rear,front]){
+  const r=x===rear&&b.bodykit===3?13:12,cy=62-r,metal=['#c5ceda','#66efe0','#ffc577','#fb6258'][b.rimStyle||0];
+  g.save();g.translate(x,0);g.scale(1/width,1);g.translate(-x,0);
+  disk(x,cy,r,ink);disk(x,cy,r-2,'#272b38');disk(x,cy,8,metal);disk(x,cy,7,'#131929');
+  rect(x+3,cy-3,2,6,'#bd3334');
+  const count=b.rimStyle?[0,12,5,6][b.rimStyle]:old?8:5+id%3;
+  for(let n=0;n<count;n++){let angle=n*2*Math.PI/count;line([[x,cy],[x+7*Math.sin(angle),cy-7*Math.cos(angle)]],metal,count>7?1:2)}
+  disk(x,cy,2,black);rect(x-1,cy-1,2,2,'#dae5ed');g.restore()
+ }
+ if(modelCache.size>220)modelCache.clear();
+ modelCache.set(key,cv);return cv
 }
-function drawWheel(ctx,x,y,size){px(ctx,x-size,y-size*0.6,size*2,size*1.7,'#07080c');px(ctx,x-size+4,y-size*0.45,size*2-8,size*1.4,'#525563');px(ctx,x-size+10,y-size*0.26,size*2-20,size*0.98,'#1a1c24');px(ctx,x-3,y-size*0.32,6,size*1.02,'#b6bac5');px(ctx,x-size*0.45,y-2,size*0.9,5,'#8a8e9c');}
 function poly(ctx,pts,fill,stroke='#080b0d',lw=2){ctx.beginPath();ctx.moveTo(pts[0][0],pts[0][1]);for(let i=1;i<pts.length;i++)ctx.lineTo(pts[i][0],pts[i][1]);ctx.closePath();ctx.fillStyle=fill;ctx.fill();if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=lw;ctx.stroke()}}
 function drawWheel(ctx,x,y,r,style=0){const rim=activeBuild().rimStyle||0;ctx.fillStyle='#080b0d';ctx.beginPath();ctx.arc(x,y,r+3,0,Math.PI*2);ctx.fill();ctx.fillStyle=rim===2?'#9b7955':'#252b30';ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill();ctx.strokeStyle=rim===1?'#5ad8cc':'#aeb8b8';ctx.lineWidth=2;ctx.beginPath();ctx.arc(x,y,r-3,0,Math.PI*2);ctx.stroke();ctx.fillStyle='#77878b';ctx.beginPath();ctx.arc(x,y,4,0,Math.PI*2);ctx.fill();const spokes=rim===1?12:rim===2?5:rim===3?6:8;for(let i=0;i<spokes;i++){let a=i*Math.PI*2/spokes;ctx.strokeStyle=rim===1?'#5ad8cc':rim===2?'#e4c08a':rim===3?'#d85b53':style%2?'#5ad8cc':'#d5d9d3';ctx.lineWidth=rim===2?3:2;ctx.beginPath();ctx.moveTo(x+Math.cos(a)*4,y+Math.sin(a)*4);ctx.lineTo(x+Math.cos(a)*(r-4),y+Math.sin(a)*(r-4));ctx.stroke()}ctx.fillStyle='#0a0d0e';ctx.beginPath();ctx.arc(x,y,2,0,Math.PI*2);ctx.fill()}
-const carSprites={},paintedSprites={};[['civic-stock','./civic-stock.png'],['civic-lowered','./civic-lowered.png'],['civic-drag','./civic-drag.png'],['civic-hatch','./civic-hatch.png'],['supra-coupe','./supra-coupe.png'],['evo-sedan','./evo-sedan.png']].forEach(([k,src])=>{const im=new Image();im.onload=()=>{if(typeof drawGarage==='function'){drawGarage();drawTrack();drawTune();previewParts('Appearance');if(typeof renderCatalog==='function')renderCatalog()}};im.src=src;carSprites[k]=im;});
+const carSprites={},paintedSprites={};[['civic-stock','./civic-stock.png'],['civic-lowered','./civic-lowered.png'],['civic-drag','./civic-drag.png']].forEach(([k,src])=>{const im=new Image();im.onload=()=>{if(typeof drawGarage==='function'){drawGarage();drawTrack();drawTune();previewParts('Appearance');if(typeof renderCatalog==='function')renderCatalog()}};im.src=src;carSprites[k]=im;});
 function paintedSprite(key,paint){const base=carSprites[key];if(!base||!base.complete||!base.naturalWidth)return base;const color=paint||'#8d55d9',cacheKey=key+'|'+color;if(paintedSprites[cacheKey])return paintedSprites[cacheKey];const cv=document.createElement('canvas'),cx=cv.getContext('2d',{willReadFrequently:true});cv.width=base.naturalWidth;cv.height=base.naturalHeight;cx.drawImage(base,0,0);if(color.toLowerCase()!=='#8d55d9'){const im=cx.getImageData(0,0,cv.width,cv.height),d=im.data;const hex=color.replace('#','');const tr=parseInt(hex.slice(0,2),16),tg=parseInt(hex.slice(2,4),16),tb=parseInt(hex.slice(4,6),16);for(let i=0;i<d.length;i+=4){const r=d[i],g=d[i+1],b=d[i+2];if(d[i+3]>30&&r>18&&b>r*1.08&&b>g*1.28&&r>g*1.2){const lum=(r*.30+g*.59+b*.11)/100;const f=Math.max(.35,Math.min(1.65,lum));d[i]=Math.min(255,tr*f);d[i+1]=Math.min(255,tg*f);d[i+2]=Math.min(255,tb*f)}}cx.putImageData(im,0,0)}paintedSprites[cacheKey]=cv;return cv}
-function spriteFor(model){const name=(model?.name||'').toLowerCase();if(model?.id===0||name.includes('civic ek4')){const b=activeBuild();return Number(b.bodykit)===3?'civic-drag':(Number(b.bodykit)||b.stance)?'civic-lowered':'civic-stock'}if(name.includes('supra mk4'))return 'supra-coupe';if(name.includes('evo vi'))return 'evo-sedan';if(name.includes('civic eg6'))return 'civic-hatch';return null}
+function spriteFor(model){const name=(model?.name||'').toLowerCase();if(model?.id===0||name.includes('civic ek4')){const b=activeBuild();return Number(b.bodykit)===3?'civic-drag':(Number(b.bodykit)||b.stance)?'civic-lowered':'civic-stock'}return null}
 function drawCivicWing(ctx,level){
  const rect=(x,y,w,h,c)=>{ctx.fillStyle=c;ctx.fillRect(x,y,w,h)};
  const black='#0b0c14';
@@ -131,7 +321,7 @@ function drawCar(ctx,x,y,s,color,model){
  model=model||activeModel();
  const custom=model.id===activeModel().id&&!ctx.canvas.id.startsWith('preview-')?activeBuild():{};
  const drop=(custom.stance||0)*4;
- const spriteKey=spriteFor(model),baseSprite=spriteKey&&carSprites[spriteKey],sprite=baseSprite&&model&&model.id===0?paintedSprite(spriteKey,activeBuild().paint):baseSprite;
+ const spriteKey=model.id===0&&!ctx.canvas.id.startsWith("preview-")?spriteFor(model):model.id===0?"civic-stock":null,baseSprite=spriteKey&&carSprites[spriteKey],sprite=baseSprite&&model&&model.id===0?paintedSprite(spriteKey,color):baseSprite;
  if(sprite&&sprite.complete!==false&&sprite.width||sprite&&sprite.naturalWidth){const sw=sprite.naturalWidth||sprite.width,sh0=sprite.naturalHeight||sprite.height;ctx.save();ctx.translate(x,y);ctx.scale(s,s);ctx.imageSmoothingEnabled=false;const sh=350*sh0/sw;ctx.translate(0,drop);ctx.scale(1,1-drop/sh);
  if(['civic-stock','civic-lowered','civic-drag'].includes(spriteKey))drawCivicWing(ctx,custom.spoilerLevel);
  ctx.drawImage(sprite,0,0,350,sh);
@@ -151,93 +341,9 @@ function drawCar(ctx,x,y,s,color,model){
  const pair=({'civic-hatch':[57,280],'civic-drag':[67,282],'supra-coupe':[77,271],'evo-sedan':[74,277]})[spriteKey]||[73,282];
  for(const cx of pair)drawWheel(ctx,cx,sh-24,17)
  }ctx.restore();return}
- const p=carProfile(model),body=color||'#8d67c9',dark=tint(body,-42),light=tint(body,30),glass='#14252a';
- const type=p.type;let roof,base,w1,w2;
- if(type==='hatch'){roof=[[92,46],[121,22],[198,22],[231,48],[260,67],[284,80]];base=[[23,99],[36,78],[73,69],[91,47],[229,47],[258,68],[301,77],[322,94],[314,111],[29,111]];w1=91;w2=260}
- else if(type==='wagon'){roof=[[81,45],[100,24],[243,24],[273,49],[292,67]];base=[[18,98],[32,78],[72,69],[81,45],[273,45],[292,68],[323,80],[330,105],[26,111]];w1=91;w2=278}
- else if(type==='muscle'){roof=[[104,51],[132,27],[220,27],[251,51],[277,69]];base=[[17,101],[34,78],[83,69],[104,51],[251,51],[277,69],[318,78],[335,103],[326,114],[25,114]];w1=95;w2=278}
- else if(type==='supercar'){roof=[[110,62],[147,31],[220,28],[251,49],[286,67]];base=[[15,100],[45,83],[90,75],[110,62],[251,49],[286,67],[326,78],[338,99],[329,111],[22,111]];w1=96;w2=281}
- else if(type==='roadster'){roof=[[133,52],[153,38],[212,38],[235,57]];base=[[18,99],[38,81],[96,74],[133,52],[235,57],[274,75],[318,83],[330,104],[320,112],[24,112]];w1=95;w2=275}
- else if(type==='coupe'){roof=[[103,53],[135,26],[222,26],[253,49],[281,68]];base=[[16,100],[34,79],[82,70],[103,53],[253,49],[281,68],[321,80],[333,104],[324,113],[24,113]];w1=94;w2=278}
- else {roof=[[84,51],[111,25],[235,25],[265,51],[289,70]];base=[[17,100],[34,79],[70,72],[84,51],[265,51],[289,70],[322,80],[332,104],[324,113],[24,113]];w1=92;w2=278}
- // 100 model-specific body signatures: deterministic geometry per catalog entry.
- // These are original game designs, not traced factory drawings.
- const seed=(()=>{let h=2166136261;for(const ch of String(model.id)+'|'+String(model.name||'')){h^=ch.charCodeAt(0);h=Math.imul(h,16777619)}return h>>>0})();
- const rnd=(n)=>{let v=(seed+Math.imul(n+1,0x9e3779b9))>>>0;v^=v>>>16;v=Math.imul(v,0x7feb352d);v^=v>>>15;return (v>>>0)/4294967295};
- const shape={roofLift:Math.round((rnd(1)-.5)*12),roofShift:Math.round((rnd(2)-.5)*14),roofStretch:Math.round((rnd(3)-.5)*16),nose:Math.round((rnd(4)-.5)*12),tail:Math.round((rnd(5)-.5)*12),belt:Math.round((rnd(6)-.5)*6),wheelShift:Math.round((rnd(7)-.5)*10),glass:Math.round((rnd(8)-.5)*5)};
- roof=roof.map(([px,py],i)=>[px+(px>170?shape.roofStretch/2:shape.roofShift/3)+(i===0?-shape.roofShift/2:0),py+(py<55?shape.roofLift:shape.glass)]);
- base=base.map(([px,py],i)=>[px+(px<65?-shape.nose/2:px>270?shape.tail/2:0),py+(py>75?shape.belt*(py>100?0.25:0.6):0)]);
- w1=Math.max(82,Math.min(112,w1+shape.wheelShift));w2=Math.max(w1+112,Math.min(294,w2-shape.wheelShift/2));
- // Model-specific silhouette accents: hood length, rear deck, greenhouse and wheelbase vary per car.
- const hoodTip=17+Math.round(rnd(9)*13), rearTip=322+Math.round(rnd(10)*13);
- const lampWidth=5+Math.round(rnd(11)*10), ventCount=1+Math.floor(rnd(12)*4);
- ctx.save();ctx.translate(x,y);ctx.scale(s,s);ctx.imageSmoothingEnabled=false;ctx.translate(0,drop);ctx.scale(1,1-drop/124);
- // garage floor shadow
- ctx.fillStyle='#080d0f';ctx.fillRect(13,116,330,7);ctx.fillStyle='#304044';ctx.fillRect(34,123,284,2);
- // body base with silhouette, sill and shaded lower edge
- poly(ctx,base,body,'#080b0d',4);poly(ctx,[[26,100],[65,92],[305,94],[326,103],[321,112],[27,112]],dark,null);
- // roof / windows
- poly(ctx,roof,light,'#080b0d',3);
- let windows;
- if(type==='hatch') windows=[[100,48],[124,28],[194,28],[224,51],[242,66],[91,67]];
- else if(type==='wagon') windows=[[90,47],[106,30],[239,30],[264,49],[279,65],[81,66]];
- else if(type==='muscle') windows=[[111,50],[137,32],[215,32],[242,51],[263,65],[91,68]];
- else if(type==='supercar') windows=[[118,60],[151,36],[216,34],[242,51],[268,65],[103,72]];
- else if(type==='roadster') windows=[[139,51],[157,42],[207,42],[225,57],[126,68]];
- else if(type==='coupe') windows=[[111,52],[138,31],[217,31],[244,50],[268,64],[94,68]];
- else windows=[[92,49],[115,30],[230,30],[255,51],[277,66],[80,68]];
- windows=windows.map(([wx,wy],i)=>[wx+(wx>175?shape.roofStretch/2:shape.roofShift/3)+(i===0?-shape.roofShift/2:0),wy+(wy<55?shape.roofLift:shape.glass)]);
- poly(ctx,windows,glass,'#070d10',3);
- // window glint / pillars
- ctx.strokeStyle='#6b9b9b';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(121,33);ctx.lineTo(108,65);ctx.moveTo(221,32);ctx.lineTo(237,64);ctx.stroke();
- if(type==='sedan'||type==='wagon'){ctx.strokeStyle='#71888b';ctx.beginPath();ctx.moveTo(177,31);ctx.lineTo(177,69);ctx.stroke()}
- // front/rear bumpers, headlights, taillights
- ctx.fillStyle='#d5ded2';ctx.fillRect(18,88,9,5);ctx.fillRect(22,84,7,3);ctx.fillStyle='#f2d98c';ctx.fillRect(28,88,4,4);
- ctx.fillStyle='#e65c61';ctx.fillRect(315,85,8,11);ctx.fillStyle='#ffb0a1';ctx.fillRect(317,86,3,4);
- ctx.fillStyle='#0b1113';ctx.fillRect(18,104,23,6);ctx.fillRect(308,105,24,7);
- // doors and handles
- ctx.strokeStyle=dark;ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(142,69);ctx.lineTo(139,101);ctx.moveTo(221,68);ctx.lineTo(225,101);ctx.stroke();ctx.fillStyle='#d6d5bd';ctx.fillRect(151,77,10,3);ctx.fillRect(231,76,9,3);
- // side skirt and subtle highlights
- ctx.fillStyle=light;ctx.fillRect(53,99,225,2);ctx.fillStyle=dark;ctx.fillRect(67,107,210,4);
- // body type specific details
- if(p.scoop){ctx.fillStyle='#0c1315';ctx.fillRect(130,48,25,5);ctx.fillStyle='#7b8586';ctx.fillRect(134,47,17,2)}
- if(p.spoiler){ctx.fillStyle=dark;ctx.fillRect(280,57,38,4);ctx.fillRect(308,54,4,12)}
- if(p.wide){ctx.fillStyle=dark;ctx.fillRect(72,91,27,6);ctx.fillRect(265,91,29,6)}
- if(type==='supercar'){ctx.fillStyle='#0b1113';ctx.fillRect(265,77,26,4);ctx.fillRect(39,81,18,4)}
- // model-family signatures: distinctive grille, lamp and side accents
- const mn=(model.name||'').toLowerCase(), mk=(model.make||'').toLowerCase();
- if(mk.includes('honda')){ctx.fillStyle='#d9e2d9';ctx.fillRect(20,88,13,3);ctx.fillStyle='#182326';ctx.fillRect(24,96,23,4);ctx.fillStyle=light;ctx.fillRect(190,74,25,2)}
- if(mk.includes('nissan')){ctx.fillStyle='#c9d5d0';ctx.fillRect(22,91,16,2);ctx.fillStyle='#d94c55';ctx.fillRect(314,82,4,4);ctx.fillRect(320,82,4,4);ctx.fillRect(314,89,4,4);ctx.fillRect(320,89,4,4)}
- if(mk.includes('toyota')){ctx.fillStyle='#151d20';ctx.fillRect(19,91,20,5);ctx.fillStyle=light;ctx.fillRect(105,73,30,2)}
- if(mk.includes('bmw')){ctx.fillStyle='#11191b';ctx.fillRect(19,87,10,9);ctx.fillRect(30,87,10,9);ctx.fillStyle='#9aa8a6';ctx.fillRect(21,89,6,5);ctx.fillRect(32,89,6,5)}
- if(mk.includes('mercedes')){ctx.fillStyle='#aeb8b8';ctx.fillRect(20,90,18,2);ctx.fillRect(323,85,3,10)}
- if(mk.includes('audi')){ctx.fillStyle='#d4ded8';for(let j=0;j<4;j++)ctx.strokeRect(21+j*5,91,4,2)}
- if(mk.includes('subaru')){ctx.fillStyle='#dce7df';ctx.fillRect(22,87,14,4);ctx.fillStyle='#2e7db4';ctx.fillRect(115,81,80,2)}
- if(mk.includes('ford')||mk.includes('chevrolet')||mk.includes('dodge')){ctx.fillStyle='#101719';ctx.fillRect(17,91,28,6);ctx.fillStyle=light;ctx.fillRect(20,89,20,2)}
- if(mk.includes('porsche')){ctx.fillStyle='#e7d9a1';ctx.fillRect(24,84,8,7);ctx.fillStyle=dark;ctx.fillRect(289,80,24,3)}
- if(mk.includes('ferrari')||mk.includes('lamborghini')||mk.includes('mclaren')||mk.includes('lotus')){ctx.fillStyle='#111719';ctx.fillRect(36,83,27,4);ctx.fillStyle=light;ctx.fillRect(46,80,20,2)}
- // Unique per-model front/rear treatment, side vents, beltline and body creases.
- ctx.fillStyle=p.light;ctx.fillRect(hoodTip,84,lampWidth,3);ctx.fillStyle=p.tailLight;ctx.fillRect(rearTip-7,83,5+Math.round(rnd(13)*6),8);
- ctx.strokeStyle=light;ctx.lineWidth=1+Math.floor(rnd(14)*2);ctx.beginPath();ctx.moveTo(hoodTip+lampWidth+4,91);ctx.lineTo(72+Math.round(rnd(15)*18),86+Math.round(rnd(16)*5));ctx.lineTo(206+Math.round(rnd(17)*22),88+Math.round(rnd(18)*4));ctx.lineTo(rearTip-13,91);ctx.stroke();
- ctx.fillStyle=dark;for(let v=0;v<ventCount;v++){ctx.fillRect(113+v*7+Math.round(rnd(19+v)*3),89,3,2)}
- // Distinct greenhouse pillar and quarter-window placement for every catalog entry.
- ctx.strokeStyle='#789397';ctx.lineWidth=1+Math.floor(rnd(23)*2);ctx.beginPath();const pillarX=132+Math.round(rnd(24)*75);ctx.moveTo(pillarX,Math.max(25,shape.roofLift+31));ctx.lineTo(pillarX-3,67+shape.glass);ctx.stroke();
- // visual bodykit upgrades: fender extensions, skirts and aero parts
- const kit=activeBuild().bodykit||0;
- if(kit>=1){ctx.fillStyle=dark;ctx.fillRect(48,96,44,5);ctx.fillRect(258,96,46,5);ctx.fillStyle=light;ctx.fillRect(42,108,52,3);ctx.fillRect(258,108,54,3)}
- if(kit>=2){ctx.fillStyle=dark;ctx.fillRect(w1-25,86,50,7);ctx.fillRect(w2-25,86,50,7);ctx.fillRect(24,105,24,7);ctx.fillRect(305,105,25,7)}
- if(kit>=3){ctx.fillStyle='#111719';ctx.fillRect(12,111,55,7);ctx.fillRect(285,111,55,7);ctx.fillStyle='#d7d9d0';ctx.fillRect(28,114,15,2);ctx.fillRect(308,114,15,2)}
- if((activeBuild().spoilerLevel||0)===1){ctx.fillStyle=dark;ctx.fillRect(283,58,34,4);ctx.fillRect(309,56,4,7)}
- if((activeBuild().spoilerLevel||0)===2){ctx.fillStyle='#111719';ctx.fillRect(275,51,49,4);ctx.fillRect(283,53,4,15);ctx.fillRect(315,53,4,15);ctx.fillStyle=light;ctx.fillRect(278,49,42,2)}
- if((activeBuild().hoodStyle||0)===1){ctx.fillStyle=dark;ctx.fillRect(35,79,45,5);ctx.fillStyle=light;ctx.fillRect(40,78,34,2)}
- if((activeBuild().hoodStyle||0)===2){ctx.fillStyle='#101719';ctx.fillRect(44,76,30,8);ctx.fillStyle='#819394';ctx.fillRect(48,76,22,2)}
- // wheel arches overlay and wheels
- ctx.fillStyle='#12191b';ctx.fillRect(w1-21,91,42,18);ctx.fillRect(w2-21,91,42,18);drawWheel(ctx,w1,104,17,model.id||0);drawWheel(ctx,w2,104,17,(model.id||0)+1);
- // front splitter, exhaust and tiny side badge
- ctx.fillStyle='#080b0d';ctx.fillRect(16,111,40,4);ctx.fillRect(293,112,40,4);ctx.fillStyle='#aeb8b8';ctx.fillRect(310,113,9,3);ctx.fillStyle='#e7d08b';ctx.fillRect(188,83,9,3);
- // roof reflection
- ctx.fillStyle='#ffffff';ctx.globalAlpha=.22;ctx.fillRect(142,25,48,2);ctx.globalAlpha=1;
- stripe(ctx,custom);ctx.restore();
+ ctx.save();ctx.imageSmoothingEnabled=false;
+ ctx.drawImage(pixelModel(model,color||'#8d55d9',custom),x,y,350*s,124*s);
+ ctx.restore()
 }
 function workshop(g){
  const box=(x,y,w,h,c)=>{g.fillStyle=c;g.fillRect(x,y,w,h)};
@@ -407,7 +513,30 @@ function resetRace(){clearTimeout(timer);cancelAnimationFrame(frame);cancelAnima
 function startRace(){if(!carOwned(activeModel().id))return;resetRace();const playerId=activeModel().id||0;const candidates=CARS.filter(c=>c.id!==playerId);rivalModel=candidates[Math.floor(Math.random()*candidates.length)]||CARS[1];aiPower=.78+Math.min(.42,rivalModel.hp/1000)+Math.random()*.08;$('raceStatus').textContent='Ellenfél: '+rivalModel.name+' • Felkészülés…';$('startRace').disabled=true;staging=true;last=performance.now();frame=requestAnimationFrame(rev);let n=0;const lights=()=>{if(n<3){$('l'+(++n)).classList.add('on');timer=setTimeout(lights,620)}else{$('l4').classList.add('go');$('raceStatus').textContent='RAJT!';staging=false;launchFactor=rpm<3200?.8:rpm>4600?.7:1.32;$('split').textContent=launchFactor>1?'Tökéletes rajt!':rpm<3200?'Alacsony rajtfordulat':'Kipörögtek a kerekek!';running=true;last=performance.now();raf=requestAnimationFrame(loop)}};timer=setTimeout(lights,350)}
 function loop(now){if(!running)return;let dt=Math.min(.04,(now-last)/1000);last=now;elapsed+=dt;const power=Math.max(.65,hp()/160),grip=1+activeBuild().tires*.12;const traction=(activeBuild().tires===0?0.86:activeBuild().tires===1?0.93:activeBuild().tires===2?1.02:1.08)*(1+(activeBuild().clutch||0)*.025);const launch=elapsed<1.2?launchFactor+(activeBuild().clutch||0)*.035:1;let boost=nitro&&nitroRemaining>0&&activeBuild().nitroLevel>0?1+[0,.22,.38,.55][activeBuild().nitroLevel]:1;if(boost>1)nitroRemaining=Math.max(0,nitroRemaining-dt);let accel=gas&&gear>0?(7.5+gear*1.1)*power*grip*traction*launch*boost*Math.max(.22,1-Math.max(0,rpm-6800)/1700):0;shiftTime=Math.max(0,shiftTime-dt);if(!shiftTime)speed+=accel*dt;if(!gas)speed-=speed*.22*dt;if(braking)speed-=42*dt;const max=[0,78,132,188,238,285][gear]||285;speed=Math.max(0,Math.min(max,speed));let target=gear===0?900:900+speed*[0,3.25,2.15,1.58,1.22,.98][gear]*25;rpm+=(target-rpm)*Math.min(1,dt*5);rpm=Math.min(7800,rpm);meter();dist+=speed/3.6*dt;const aiTarget= Math.min(245, 112*aiPower*(1+activeBuild().ecu*.035+activeBuild().turbo*.055));aiSpeed+=(aiTarget-aiSpeed)*Math.min(1,dt*1.7);aiDist+=aiSpeed/3.6*dt;if(dist>=track||aiDist>=track){dist=Math.min(dist,track);aiDist=Math.min(aiDist,track);running=false;finished=true;state.races++;const won=dist>=track&&aiDist<track;const reward=won?650+Math.max(0,Math.round((22-elapsed)*22)):180;state.money+=reward;if(won)state.wins++;const result=won?'GYŐZELEM!':'VERESÉG';$('raceStatus').textContent=result+' • '+elapsed.toFixed(2)+' mp • '+(won?'+':'')+fmt(reward);$('startRace').disabled=false;gas=false;const key=String(track);if(won&&(!state.bestTimes[key]||elapsed<state.bestTimes[key]))state.bestTimes[key]=+elapsed.toFixed(2);save()}$('speed').textContent=Math.round(speed)+' km/h';$('rpm').textContent=Math.round(rpm);$('nitroLeft').textContent=nitroRemaining.toFixed(1)+' s';$('nitro').disabled=activeBuild().nitroLevel===0||nitroRemaining<=0;$('elapsed').textContent=elapsed.toFixed(2)+' s';$('raceProgress').style.width=(dist/track*100)+'%';drawTrack();if(running)raf=requestAnimationFrame(loop)}
 $('distance').addEventListener('change',()=>{resetRace();drawTrack()});$('startRace').onclick=startRace;$('shift').onclick=()=>{if(!running)return;if(gear<5){const bad=rpm<5900||rpm>6800;shiftTime=bad?.35:.08;$('split').textContent=bad?(rpm<5900?'Túl korai váltás':'Késői váltás'):'Pontos váltás!';gear++;rpm=Math.max(2400,rpm*(bad?.43:.61));meter()}};function hold(el,on,off){el.addEventListener('pointerdown',e=>{e.preventDefault();on()});['pointerup','pointerleave','pointercancel','lostpointercapture'].forEach(ev=>el.addEventListener(ev,e=>{e.preventDefault();off()}))}hold($('gas'),()=>gas=true,()=>gas=false);hold($('brake'),()=>braking=true,()=>braking=false);hold($('nitro'),()=>{if(running&&activeBuild().nitroLevel>0&&nitroRemaining>0)nitro=true},()=>nitro=false);window.addEventListener('keydown',e=>{if(e.code==='Space'){e.preventDefault();gas=true}else if(e.code==='ArrowUp')$('shift').click();else if(e.code==='ArrowDown')braking=true});window.addEventListener('keyup',e=>{if(e.code==='Space')gas=false;if(e.code==='ArrowDown')braking=false});
-$('resetSave').onclick=()=>{if(!confirm('Biztosan törlöd a helyi mentést és új karaktert kezdesz?'))return;state={...defaults};save();resetRace()};window.addEventListener('resize',()=>{drawGarage();drawTrack();drawTune()});function renderCatalog(){const q=($('carSearch').value||'').toLowerCase(),f=$('carFilter').value;const list=CARS.filter(c=>(!q||c.name.toLowerCase().includes(q)||c.engine.toLowerCase().includes(q)||c.make.toLowerCase().includes(q))&&(f==='all'||(f==='owned'&&carOwned(c.id))||(f==='available'&&!carOwned(c.id))||c.drive===f));$('catalogCount').textContent=list.length+' / 100 modell';$('catalog').innerHTML=list.map(c=>{const own=carOwned(c.id),active=String(c.id)===String(state.activeCarId);return `<article class="catalog-card"><strong>${c.name}</strong><canvas class="catalog-preview" id="preview-${c.id}" width=360 height=132></canvas><small>${c.year} • ${c.engine}<br>${c.hp} LE • ${c.torque} Nm<br>${c.drive} • ${c.body.toUpperCase()}</small><div class="row" style="margin:5px 0 8px"><b>${c.price?fmt(c.price):'KEZDŐAUTÓ'}</b><span class="owned">${own?(active?'AKTÍV':'SAJÁT'):''}</span></div><button class="${own?'good':'primary'}" data-car="${c.id}">${own?(active?'KIVÁLASZTVA':'GARÁZSBA'): 'MEGVÁSÁROL'}</button></article>`}).join('');list.forEach(c=>{const cv=$('preview-'+c.id);if(cv){const cx=cv.getContext('2d');cx.imageSmoothingEnabled=false;cx.fillStyle='#151f22';cx.fillRect(0,0,360,132);cx.fillStyle='#263337';cx.fillRect(0,94,360,38);drawCar(cx,7,5,.95,c.id===0?'#8d55d9':['#c94d55','#4c9dba','#b0a15d','#6d9b6c','#d17b45','#7d75b8','#c0c5c2','#bd6680','#527d91','#a58b54'][c.id%10],c)}});document.querySelectorAll('[data-car]').forEach(b=>b.onclick=()=>{const id=+b.dataset.car,c=CARS[id];if(carOwned(id)){state.activeCarId=String(id);state.hasCivic=id===0;state.active=id===0?'civic':String(id);save();render();$('dealerMessage').textContent=c.name+' kiválasztva a garázsban.'}else if(!own&&state.money>=c.price){state.money-=c.price;if(!state.ownedCars.includes(String(id)))state.ownedCars.push(String(id));state.activeCarId=String(id);state.hasCivic=id===0;state.active=String(id);save();render();$('dealerMessage').textContent=c.name+' megvásárolva és a garázsba került.'}else{$('dealerMessage').textContent='Nincs elég kredit ehhez az autóhoz.'}renderCatalog()})} $('carSearch').addEventListener('input',renderCatalog);$('carFilter').addEventListener('change',renderCatalog);renderCatalog();
+$('resetSave').onclick=()=>{if(!confirm('Biztosan törlöd a helyi mentést és új karaktert kezdesz?'))return;state={...defaults};save();resetRace()};window.addEventListener('resize',()=>{drawGarage();drawTrack();drawTune()});
+function factoryPaint(c){
+ const themes=['#c52f3b','#246a9e','#c6a84b','#4c8b62','#e9e9e9','#8d55d9','#15191e'];
+ return c.id===0?'#8d55d9':themes[(c.id*3+Math.floor(c.id/5))%themes.length]
+}
+function inspectModel(id){
+ const list=Array.from($('catalog').querySelectorAll('canvas'));
+ const i=list.findIndex(el=>el.id==='preview-'+id);
+ if(i<0)return;
+
+ const c=CARS[id],g=$('preview-large').getContext('2d');
+ $('modelIndex').textContent='MODELL • '+(i+1)+' / '+list.length;
+ $('modelName').textContent=c.name;
+ $('modelStats').textContent=[c.year,c.engine,c.drive,c.hp+' LE',c.torque+' Nm'].join(' • ');
+ g.imageSmoothingEnabled=false;g.drawImage(list[i],0,0,720,264);
+ const step=n=>inspectModel(+list[(i+n+list.length)%list.length].id.slice(8));
+ $('prevModel').onclick=()=>step(-1);$('nextModel').onclick=()=>step(1);
+ if(!$('viewer').open)$('viewer').showModal()
+}
+$('closeModel').onclick=()=>$('viewer').close();
+function renderCatalog(){const q=($('carSearch').value||'').toLowerCase(),f=$('carFilter').value;const list=CARS.filter(c=>(!q||c.name.toLowerCase().includes(q)||c.engine.toLowerCase().includes(q)||c.make.toLowerCase().includes(q))&&(f==='all'||(f==='owned'&&carOwned(c.id))||(f==='available'&&!carOwned(c.id))||c.drive===f));$('catalogCount').textContent=list.length+' / 100 modell';$('catalog').innerHTML=list.map(c=>{const own=carOwned(c.id),active=c.id===activeModel().id;return `<article class="catalog-card"><strong>${c.name}</strong><canvas class="catalog-preview" id="preview-${c.id}" width=360 height=132></canvas><small>${c.year} • ${c.engine}<br>${c.hp} LE • ${c.torque} Nm<br>${c.drive} • ${c.body.toUpperCase()}</small><div class="row" style="margin:5px 0 8px"><b>${c.price?fmt(c.price):'KEZDŐAUTÓ'}</b><span class="owned">${own?(active?'AKTÍV':'SAJÁT'):''}</span></div><button class="${own?'good':'primary'}" data-car="${c.id}">${own?(active?'KIVÁLASZTVA':'GARÁZSBA'): 'MEGVÁSÁROL'}</button></article>`}).join('');list.forEach(c=>{const cv=$('preview-'+c.id);if(cv){const cx=cv.getContext('2d');cx.imageSmoothingEnabled=false;cx.fillStyle='#151f22';cx.fillRect(0,0,360,132);cx.fillStyle='#263337';cx.fillRect(0,94,360,38);cx.canvas.tabIndex=0;cx.canvas.setAttribute('role','button');cx.canvas.setAttribute('aria-label',c.name+' nagyítása');
+ cx.canvas.onclick=()=>inspectModel(c.id);cx.canvas.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();inspectModel(c.id)}};
+ drawCar(cx,7,5,.95,factoryPaint(c),c)}});document.querySelectorAll('[data-car]').forEach(b=>b.onclick=()=>{const id=+b.dataset.car,c=CARS[id];if(carOwned(id)){state.activeCarId=String(id);if(id===0)state.hasCivic=true;state.active=id===0?'civic':String(id);save();render();$('dealerMessage').textContent=c.name+' kiválasztva a garázsban.'}else if(state.money>=c.price){state.money-=c.price;if(!state.ownedCars.includes(String(id)))state.ownedCars.push(String(id));if(id!==0&&!state.carBuilds[String(id)])buildFor(String(id)).paint=factoryPaint(c);
+ state.activeCarId=String(id);if(id===0)state.hasCivic=true;state.active=String(id);save();render();$('dealerMessage').textContent=c.name+' megvásárolva és a garázsba került.'}else{$('dealerMessage').textContent='Nincs elég kredit ehhez az autóhoz.'}renderCatalog()})} $('carSearch').addEventListener('input',renderCatalog);$('carFilter').addEventListener('change',renderCatalog);renderCatalog();
 render();resetRace();
 if('serviceWorker'in navigator&&location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 })();
