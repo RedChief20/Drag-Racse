@@ -17,3 +17,6 @@ Elkészült a három kategóriás kosár és a négy meglévő táv mellé háro
 
 ## Versenyvezérlés
 A pedálok a menüben és eredményhirdetéskor rejtettek, a rajtlámpáknál csak a gáz érhető el. A folyamatos gázadást érintésemulációval teszteltük. Az eredménylap a megtett távot, sebességet és időt mutatja. A Pixel Car Racer kézi váltása és a DynoRacer rajtja és időlapja alapján későbbi lehetőség a reakcióidő és a részidők mérése.
+
+## Részidők
+Az eredménylap a cél előtt elért 60 lábas, ⅛, ¼ és ½ mérföldes pontok áthaladási idejét mutatja, a két szimulációs lépés között interpolálva. A mentés formátuma változatlan. A tests/cups.cjs és tests/landscape.cjs Chromium alatt sikeres volt, beleértve a részidők számát, sorrendjét, új futamnál törlését, a három kupát és az érintésvezérlést. Következő lépés a zöld jelzés utáni reakcióidő mérése, külön kezelve az előre nyomott gázt.

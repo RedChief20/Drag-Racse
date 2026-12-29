@@ -21,10 +21,14 @@ await p.reload();assert.equal(await p.evaluate(()=>api.activeBuild().turbo),1)
 await click('[data-tab=race]')
 for(let d of [201.168,402.336,804.672,1609.344]){
  await p.selectOption('#distance',String(d));assert.equal((await run(true))[0],d)
+ const rows=await p.locator('#slip div').allTextContents()
+ const times=rows.map(row=>parseFloat(row.split(' · ')[1]))
+ assert(times.every((t,i)=>t>(times[i-1]||0)))
+ assert.equal(rows.length,1+[201.168,402.336,804.672].filter(m=>m<d).length)
 }
 await mode(1);console.log(await run(true));await p.reload();await click('[data-tab=race]');await mode(1)
 assert.equal(await p.evaluate(()=>api.state.cupRounds[1]),1)
-console.log(await run(false));assert.equal(await p.evaluate(()=>api.state.cupRounds[1]),0)
+console.log(await run(false));assert.equal(await p.locator("#slip div").count(),0);assert.equal(await p.evaluate(()=>api.state.cupRounds[1]),0)
 await p.evaluate(()=>{api.activeBuild().engineSwap=4;api.activeBuild().tires=3})
 for(let i of [1,2,3]){
  await mode(i)
