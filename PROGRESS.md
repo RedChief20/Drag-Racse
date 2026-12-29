@@ -23,3 +23,6 @@ Az eredménylap a cél előtt elért 60 lábas, ⅛, ¼ és ½ mérföldes ponto
 
 ## Rajtreakció
 A zöld jelzéstől az első gázadásig eltelt idő azonnal és a célban is látható. Az előre nyomott gázt külön jelzi a játék. A mentések és a versenyfizika változatlanok. Chromium alatt a tests/landscape.cjs ellenőrizte az előre nyomott érintőpedált, az új rajtot, a késleltetett szóközt, az első mérés megőrzését és az eredménylapot. A tests/cups.cjs is sikeres volt. Következő lépés az egyéni legjobb reakcióidő mentése és kijelzése.
+
+## Egyéni reakciórekord
+A befejezett futamok legjobb mért reakciója ezredmásodpercben mentődik, a garázsban és az eredménylapon látható. Az előre nyomott gáz nem számít rekordnak. A tests/landscape.cjs és tests/cups.cjs Chromium alatt sikeres, az újratöltést és a lassabb eredmény kizárását is ellenőriztük. A részidőteszt állandó ellenfélerőt használ. Az iPhone tanúsítványhibája ezen a hálózaton nem reprodukálható. Következő lépés a távonkénti meglévő időrekordok megjelenítése.

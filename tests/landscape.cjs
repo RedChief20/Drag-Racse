@@ -30,6 +30,10 @@ await p.tap('#gas')
 assert.equal(await p.innerText('#raceStatus'),reaction)
 await p.waitForSelector('#slip span',{timeout:45000})
 assert.equal(await p.innerText('#slip span'),reaction)
+const best=reaction.split(' • ')[1]
+assert.equal(await p.innerText('#slip strong'),'Legjobb reakció • '+best)
+await p.reload()
+assert.equal(await p.innerText('#reactionBest'),best)
 await p.tap('#expand');await p.waitForTimeout(150);assert(await p.evaluate(()=>!!document.fullscreenElement));await p.tap('#expand');assert(!errors.length)
 }finally{await b.close()}
 })()

@@ -5,8 +5,8 @@ try{
 let p=await b.newPage({serviceWorkers:'block'}),errors=[];
 await p.route('**/*',r=>!r.request().url().startsWith('http://127.')?r.abort():r.fulfill({path:'.'+new URL(r.request().url()).pathname}));p.setDefaultTimeout(5000)
 p.on('pageerror',e=>{errors.push(e);console.log(e.message)});
-await p.route('**/index.html',r=>r.fulfill({contentType:'text/html',body:fs.readFileSync('index.html','utf8').replace('render();resetRace();\nif(',`window.api={state,activeBuild,run(win){
- startRace();clearTimeout(timer);cancelAnimationFrame(frame);staging=false;running=true;gas=win;launchFactor=1.32;
+await p.route('**/index.html',r=>r.fulfill({contentType:'text/html',body:fs.readFileSync('index.html','utf8').replace('render();resetRace();\nif(',`window.api={state,activeBuild,record(ms){reactionMs=ms;finishReaction();return state.bestReactionMs},run(win){
+ startRace();clearTimeout(timer);cancelAnimationFrame(frame);staging=false;running=true;gas=win;launchFactor=1.32;if(!mode)aiPower=0.6; // Fixed opponent for repeatable split checks.
  const meters=track;let time=last;
  for(let i=0;running&&i<5000;i++){if(rpm>6100&&gear<5)$('shift').click();loop(time+=40);cancelAnimationFrame(raf)}
  if(running)throw Error('timeout');return [meters,$('raceStatus').textContent,state.money]
@@ -18,6 +18,7 @@ const click=s=>p.click(s),mode=i=>click('#modes button:nth-child('+(i+1)+')'),ru
 await click('[data-tab=tune]');await click('#ecu + div button:nth-child(2)');await click('#categories button:nth-child(2)');await click('#turbo + div button:nth-child(2)');console.log(await p.innerText('#cart'))
 await click('#applyTune');assert.equal(await p.evaluate(()=>api.state.money),800)
 await p.reload();assert.equal(await p.evaluate(()=>api.activeBuild().turbo),1)
+assert.deepEqual(await p.evaluate(()=>[250,320,null,185].map(api.record)),[250,250,250,185])
 await click('[data-tab=race]')
 for(let d of [201.168,402.336,804.672,1609.344]){
  await p.selectOption('#distance',String(d));assert.equal((await run(true))[0],d)
