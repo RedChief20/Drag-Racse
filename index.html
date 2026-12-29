@@ -1,242 +1,49 @@
 <!doctype html>
 <html lang="hu">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<meta name="theme-color" content="#10101a"><title>Drag Racse</title><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Drag Racse"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="apple-touch-icon" href="icons/icon-192.png">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#101018"><title>Drag Racse 2.0</title>
+<link rel="manifest" href="./manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Drag Racse"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="apple-touch-icon" href="./icons/icon-192.png">
 <style>
-:root{--bg:#090b14;--panel:#171b2b;--purple:#9b63ff;--muted:#a9b0c7;--green:#73f0a2;--red:#ff596b}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -10%,#403064 0%,#17182a 35%,#090b14 75%);color:#f7f5ff;font-family:system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}header{padding:18px 16px 8px;display:flex;justify-content:space-between;align-items:center}h1{font-size:27px;letter-spacing:2px;margin:0;font-weight:950;text-shadow:0 0 18px #a66cff55}h1 span{color:#b88cff}.tag{font-size:11px;color:#c8b7ef;border:1px solid #554078;border-radius:20px;padding:5px 9px}.wrap{max-width:760px;margin:auto;padding:0 12px 24px}.panel{background:linear-gradient(145deg,#242941ee,#121725f5);border:1px solid #45415f;border-radius:17px;padding:14px;margin:11px 0;box-shadow:0 10px 28px #0008,inset 0 1px #ffffff0b}.row{display:flex;gap:9px;align-items:center;justify-content:space-between;flex-wrap:wrap}.label{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:1px}.value{font-size:21px;font-weight:850;font-variant-numeric:tabular-nums}.selects{display:flex;gap:8px;align-items:center}select,button{font:inherit;color:#fff;background:linear-gradient(180deg,#383451,#27253b);border:1px solid #5b5278;border-radius:10px;padding:10px 12px}select{flex:1;min-width:0}button{font-weight:850;cursor:pointer;touch-action:manipulation;box-shadow:0 3px 0 #090a12;transition:filter .12s,transform .12s}button:active{transform:translateY(2px);filter:brightness(1.18)}button.primary{background:linear-gradient(135deg,#9a5cff,#6734d8);border:0}button:disabled{opacity:.45}.track{padding:0;overflow:hidden}.tracktop{padding:12px 14px;display:flex;justify-content:space-between;align-items:center}.canvasbox{background:#0b0e18;border-top:1px solid #51466f;border-bottom:1px solid #51466f;box-shadow:inset 0 0 24px #0008}canvas{display:block;width:100%;height:auto;image-rendering:pixelated;background:#10131f}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.stat{background:linear-gradient(180deg,#171b2c,#0d101b);border:1px solid #33334c;border-radius:11px;padding:10px;text-align:center;box-shadow:inset 0 1px #ffffff0a}.stat .value{font-size:19px}.controls{display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px}.control{min-height:66px;font-size:16px}.gas{background:linear-gradient(145deg,#148e55,#08653c);border:1px solid #40d68b}.shift{background:linear-gradient(145deg,#7445d7,#48258f)}.brake{background:linear-gradient(145deg,#b13a4a,#74202e)}.small{font-size:12px;color:var(--muted);line-height:1.45}.bar{height:9px;background:#090911;border-radius:10px;overflow:hidden;margin-top:8px}.fill{height:100%;width:0;background:linear-gradient(90deg,#7a43ed,#5de6a0);transition:width .08s}.lights{display:flex;gap:7px}.light{width:12px;height:12px;border-radius:50%;background:#494554;box-shadow:inset 0 0 0 1px #777}.light.on{background:#ffcb54;box-shadow:0 0 12px #ffcb54}.light.go{background:#54ee92;box-shadow:0 0 12px #54ee92}.garagegrid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:10px}.garagegrid .field{min-width:0}.garagegrid select{width:100%}.carline{display:flex;align-items:center;justify-content:space-between;gap:10px}.carline .value{font-size:18px}.carbadge{font-size:11px;color:#d9c8ff;background:#30234a;border-radius:20px;padding:5px 9px;white-space:nowrap}@media(max-width:420px){.garagegrid{grid-template-columns:1fr 1fr}}.dynoCanvas{width:100%;height:auto;background:#10121b;border:1px solid #39364d;border-radius:10px;image-rendering:pixelated}.footer{text-align:center;color:#8f8da3;font-size:11px;padding:12px}
-@media(max-width:420px){h1{font-size:23px}.stats{grid-template-columns:repeat(2,1fr)}.control{min-height:72px}}
+:root{--bg:#0b0c12;--panel:#171923;--panel2:#202331;--line:#393b4b;--purple:#a879ff;--gold:#ffbf58;--green:#62e6a1;--muted:#a5a8b8;--red:#ff6677}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#39304f 0,#171722 35%,#090a0f 78%);color:#f6f3ff;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh;padding-bottom:env(safe-area-inset-bottom)}button,select{font:inherit;color:inherit}button{border:1px solid #56516d;background:linear-gradient(#383548,#262536);border-radius:10px;padding:11px 13px;font-weight:850;box-shadow:0 3px 0 #09090d;touch-action:manipulation;cursor:pointer}button:active{transform:translateY(2px);box-shadow:0 1px 0 #09090d}button:disabled{opacity:.42;cursor:not-allowed}.primary{background:linear-gradient(135deg,#a16aff,#7041d4);border:0}.good{background:linear-gradient(135deg,#169a62,#08633f);border-color:#45d899}.danger{background:linear-gradient(135deg,#b54457,#762737)}select{width:100%;background:#10121c;border:1px solid #49465b;border-radius:9px;padding:10px;min-width:0}.top{max-width:900px;margin:auto;padding:17px 14px 8px;display:flex;justify-content:space-between;align-items:center;gap:12px}.brand{font-weight:1000;font-size:26px;letter-spacing:2px}.brand span{color:var(--purple)}.version{font-size:10px;color:#d4c2ff;border:1px solid #625080;padding:5px 8px;border-radius:20px;white-space:nowrap}.wrap{max-width:900px;margin:auto;padding:0 12px 30px}.wallet{display:flex;gap:8px;align-items:center;background:#171824;border:1px solid var(--line);border-radius:12px;padding:10px 13px;font-weight:900}.wallet b{color:var(--gold)}.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:12px 0}.tab{font-size:12px;padding:12px 4px;color:#c9c5d8}.tab.active{background:linear-gradient(135deg,#9b68f4,#5d39a9);border-color:#b69aff;color:white}.screen{display:none}.screen.active{display:block}.panel{background:linear-gradient(145deg,#222433f2,#141620f5);border:1px solid #3c3d50;border-radius:16px;padding:14px;margin:10px 0;box-shadow:0 12px 28px #0005,inset 0 1px #ffffff0a}.row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.muted{color:var(--muted);font-size:12px;line-height:1.45}.eyebrow{font-size:10px;letter-spacing:1.5px;color:#b9a6df;text-transform:uppercase}.carname{font-size:21px;font-weight:950;margin-top:3px}.chip{font-size:10px;border-radius:20px;background:#302442;color:#e3d3ff;padding:5px 9px}.art{width:100%;height:auto;display:block;background:#10131c;border:1px solid #3d3c50;border-radius:12px;image-rendering:pixelated}.specs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}.spec{background:#10121b;border:1px solid #343647;border-radius:10px;padding:9px;text-align:center}.spec strong{display:block;font-size:17px}.spec span{font-size:10px;color:var(--muted)}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:9px}.field label{display:block;color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:1px;margin:0 0 5px}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.actions button{flex:1}.racehud{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.racehud .spec strong{font-variant-numeric:tabular-nums}.track{background:#0d1018;border:1px solid #38394a;border-radius:12px;overflow:hidden}.track canvas{width:100%;height:auto;display:block;image-rendering:pixelated}.lights{display:flex;gap:7px}.light{width:13px;height:13px;border-radius:50%;background:#444451}.light.on{background:#ffc65c;box-shadow:0 0 12px #ffc65c}.light.go{background:#4de89a;box-shadow:0 0 14px #4de89a}.pedals{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:10px}.pedals button{min-height:65px;font-size:14px}.gas{background:linear-gradient(145deg,#15965e,#075b39)}.shift{background:linear-gradient(145deg,#774bd3,#452584)}.brake{background:linear-gradient(145deg,#b34455,#762536)}.progress{height:9px;background:#080a10;border-radius:20px;overflow:hidden;margin-top:8px}.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,#8c5bea,#5ce4a0)}.carlist{display:grid;grid-template-columns:1fr 1fr;gap:8px}.carcard{background:#10121b;border:1px solid #36384a;border-radius:11px;padding:10px}.carcard strong{display:block;font-size:13px}.carcard small{color:var(--muted)}.notice{padding:10px;border:1px solid #4a3e65;background:#211c30;border-radius:10px;font-size:12px;color:#d6c9f3;margin-top:10px}.footer{text-align:center;color:#77798a;font-size:10px;padding:14px}@media(min-width:650px){.garagecols{display:grid;grid-template-columns:1.25fr .75fr;gap:10px}.garagecols .panel{margin:10px 0}}@media(max-width:390px){.brand{font-size:22px}.tab{font-size:10px}.carname{font-size:18px}.specs{gap:5px}.spec{padding:7px 4px}}
 </style></head>
 <body>
-<header><h1>DRAG <span>RACSE</span></h1><div class="tag">PIXEL DRAG • OLDALNÉZET • PIXEL GARÁZS 1.9</div></header>
+<header class="top"><div class="brand">DRAG <span>RACSE</span></div><div class="version">2.0 • MOBILE EDITION</div></header>
 <main class="wrap">
-<section class="panel"><div class="carline"><div><div class="label">Garázs • autógyűjtemény</div><div class="value" id="carName">Honda Civic EK4 VTi</div></div><span class="carbadge" id="carCount">1 / 100</span></div><div class="garagegrid"><div class="field"><div class="label">Válassz autót</div><select id="carSelect"></select></div><div class="field"><div class="label">Fényezés</div><select id="paintSelect"><option value="#873cff">Lila metál</option><option value="#e63e4e">Piros</option><option value="#e8e8ed">Fehér</option><option value="#252a35">Fekete</option><option value="#2386e8">Kék</option><option value="#38a66a">Zöld</option><option value="#e7b52d">Sárga</option><option value="#a7a7b2">Ezüst</option></select></div></div><div class="row" style="margin-top:10px"><span class="small" id="carEngine">B16A2 • elsőkerék-hajtás</span><strong id="carPower">160 LE</strong></div><div class="small" style="margin-top:7px">100 választható autó. A kiválasztott autó és a fényezés ezen a készüléken megmarad.</div></section>
-<section class="panel">
-<div class="row"><div><div class="label">Műhely • külső tuning</div><strong>Építsd meg a saját géped!</strong></div><span class="tag">OPTIKAI CSOMAG</span></div>
-<div class="canvasbox" style="margin-top:12px;border:1px solid #39364d;border-radius:12px;overflow:hidden"><canvas id="garagePreview" width="720" height="230" style="width:100%;height:auto;image-rendering:pixelated"></canvas></div>
-<div class="small" style="margin-top:9px">Kizárólagos oldalnézet • minden autó és tuningelem oldalról látható.</div><div class="garagegrid" style="margin-top:12px">
-<div class="field"><div class="label">Felni</div><select id="wheelSelect"><option value="street">Utcai 5 küllős</option><option value="mesh">BBS hálós</option><option value="deep">Deep dish</option><option value="racing">Versenyfelni</option></select></div>
-<div class="field"><div class="label">Hátsó szárny</div><select id="spoilerSelect"><option value="none">Gyári / nincs</option><option value="low">Alacsony ducktail</option><option value="gt">GT nagy szárny</option></select></div>
-<div class="field"><div class="label">Hasmagasság</div><select id="rideSelect"><option value="0">Gyári magasság</option><option value="4">Enyhén ültetett</option><option value="8">Nagyon ültetett</option></select></div>
-<div class="field"><div class="label">Lökhárító</div><select id="bumperSelect"><option value="stock">Gyári</option><option value="sport">Sportos</option><option value="wide">Widebody</option></select></div>
-</div><p class="small" style="margin-bottom:0;margin-top:9px">A módosítások azonnal látszanak az autón, és elmentődnek ezen a készüléken.</p>
-</section>
-<section class="panel" id="performancePanel"><div class="row"><div><div class="label">Performance • motor és hajtás</div><strong>Építs erősebb motort!</strong></div><span class="tag">ÚJ • 1.4</span></div>
-<div class="garagegrid" style="margin-top:10px">
-<div class="field"><div class="label">Motorprogram</div><select id="ecuSelect"><option value="0">Gyári ECU</option><option value="1">Stage 1 • utcai</option><option value="2">Stage 2 • sport</option><option value="3">Stage 3 • verseny</option></select></div>
-<div class="field"><div class="label">Feltöltés</div><select id="turboSelect"><option value="0">Szívó motor</option><option value="1">Kis turbó</option><option value="2">Nagy turbó</option><option value="3">Versenyturbó</option></select></div>
-<div class="field"><div class="label">Váltó</div><select id="gearboxSelect"><option value="0">Gyári 5 fokozat</option><option value="1">Rövid áttétel</option><option value="2">Hosszú áttétel</option><option value="3">Verseny 6 fokozat</option></select></div>
-<div class="field"><div class="label">Gumi</div><select id="tireSelect"><option value="0">Utcai gumi</option><option value="1">Sport gumi</option><option value="2">Drag radial</option><option value="3">Slick</option></select></div></div>
-<div class="row" style="margin-top:12px"><span class="small">Becsült teljesítmény</span><strong id="powerReadout">160 LE • 150 Nm</strong></div><div class="bar"><div class="fill" id="powerBar" style="width:22%"></div></div><p class="small">A motorerő, a nyomaték, a váltó áttétele és a gumik tapadása közvetlenül befolyásolja a gyorsulást és a végsebességet. A beállítások automatikusan mentődnek.</p></section>
-<section class="panel"><div class="row"><div><div class="label">Dyno • teljesítménymérés</div><strong>Görgős fékpad</strong></div><button class="primary" id="dynoRun">MÉRÉS INDÍTÁSA</button></div><canvas id="dynoCanvas" class="dynoCanvas" width="720" height="230" style="margin-top:10px"></canvas><div class="stats" style="margin-top:9px"><div class="stat"><div class="label">Max. teljesítmény</div><div class="value" id="dynoHP">— LE</div></div><div class="stat"><div class="label">Max. nyomaték</div><div class="value" id="dynoTorque">— Nm</div></div><div class="stat"><div class="label">Mérési fordulat</div><div class="value" id="dynoRPM">— rpm</div></div><div class="stat"><div class="label">Tapadás</div><div class="value" id="gripReadout">100%</div></div></div></section>
-<section class="panel"><div class="label" style="margin-bottom:8px">Versenytáv kiválasztása</div><div class="selects"><select id="distance"><option value="201.168">1/8 mérföld • 201 m</option><option value="402.336" selected>1/4 mérföld • 402 m</option><option value="804.672">1/2 mérföld • 805 m</option><option value="1609.344">1 mérföld • 1609 m</option></select><button class="primary" id="start">RAJT!</button></div></section>
-<section class="panel track"><div class="tracktop"><div><div class="label">Versenypálya</div><strong id="raceStatus">Készen állsz?</strong></div><div class="lights"><i class="light" id="l1"></i><i class="light" id="l2"></i><i class="light" id="l3"></i><i class="light" id="l4"></i></div></div><div class="canvasbox"><canvas id="scene" width="720" height="280"></canvas></div><div style="padding:12px 14px"><div class="row"><span class="small">Megtett táv</span><strong id="distanceText">0 / 402 m</strong></div><div class="bar"><div class="fill" id="progress"></div></div></div></section>
-<section class="panel"><div class="stats"><div class="stat"><div class="label">Sebesség</div><div class="value"><span id="speed">0</span><small> km/h</small></div></div><div class="stat"><div class="label">Fordulat</div><div class="value"><span id="rpm">900</span><small> rpm</small></div></div><div class="stat"><div class="label">Fokozat</div><div class="value" id="gear">N</div></div><div class="stat"><div class="label">Idő</div><div class="value" id="time">0.00</div></div></div></section>
-<section class="panel"><div class="controls"><button class="control brake" id="brake">FÉK</button><button class="control shift" id="shift">VÁLTÁS<br><small>felkapcsolás</small></button><button class="control gas" id="gas">GÁZ<br><small>tartsd nyomva</small></button></div><p class="small" style="margin-bottom:0">Indítsd el a futamot, tartsd nyomva a GÁZ gombot, majd válts fel, mielőtt a fordulat eléri a piros tartományt. Asztali gépen: Space = gáz, ↑ = váltás, ↓ = fék.</p></section>
-<section class="panel"><div class="row"><div><div class="label">Következő fejlesztés</div><strong>Motor • váltó • futómű tuning</strong></div><span class="tag">KÖVETKEZIK</span></div><p class="small" style="margin-bottom:0">A műhelyben már állítható a felni, a szárny, a hasmagasság és a lökhárító. A műhely és az autók részletgazdagabb pixel-art rétegeket kaptak. A következő cél a valóban egyedi, típusonként felismerhető karosszéria.</p></section>
-<div class="footer">DRAG RACSE • saját fejlesztésű játékprototípus</div>
+<div class="row"><div class="muted">A saját garázsod • Kezdőautó: Civic EK4 VTi</div><div class="wallet">CREDIT <b id="money">2 500 ₡</b></div></div>
+<nav class="tabs"><button class="tab active" data-tab="garage">GARÁZS</button><button class="tab" data-tab="race">VERSENY</button><button class="tab" data-tab="tune">MŰHELY</button><button class="tab" data-tab="dealer">KERESKEDÉS</button></nav>
+<section id="garage" class="screen active"><div class="garagecols"><div class="panel"><div class="row"><div><div class="eyebrow">Aktív autó</div><div class="carname" id="activeName">Honda Civic EK4 VTi</div></div><span class="chip" id="carTag">KEZDŐAUTÓ</span></div><canvas class="art" id="garageCanvas" width="720" height="300" style="margin-top:12px"></canvas><div class="specs"><div class="spec"><strong id="hpStat">160 LE</strong><span>TELJESÍTMÉNY</span></div><div class="spec"><strong id="nmStat">150 Nm</strong><span>NYOMATÉK</span></div><div class="spec"><strong id="mileStat">0</strong><span>GYŐZELEM</span></div></div><div class="row" style="margin-top:12px"><span class="muted" id="garageDescription">1998 • RP-25P lila metál • B16A2</span><span class="chip">OLDALNÉZET</span></div><div class="actions"><button class="primary" id="goRace">VERSENYRE!</button><button class="danger" id="sellCar">AUTÓ ELADÁSA</button></div><p class="muted" id="sellInfo">A kezdő Civic eladható. Később a kereskedésben újra megvásárolhatod.</p></div>
+<div class="panel"><div class="eyebrow">Karrier állás</div><div class="carname">Versenyzői profil</div><div class="specs" style="grid-template-columns:1fr 1fr"><div class="spec"><strong id="wins">0</strong><span>GYŐZELEM</span></div><div class="spec"><strong id="races">0</strong><span>VERSENY</span></div></div><div class="notice">A haladás automatikusan mentődik ezen az eszközön. A mentés böngészőváltás vagy tárhelytörlés esetén nem feltétlenül vihető át.</div><div class="actions"><button id="resetSave">ÚJ KARAKTER</button></div><p class="muted">A 2.0 jelenlegi fejlesztési változata. A tartalom és a funkciók fokozatosan bővülnek.</p></div></div></section>
+<section id="race" class="screen"><div class="panel"><div class="row"><div><div class="eyebrow">Drag strip</div><div class="carname">Negyedmérföldes kihívás</div></div><div class="lights"><i class="light" id="l1"></i><i class="light" id="l2"></i><i class="light" id="l3"></i><i class="light" id="l4"></i></div></div><div class="track" style="margin-top:12px"><canvas id="raceCanvas" width="720" height="260"></canvas></div><div class="racehud" style="margin-top:10px"><div class="spec"><strong id="speed">0 km/h</strong><span>SEBESSÉG</span></div><div class="spec"><strong id="rpm">900</strong><span>FORDULAT</span></div><div class="spec"><strong id="elapsed">0.00 s</strong><span>IDŐ</span></div></div><div class="progress"><i id="raceProgress"></i></div><div class="row" style="margin-top:10px"><span class="muted" id="raceStatus">Állj készen a rajtra!</span><button class="primary" id="startRace">RAJT INDÍTÁSA</button></div><div class="pedals"><button class="gas" id="gas">GÁZ<br>NYOMD ÉS TARTSD</button><button class="shift" id="shift">VÁLTÁS<br>1 → 2 → 3 → 4 → 5</button><button class="brake" id="brake">FÉK</button></div><p class="muted">Tartsd nyomva a gázt, majd válts a megfelelő fordulaton. A verseny végén a helyezés és az idő alapján pénzjutalmat kapsz.</p></div></section>
+<section id="tune" class="screen"><div class="panel"><div class="eyebrow">Műhely / fejlesztések</div><div class="carname">Teljesítmény tuning</div><canvas class="art" id="tuneCanvas" width="720" height="230" style="margin-top:10px"></canvas><div class="grid2" style="margin-top:12px"><div class="field"><label>Motorvezérlés</label><select id="ecu"><option value="0">Gyári ECU • ingyen</option><option value="1">Stage 1 • 700 ₡</option><option value="2">Stage 2 • 1 400 ₡</option><option value="3">Stage 3 • 2 500 ₡</option></select></div><div class="field"><label>Feltöltés</label><select id="turbo"><option value="0">Szívó motor • ingyen</option><option value="1">Kis turbó • 1 000 ₡</option><option value="2">Nagy turbó • 2 200 ₡</option><option value="3">Versenyturbó • 4 000 ₡</option></select></div><div class="field"><label>Váltó</label><select id="gearbox"><option value="0">Gyári 5 fokozat • ingyen</option><option value="1">Rövid áttétel • 600 ₡</option><option value="2">Versenyváltó • 1 500 ₡</option></select></div><div class="field"><label>Gumik</label><select id="tires"><option value="0">Utcai • ingyen</option><option value="1">Sport • 500 ₡</option><option value="2">Drag radial • 1 200 ₡</option><option value="3">Slick • 2 000 ₡</option></select></div></div><div class="row" style="margin-top:12px"><strong id="tunePower">160 LE • 150 Nm</strong><button class="primary" id="applyTune">FEJLESZTÉS MEGVÉTELE</button></div><p class="muted">A kiválasztott csomagok ára csak a módosítások különbözetét számolja fel. A motor és a tapadás a versenyre is hatással van.</p></div></section>
+<section id="dealer" class="screen"><div class="panel"><div class="eyebrow">Autókereskedés</div><div class="carname">Használtautó-piac</div><p class="muted">A Civic EK4 a kezdőautód. Ha eladod, itt később bármikor újra megveheted.</p><div class="carlist"><div class="carcard"><strong>Honda Civic EK4 VTi</strong><small>1998 • B16A2 • 160 LE</small><div class="row" style="margin-top:9px"><b>3 500 ₡</b><button class="primary" id="buyCivic">MEGVESZEM</button></div></div><div class="carcard"><strong>Toyota AE86 Trueno</strong><small>1985 • 4A-GE • 130 LE</small><div class="row" style="margin-top:9px"><b>4 800 ₡</b><button disabled>HAMAROSAN</button></div></div><div class="carcard"><strong>Nissan Silvia S15</strong><small>1999 • SR20DET • 250 LE</small><div class="row" style="margin-top:9px"><b>8 500 ₡</b><button disabled>HAMAROSAN</button></div></div><div class="carcard"><strong>Honda Integra DC2 Type R</strong><small>1998 • B18C • 200 LE</small><div class="row" style="margin-top:9px"><b>7 200 ₡</b><button disabled>HAMAROSAN</button></div></div></div><div class="notice" id="dealerMessage">A kereskedés jelenleg fejlesztés alatt áll. Elsőként a Civic visszavásárlása működik.</div></div></section>
+<div class="footer">DRAG RACSE 2.0 • ORIGINAL PIXEL DRAG PROJECT • iOS + ANDROID</div>
 </main>
 <script>
-const c=document.getElementById('scene');let ctx=c.getContext('2d');ctx.imageSmoothingEnabled=false;
-const $=id=>document.getElementById(id);let running=false,finished=false,gas=false,braking=false,gear=0,speed=0,rpm=900,dist=0,elapsed=0,last=0,lights=0,lightTimer=0,track=402.336,raf=0;
-function rect(x,y,w,h,col){ctx.fillStyle=col;ctx.fillRect(Math.round(x),Math.round(y),Math.round(w),Math.round(h))}
-let paintColor="#873cff";let wheelStyle='street',spoilerStyle='none',rideHeight=0,bumperStyle='stock';let wheelSpin=0,ecuStage=0,turboStage=0,gearboxStage=0,tireStage=0,dynoBusy=false;let basePower=160,currentTorque=150;
-function drawCar(x,y,s){
-ctx.save();ctx.translate(x,y+rideHeight);ctx.scale(s,s);
-const isEK4=activeCar===0;
-const isHatch=[1,2,8,10,15,26,32,35,38,52,53,54,55,71,72,75,76,77,80,81,82].includes(activeCar);
-const isCoupe=[5,6,11,12,13,16,17,18,19,23,24,25,27,28,29,30,31,33,34,37,45,46,51,62,63,64,65,66,67,68,69,83,84,85,86,87,88,89,90,91,92,93,94,95,96,97,98,99].includes(activeCar);
-const carNameNow=(carNames&&carNames[activeCar])||'Honda Civic EK4 VTi';
-const isWagon=/Avant|Tourer|RS2|RS4|RS6|Charger/i.test(carNameNow);
-const isSupercar=/Ferrari|Lamborghini|McLaren|Lotus|Porsche|NSX/i.test(carNameNow);
-const isMuscle=/Mustang|Camaro|Challenger|Hellcat|Corvette/i.test(carNameNow);
-const bodyLow=isSupercar||isCoupe;
-const wheelRear=isWagon?171:(isMuscle?170:166);
-// Detailed four-door EK4 sedan, built from crisp pixel-art layers.
-const shade='#211333',dark='#090b12',glass='#101b2c',rim='#dce2ed',hi='#f0dfff';
-// ground shadow and exhaust
-rect(5,69,206,5,'#080910');rect(18,65,177,3,'#151421');rect(197,60,10,3,'#9aa1b3');
-rect(3,64,18,2,'#ffb45c');rect(0,62,8,2,'#ffdf9a');
-// tires behind the arches
-for(const wx of [48,wheelRear]){
- rect(wx-16,45,33,25,dark);rect(wx-13,46,27,23,'#171923');
- rect(wx-10,48,21,19,'#555d6d');rect(wx-8,50,17,15,'#111722');
- if(wheelStyle==='deep'){rect(wx-8,51,16,13,'#e6e9f1');rect(wx-5,53,10,9,'#747d90');}
- if(wheelStyle==='mesh'){rect(wx-8,50,16,15,'#aeb7c9');for(let m=0;m<6;m++){ctx.save();ctx.translate(wx,57);ctx.rotate(m*Math.PI/3);ctx.fillStyle='#41495b';ctx.fillRect(-1,-7,2,14);ctx.restore()}}
- if(wheelStyle==='racing'){rect(wx-8,50,16,15,'#e7c56e');rect(wx-5,52,10,11,'#303849');}
- ctx.save();ctx.translate(wx,57);ctx.rotate(wheelSpin);ctx.fillStyle=wheelStyle==='racing'?'#f5d36e':rim;
- for(let a=0;a<8;a++){ctx.save();ctx.rotate(a*Math.PI/4);ctx.fillRect(-1.5,-7,3,7);ctx.restore()}
- ctx.restore();rect(wx-3,54,6,6,'#8e98aa');rect(wx-1,56,2,2,'#f1d4e6');
-}
-// lower chassis, skirts and bumpers
-rect(12,48,190,14,shade);rect(18,60,178,4,'#11121a');
-rect(8,38,199,16,paintColor);rect(17,51,181,9,paintColor);
-// front and rear bumper variants
-if(bumperStyle==='sport'){rect(3,47,25,11,'#171925');rect(188,47,24,11,'#171925');rect(7,51,17,3,'#b9b8cb');rect(192,51,15,3,'#b9b8cb');rect(30,58,150,3,'#171522')}
-if(bumperStyle==='wide'){rect(1,38,19,23,paintColor);rect(194,38,18,23,paintColor);rect(1,56,25,5,'#11121a');rect(188,56,24,5,'#11121a');rect(20,42,4,17,'#d6b7ff');rect(190,42,4,17,'#d6b7ff')}
-// sedan cabin: long roof, front windscreen, rear glass and four doors
-if(isEK4){
- rect(31,20,19,22,paintColor);rect(44,11,101,9,paintColor);rect(49,8,87,5,paintColor);rect(137,15,24,27,paintColor);rect(158,24,28,18,paintColor);
-}else if(isHatch){
- rect(31,20,19,22,paintColor);rect(44,11,83,9,paintColor);rect(49,8,69,5,paintColor);rect(120,12,25,9,paintColor);rect(143,20,22,22,paintColor);rect(162,29,24,13,paintColor);
-}else if(isCoupe){
- rect(31,20,19,22,paintColor);rect(44,11,111,9,paintColor);rect(49,8,97,5,paintColor);rect(147,15,24,27,paintColor);rect(168,25,18,17,paintColor);
-}else{
- rect(31,20,19,22,paintColor);rect(44,11,101,9,paintColor);rect(49,8,87,5,paintColor);rect(137,15,24,27,paintColor);rect(158,24,28,18,paintColor);
-}
-// Distinctive silhouette accents: estate roof, low supercar nose, or long muscle-car hood.
-if(isWagon){rect(44,8,111,5,paintColor);rect(145,13,18,4,paintColor);rect(163,18,22,22,paintColor);rect(145,10,3,7,'#c99cff')}
-if(isSupercar){rect(7,39,26,4,paintColor);rect(18,34,18,5,paintColor);rect(153,17,20,20,paintColor);rect(31,22,4,17,paintColor)}
-if(isMuscle){rect(24,30,35,10,paintColor);rect(46,8,105,10,paintColor);rect(145,17,28,24,paintColor);rect(171,28,17,13,paintColor)}
-// roof and pillars highlights
-rect(49,8,87,2,hi);rect(45,17,101,2,'#d8b7ff');rect(31,21,3,18,'#c99cff');rect(157,24,3,15,'#c99cff');
-// glass panes, B pillar and reflections
-if(isHatch){
- rect(36,22,30,17,glass);rect(69,14,39,24,glass);rect(111,14,31,19,glass);rect(145,22,17,15,glass);
- rect(39,23,23,2,'#9ab6d6');rect(72,16,32,2,'#9ab6d6');rect(114,16,23,2,'#9ab6d6');rect(148,24,11,2,'#9ab6d6');
- rect(65,20,3,21,'#282036');rect(109,14,3,24,'#282036');rect(143,18,3,20,'#282036');
-}else if(isCoupe){
- rect(36,22,34,17,glass);rect(73,14,63,24,glass);rect(140,19,25,18,glass);
- rect(39,23,27,2,'#9ab6d6');rect(76,16,54,2,'#9ab6d6');rect(143,21,18,2,'#9ab6d6');
- rect(70,18,3,22,'#282036');rect(137,16,3,23,'#282036');
-}else{
- rect(36,22,30,17,glass);rect(69,14,39,24,glass);rect(112,14,25,24,glass);rect(140,20,16,17,glass);
- rect(39,23,23,2,'#9ab6d6');rect(72,16,32,2,'#9ab6d6');rect(115,16,18,2,'#9ab6d6');rect(142,22,10,2,'#9ab6d6');
- rect(65,20,3,21,'#282036');rect(109,14,3,27,'#282036');rect(138,17,3,22,'#282036');
-}
-rect(39,26,2,10,'#34445d');rect(73,20,2,14,'#34445d');rect(115,20,2,14,'#34445d');
-// bonnet, trunk, fender arches and panel seams
-rect(8,37,24,3,'#d9b8ff');rect(160,38,27,3,'#d9b8ff');rect(30,43,160,2,'#5e2c91');
-rect(28,38,3,12,'#b77bff');rect(185,38,3,12,'#b77bff');
-rect(64,39,2,16,'#3b2453');rect(109,39,2,16,'#3b2453');rect(159,39,2,15,'#3b2453');
-// mirrors, handles, side moulding and rocker detail
-rect(31,27,8,4,paintColor);rect(29,26,8,2,'#ded4ee');rect(66,43,9,2,'#e6d3ff');rect(113,43,9,2,'#e6d3ff');rect(162,43,8,2,'#e6d3ff');
-rect(22,47,173,2,'#e0c3ff');rect(26,54,165,2,'#7c3db2');
-rect(30,40,156,1,'#f3dfff');rect(33,58,150,1,'#d6a5ff');
-rect(12,42,12,1,'#fff0c8');rect(188,43,10,1,'#fff0c8');rect(32,61,151,2,'#17131f');
-// Wheel arch lips, door seams and subtle reflected light create a layered pixel-art finish.
-for(const wx of [48,wheelRear]){
- rect(wx-18,43,3,8,'#281b38');rect(wx+15,43,3,8,'#281b38');
- rect(wx-15,44,2,4,'#c9a1f2');rect(wx+13,44,2,4,'#c9a1f2');
-}
-rect(29,40,4,2,'#f1dfff');rect(183,40,5,2,'#f1dfff');
-rect(34,56,145,1,'#e4bfff');rect(51,36,93,1,'#f8eaff');
-// lights, grille, plate, exhaust and small details
-rect(5,39,10,5,'#fff0d2');rect(5,45,9,5,'#ed4b65');rect(198,38,10,5,'#fff0d2');rect(199,44,9,6,'#ed3b59');
-rect(2,49,12,4,'#171923');rect(197,51,13,3,'#171923');rect(11,53,12,3,'#bfc4d2');rect(184,53,13,3,'#bfc4d2');
-rect(82,49,18,3,'#f0d36e');rect(85,50,12,1,'#fff0b2');rect(15,35,5,2,'#d8c6ed');
-// front lip, side skirt and rear diffuser
-rect(4,59,24,3,'#080a10');rect(184,59,26,3,'#080a10');rect(28,63,160,3,'#0b0c13');
-// spoiler options attached to trunk
-if(spoilerStyle==='low'){rect(7,21,23,3,'#20162e');rect(10,22,18,2,'#d9bcff');rect(12,23,3,7,'#7b718d')}
-if(spoilerStyle==='gt'){rect(5,13,39,4,'#171925');rect(9,16,4,16,'#777d91');rect(37,16,4,16,'#777d91');rect(3,11,43,3,'#d9b8ff');rect(8,10,34,2,'#f0dfff')}
-// small decal and wheel-arch lip accents
-rect(124,48,16,2,'#f3d16b');rect(42,43,12,2,'#d8c5ef');rect(153,43,10,2,'#d8c5ef');
-rect(78,46,24,2,'#f3d8ff');rect(80,48,18,1,'#a7c7e8');
-if(activeCar===0){ // EK4 VTi: four-door handles, B-pillar and discreet VTi side badge
- rect(65,42,3,10,'#4b315e');rect(109,42,3,10,'#4b315e');rect(121,46,13,3,'#e9d7ff');rect(123,46,9,1,'#fff')}
-else {rect(70,43,35,2,'#e0c3ff');rect(75,46,20,2,'#a9c5e8')}
-ctx.restore()}
-
-function drawGarage(){const gc=document.getElementById('garagePreview');if(!gc)return;const g=gc.getContext('2d');g.imageSmoothingEnabled=false;g.fillStyle='#11131e';g.fillRect(0,0,gc.width,gc.height);g.fillStyle='#1d2030';g.fillRect(0,145,gc.width,85);g.fillStyle='#34384b';g.fillRect(0,143,gc.width,3);for(let i=0;i<9;i++){g.fillStyle='#30354b';g.fillRect(i*95+15,35,45,2);g.fillRect(i*95+15,35,2,55)}g.fillStyle='#77718e';g.font='bold 17px monospace';g.fillText('GARAGE / '+(((typeof carNames!=='undefined')&&carNames[activeCar])||'EK4 VTi').toUpperCase(),22,27);g.fillStyle='#aaa5bd';g.font='13px monospace';g.fillText('WHEEL  •  BODY  •  SUSPENSION',22,213);
-// A műhely és minden jármű kizárólag oldalnézetben jelenik meg.
-// Pixel-art műhely: neonfény, szerszámos fal, padló és kizárólag oldalnézet.
-g.fillStyle='#25283b';g.fillRect(0,48,720,92);
-g.fillStyle='#343950';g.fillRect(0,137,720,5);
-for(let i=0;i<5;i++){g.fillStyle=i%2?'#55506f':'#39344f';g.fillRect(30+i*145,57,92,55);g.fillStyle='#171b29';g.fillRect(37+i*145,64,78,42);}
-g.fillStyle='#a66cff';g.fillRect(35,59,80,3);g.fillStyle='#53e6c1';g.fillRect(180,59,80,3);
-g.fillStyle='#1a1d2b';g.fillRect(0,145,720,85);
-g.fillStyle='#272b40';g.fillRect(0,146,720,2);
-g.fillStyle='#39314f';g.fillRect(60,149,600,1);
-for(let i=0;i<14;i++){g.fillStyle=i%2?'#272c40':'#30354b';g.fillRect(i*56,210,28,2);}
-g.fillStyle='#6b4c91';g.fillRect(95,177,500,1);
-for(let i=0;i<12;i++){g.fillStyle='#30354b';g.fillRect(i*65,151,35,2);}
-g.fillStyle='#5e6277';g.fillRect(32,126,656,3);
-const old=ctx;ctx=g;drawCar(125,43,2.55);ctx=old;
-g.fillStyle='#d9c8ff';g.font='bold 14px monospace';g.fillText(isNaN(activeCar)?'GARAGE':'MODEL '+String(activeCar+1).padStart(3,'0')+' / 100',560,27);
-g.fillStyle='#6b6684';g.fillRect(22,183,676,2);g.fillStyle='#a7a3ba';g.font='12px monospace';g.fillText('SIDE VIEW ONLY  •  PIXEL BODYWORK',22,202);
-}
-function draw(){let w=c.width,h=c.height;rect(0,0,w,h,'#101522');
-// Night-race sky, distant city and illuminated grandstands.
-rect(0,0,w,72,'#111a2b');for(let i=0;i<18;i++){let bx=i*43;rect(bx,35-(i%4)*7,24,39+(i%4)*7,'#20283b');rect(bx+5,43-(i%4)*7,3,3,'#e5bd72');rect(bx+14,51-(i%4)*7,3,3,'#8bd9e8')}
-rect(0,70,w,7,'#34334b');rect(0,78,w,3,'#8e72cb');
-for(let i=0;i<9;i++){let sx=i*92;rect(sx,48,3,27,'#62677d');rect(sx-8,43,19,5,'#c7c8df');rect(sx-4,38,11,5,'#fff0bd')}
-rect(0,82,w,82,'#292d3a');for(let i=0;i<22;i++){let sx=i*34;rect(sx,89+(i%3)*7,19,3,['#e85e78','#6ac9dd','#e5c16e'][i%3]);rect(sx+4,96+(i%2)*7,12,2,'#aab2c8')}
-rect(0,166,w,4,'#e3e1e9');rect(0,171,w,2,'#090a10');
-// Asphalt grain and rubber streaks.
-for(let i=0;i<90;i++){let xx=(i*83-(dist*2.2)%83);rect(xx,178+(i%5)*15,2,2,i%3?'#343746':'#454452')}
-rect(0,184,w,2,'#555260');rect(0,247,w,3,'#555260');
-for(let i=0;i<7;i++){let xx=(i*121-(dist*1.2)%121);rect(xx,218,58,2,'#343746')} 
-// dashed lane markings
-for(let i=0;i<10;i++){let xx=(i*100-(dist*3)%100);rect(xx,194,44,3,'#f1e9dc');}
-// Finish-line light wash and road-side barriers.
-for(let i=0;i<12;i++){let xx=(i*68-(dist*1.1)%68);rect(xx,160,34,4,i%2?'#e7e5ef':'#8d4560');rect(xx,252,34,4,i%2?'#e7e5ef':'#8d4560')}
-ctx.globalAlpha=.12;ctx.fillStyle='#b8a1ff';ctx.beginPath();ctx.moveTo(70,170);ctx.lineTo(225,172);ctx.lineTo(225,226);ctx.lineTo(70,205);ctx.fill();ctx.globalAlpha=1;
-// finish marker
-let finishX=650-(dist/track)*560;rect(finishX,76,5,92,'#f3f0ff');for(let j=0;j<8;j++)for(let k=0;k<4;k++)rect(finishX+(j%2)*5,78+j*10+(k%2)*5,5,5,(j+k)%2?'#111':'#fff');
-// tree lights
-auto=0;rect(22,82,7,62,'#444');for(let i=0;i<3;i++){rect(13,84+i*17,25,12,'#1a1b26');rect(18,87+i*17,7,6,i<lights?'#ffc44d':'#5b2630')}
-let carX=70+Math.min(1,dist/track)*470;drawCar(carX,112,1.05);
-ctx.fillStyle='#b9b8c8';ctx.font='bold 12px monospace';ctx.fillText('402M DRAG STRIP',14,22);ctx.fillStyle='#8c8aa0';ctx.fillText('START',18,205);ctx.fillText('FINISH',610,205);drawGarage();
-}
-function updateUI(){let max=Number($('distance').value);$('speed').textContent=Math.round(speed);$('rpm').textContent=Math.round(rpm);$('gear').textContent=gear===0?'N':gear;$('time').textContent=elapsed.toFixed(2);$('distanceText').textContent=`${Math.floor(dist)} / ${Math.round(max)} m`;$('progress').style.width=Math.min(100,dist/max*100)+'%';}
-function reset(){cancelAnimationFrame(raf);running=false;finished=false;gas=false;braking=false;gear=0;speed=0;rpm=900;dist=0;elapsed=0;lights=0;lightTimer=0;['l1','l2','l3','l4'].forEach(id=>$(id).className='light');$('raceStatus').textContent='Készen állsz?';$('start').disabled=false;updateUI();draw()}
-function startRace(){reset();track=Number($('distance').value);$('start').disabled=true;$('raceStatus').textContent='Felkészülés…';let count=0;const sequence=()=>{if(count<3){$('l'+(count+1)).classList.add('on');count++;setTimeout(sequence,650)}else{$('l4').classList.add('go');$('raceStatus').textContent='RAJT!';running=true;last=performance.now();raf=requestAnimationFrame(loop)}};setTimeout(sequence,350)}
-function loop(now){
- if(!running)return;
- let dt=Math.min(.04,(now-last)/1000);last=now;elapsed+=dt;
- wheelSpin+=speed*dt*.045;
- // A verseny fizikája közvetlenül az aktuális motor- és hajtáslánc-adatokból számol.
- const ratios=[0,3.25,2.15,1.58,1.22,0.98];
- const redline=7600;
- const grip=1+tireStage*.10;
- const powerFactor=Math.max(.65,Math.pow(carPower/160,.72));
- const torqueFactor=Math.max(.65,currentTorque/150);
- const gearFactor=[0,1.00,1.12,1.18,1.22,1.25][gear]||1;
- const rpmBand=Math.max(.22,1-Math.max(0,rpm-6100)/1900);
- if(gas&&gear>0){
-   const launchFactor=speed<25?1.12:1;
-   const acceleration=(8.0+gear*1.15)*powerFactor*(.62+torqueFactor*.38)*grip*gearFactor*rpmBand*launchFactor;
-   speed+=acceleration*dt;
- }else{
-   speed-=speed*(braking?1.8:.18)*dt;
- }
- if(braking)speed-=38*dt;
- const gearboxTop=[1,1.00,1.04,.96,1.13][gearboxStage]||1;
- const powerTop= Math.min(1.55,Math.pow(carPower/160,.23));
- const gearLimit=[0,78,132,188,238,285][gear]||285;
- const topSpeed=gearLimit*gearboxTop*powerTop;
- speed=Math.max(0,Math.min(topSpeed,speed));
- let target=gear===0?900:900+speed*ratios[gear]*25;
- rpm+=(target-rpm)*Math.min(1,dt*5);
- if(rpm>redline)rpm=redline;
- dist+=speed/3.6*dt;
- if(dist>=track){dist=track;running=false;finished=true;$('raceStatus').textContent='CÉLBA ÉRTÉL! • '+elapsed.toFixed(2)+' mp';$('start').disabled=false;gas=false}
- updateUI();draw();if(running)raf=requestAnimationFrame(loop)
-}
-$('start').addEventListener('click',startRace);$('distance').addEventListener('change',reset);$('shift').addEventListener('click',()=>{if(!running)return;if(gear<5){gear++;rpm=Math.max(2600,rpm*.58)} });
-function hold(btn,on,off){btn.addEventListener('pointerdown',e=>{e.preventDefault();on()});['pointerup','pointerleave','pointercancel'].forEach(ev=>btn.addEventListener(ev,e=>{e.preventDefault();off()}))}
-hold($('gas'),()=>gas=true,()=>gas=false);hold($('brake'),()=>braking=true,()=>braking=false);
-window.addEventListener('keydown',e=>{if(e.code==='Space'){e.preventDefault();gas=true}if(e.code==='ArrowUp')$('shift').click();if(e.code==='ArrowDown')braking=true});window.addEventListener('keyup',e=>{if(e.code==='Space')gas=false;if(e.code==='ArrowDown')braking=false});
-const carNames=["Honda Civic EK4 VTi", "Honda Civic EG6 SiR", "Honda Civic EK9 Type R", "Honda Integra DC2 Type R", "Honda Integra DC5 Type R", "Honda S2000 AP1", "Honda NSX NA1", "Honda Prelude Type S", "Honda CRX SiR", "Honda Accord Euro R", "Toyota AE86 Trueno", "Toyota Supra MK4 RZ", "Toyota Supra MK5", "Toyota MR2 SW20 Turbo", "Toyota Celica GT-Four", "Toyota Corolla Levin", "Toyota Chaser JZX100", "Toyota Mark II Tourer V", "Toyota Altezza RS200", "Toyota GR Yaris", "Nissan Skyline R32 GT-R", "Nissan Skyline R33 GT-R", "Nissan Skyline R34 GT-R", "Nissan Silvia S13", "Nissan Silvia S14", "Nissan Silvia S15", "Nissan 180SX Type X", "Nissan 350Z", "Nissan 370Z Nismo", "Nissan GT-R R35", "Mazda RX-7 FC Turbo", "Mazda RX-7 FD", "Mazda MX-5 NA", "Mazda MX-5 NB", "Mazda MX-5 ND", "Mazda 323 GTX", "Mazda MX-3 V6", "Mazda RX-8", "Mazda 3 MPS", "Mazda Cosmo Sport", "Mitsubishi Lancer Evo III", "Mitsubishi Lancer Evo VI", "Mitsubishi Lancer Evo VIII", "Mitsubishi Lancer Evo IX", "Mitsubishi Lancer Evo X", "Mitsubishi Eclipse GSX", "Mitsubishi 3000GT VR-4", "Mitsubishi Galant VR-4", "Subaru Impreza WRX STI GC8", "Subaru Impreza WRX STI GD", "Subaru Impreza WRX STI GR", "Subaru BRZ", "Suzuki Swift GTI", "Suzuki Swift Sport", "Suzuki Cappuccino", "Suzuki Alto Works", "BMW M3 E30", "BMW M3 E36", "BMW M3 E46", "BMW M3 E92", "BMW M5 E39", "BMW 335i E92", "BMW 1M Coupe", "BMW M2", "BMW M4", "Mercedes-Benz 190E Evo II", "Mercedes-Benz C32 AMG", "Mercedes-Benz C63 AMG", "Mercedes-Benz A45 AMG", "Mercedes-Benz CLK 63 AMG", "Audi RS2 Avant", "Audi S3 8L", "Audi RS4 B5", "Audi RS4 B7", "Audi RS6 C6", "Volkswagen Golf GTI Mk2", "Volkswagen Golf GTI Mk5", "Volkswagen Golf R Mk7", "Volkswagen Corrado VR6", "Volkswagen Scirocco R", "Ford Escort RS Cosworth", "Ford Focus RS Mk2", "Ford Focus RS Mk3", "Ford Mustang Foxbody", "Ford Mustang GT 2015", "Ford Mustang Shelby GT500", "Chevrolet Camaro SS", "Chevrolet Corvette C5", "Chevrolet Corvette C6 Z06", "Dodge Challenger SRT Hellcat", "Dodge Charger SRT", "Porsche 911 Turbo 930", "Porsche 911 GT3 997", "Porsche Cayman GT4", "Ferrari F355", "Ferrari 360 Modena", "Lamborghini Gallardo", "Lamborghini Huracan", "McLaren 570S", "Lotus Elise"];
-const carSelect=$('carSelect');
-carNames.forEach((name,i)=>{const opt=document.createElement('option');opt.value=i;opt.textContent=(i+1)+'. '+name;carSelect.appendChild(opt)});
-let activeCar=0,carPower=160;
-function chooseCar(i){activeCar=Number(i);const name=carNames[activeCar];basePower=activeCar===0?160:Math.round(110+((activeCar*37)%590));carPower=basePower;$('carName').textContent=name;$('carCount').textContent=(activeCar+1)+' / 100';$('carPower').textContent=carPower+' LE';$('carEngine').textContent=(activeCar===0?'B16A2': 'Motor konfiguráció')+' • '+(activeCar%3===0?'elsőkerék-hajtás':activeCar%3===1?'hátsókerék-hajtás':'összkerékhajtás');localStorage.setItem('dragRacseCar',String(activeCar));calcPower();reset()}
-carSelect.addEventListener('change',()=>chooseCar(carSelect.value));
-$('paintSelect').addEventListener('change',()=>{paintColor=$('paintSelect').value;localStorage.setItem('dragRacsePaint',paintColor);draw()});
-function loadTune(){wheelStyle=localStorage.getItem('dragRacseWheel')||'street';spoilerStyle=localStorage.getItem('dragRacseSpoiler')||'none';rideHeight=Number(localStorage.getItem('dragRacseRide')||0);bumperStyle=localStorage.getItem('dragRacseBumper')||'stock';$('wheelSelect').value=wheelStyle;$('spoilerSelect').value=spoilerStyle;$('rideSelect').value=String(rideHeight);$('bumperSelect').value=bumperStyle}
-[['wheelSelect','dragRacseWheel',v=>wheelStyle=v],['spoilerSelect','dragRacseSpoiler',v=>spoilerStyle=v],['rideSelect','dragRacseRide',v=>rideHeight=Number(v)],['bumperSelect','dragRacseBumper',v=>bumperStyle=v]].forEach(([id,key,set])=>$(id).addEventListener('change',e=>{set(e.target.value);localStorage.setItem(key,e.target.value);draw()}));loadTune();
-try{const savedCar=Number(localStorage.getItem('dragRacseCar')||0);const savedPaint=localStorage.getItem('dragRacsePaint');if(savedPaint){$('paintSelect').value=savedPaint;paintColor=savedPaint};carSelect.value=String(savedCar);chooseCar(savedCar)}catch(e){chooseCar(0)}
-
-
-function calcPower(){const ecuGain=[1,1.12,1.25,1.40][ecuStage]||1;const turboGain=[1,1.22,1.48,1.78][turboStage]||1;const gearboxGain=[1,1.025,1.055,1.085][gearboxStage]||1;const p=Math.round(basePower*ecuGain*turboGain*gearboxGain);const tq=Math.round(basePower*.94*([1,1.08,1.17,1.28][ecuStage]||1)*([1,1.30,1.62,1.95][turboStage]||1));$('powerReadout').textContent=p+' LE • '+tq+' Nm';$('powerBar').style.width=Math.min(100,p/1000*100)+'%';$('gripReadout').textContent=(100+tireStage*9)+'%';carPower=p;currentTorque=tq;localStorage.setItem('dragRacsePerf',JSON.stringify({ecuStage,turboStage,gearboxStage,tireStage}));$('carPower').textContent=p+' LE';draw();}
-function loadPerformance(){try{const p=JSON.parse(localStorage.getItem('dragRacsePerf')||'{}');ecuStage=p.ecuStage||0;turboStage=p.turboStage||0;gearboxStage=p.gearboxStage||0;tireStage=p.tireStage||0}catch(e){}$('ecuSelect').value=ecuStage;$('turboSelect').value=turboStage;$('gearboxSelect').value=gearboxStage;$('tireSelect').value=tireStage;calcPower()}
-[['ecuSelect',v=>ecuStage=v],['turboSelect',v=>turboStage=v],['gearboxSelect',v=>gearboxStage=v],['tireSelect',v=>tireStage=v]].forEach(([id,set])=>$(id).addEventListener('change',e=>{set(Number(e.target.value));calcPower();drawDyno();$('dynoHP').textContent='— LE';$('dynoTorque').textContent='— Nm';$('dynoRPM').textContent='— rpm'}));
-
-function drawDyno(progress=0){const d=$('dynoCanvas'),g=d.getContext('2d');g.imageSmoothingEnabled=false;g.fillStyle='#10121b';g.fillRect(0,0,720,230);g.strokeStyle='#30334a';g.lineWidth=1;for(let i=0;i<6;i++){g.beginPath();g.moveTo(50,25+i*34);g.lineTo(690,25+i*34);g.stroke()}for(let i=0;i<9;i++){g.beginPath();g.moveTo(50+i*80,20);g.lineTo(50+i*80,195);g.stroke()}g.fillStyle='#aaa5bd';g.font='14px monospace';g.fillText('TELJESÍTMÉNY / FORDULAT',50,15);g.fillText('RPM  2000                         4500                         7000',50,220);const hp=carPower,torque=currentTorque;g.strokeStyle='#a66cff';g.lineWidth=5;g.beginPath();for(let i=0;i<=Math.floor(100*progress);i++){let x=50+i*6.2,r=i/100,yy=190-(hp*(.18+.82*Math.sin(r*Math.PI*.72)))/1000*155;if(i===0)g.moveTo(x,yy);else g.lineTo(x,yy)}g.stroke();g.strokeStyle='#55e4a0';g.lineWidth=4;g.beginPath();for(let i=0;i<=Math.floor(100*progress);i++){let x=50+i*6.2,r=i/100,yy=190-(torque*(.25+.75*Math.sin(Math.min(1,r*1.35)*Math.PI*.65)))/1000*155;if(i===0)g.moveTo(x,yy);else g.lineTo(x,yy)}g.stroke();g.fillStyle='#a66cff';g.fillRect(520,25,12,5);g.fillStyle='#eee';g.fillText('LE',538,31);g.fillStyle='#55e4a0';g.fillRect(580,25,12,5);g.fillStyle='#eee';g.fillText('Nm',598,31);}
-$('dynoRun').addEventListener('click',()=>{if(dynoBusy)return;dynoBusy=true;$('dynoRun').disabled=true;let n=0;const timer=setInterval(()=>{n+=1;drawDyno(n/25);if(n>=25){clearInterval(timer);const hp=carPower, tq=currentTorque;$('dynoHP').textContent=hp+' LE';$('dynoTorque').textContent=tq+' Nm';$('dynoRPM').textContent='7200 rpm';dynoBusy=false;$('dynoRun').disabled=false}},45)});
-
-reset();drawDyno();loadPerformance();
-</script><script>if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js"));</script></body></html>
+(()=>{'use strict';
+const $=id=>document.getElementById(id);const KEY='dragRacseV20';const defaults={money:2500,hasCivic:true,active:'civic',wins:0,races:0,ecu:0,turbo:0,gearbox:0,tires:0,paint:'#8d55d9',wheel:'street'};let state;try{state={...defaults,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch(e){state={...defaults}};
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){$('raceStatus').textContent='A mentés nem érhető el ebben a böngészőben.'}render()}
+function fmt(n){return Math.round(n).toLocaleString('hu-HU')+' ₡'}function hp(){return Math.round(160*[1,1.12,1.25,1.4][state.ecu]*[1,1.22,1.48,1.78][state.turbo]*[1,1.03,1.08][state.gearbox])}function tq(){return Math.round(150*[1,1.08,1.17,1.28][state.ecu]*[1,1.3,1.62,1.95][state.turbo])}
+function drawCar(ctx,x,y,s,color){ctx.save();ctx.translate(x,y);ctx.scale(s,s);ctx.imageSmoothingEnabled=false;const r=(x,y,w,h,c)=>{ctx.fillStyle=c;ctx.fillRect(x,y,w,h)}; // shadow + sedan silhouette
+r(20,88,390,12,'#08090d');r(52,56,310,38,'#20202a');r(78,31,218,40,'#282936');r(90,35,86,30,'#171e2b');r(184,35,103,30,'#171e2b');r(174,30,10,43,'#242431');r(72,48,13,39,'#292a36');r(48,67,326,31,color);r(37,80,350,18,color);r(28,85,32,12,'#b7b6c8');r(378,78,17,14,'#e34e5f');r(44,91,328,5,'#171722');r(82,64,5,20,'#373849');r(171,64,5,20,'#373849');r(286,64,5,20,'#373849');r(174,36,7,48,'#292a37');r(112,78,22,3,'#d4c8ed');r(224,78,22,3,'#d4c8ed');r(149,66,8,4,'#d5d5df');r(252,66,8,4,'#d5d5df');r(39,96,330,4,'#07080c');r(61,97,51,9,'#171821');r(312,97,51,9,'#171821');
+// front/rear bumper and sill
+r(24,87,27,8,'#b6b4c6');r(369,86,23,9,'#24232e');r(105,101,211,4,'#a9a0bb');r(132,86,5,4,'#f1e5b4');r(329,86,5,4,'#f1e5b4');
+// wheels
+for(const wx of [104,319]){ctx.fillStyle='#08090c';ctx.fillRect(wx-25,78,50,43);ctx.fillStyle='#484a56';ctx.fillRect(wx-19,83,38,34);ctx.fillStyle='#171923';ctx.fillRect(wx-14,87,28,27);ctx.fillStyle='#a8a9b5';ctx.fillRect(wx-5,90,10,21);ctx.fillRect(wx-11,96,22,9);ctx.fillStyle='#686a78';ctx.fillRect(wx-3,97,6,7)}
+// pixel badge
+r(281,77,14,3,'#e7d7a2');ctx.restore()}
+function drawGarage(){const c=$('garageCanvas'),g=c.getContext('2d');g.imageSmoothingEnabled=false;g.fillStyle='#111522';g.fillRect(0,0,720,300);for(let i=0;i<8;i++){g.fillStyle=i%2?'#171c2a':'#1b2030';g.fillRect(i*90,0,2,205)}g.fillStyle='#252a38';g.fillRect(0,210,720,90);g.fillStyle='#353748';g.fillRect(0,210,720,4);for(let i=0;i<12;i++){g.fillStyle='#555164';g.fillRect(i*65,248,32,3)}g.fillStyle='#d3c7f1';g.font='bold 17px monospace';g.fillText('GARAGE  /  EK4 VTi',22,28);g.fillStyle='#8c829e';g.font='12px monospace';g.fillText('RP-25P  •  B16A2  •  1998',22,48);if(state.hasCivic&&state.active==='civic')drawCar(g,155,95,1.12,state.paint);else{g.fillStyle='#a4a2b3';g.font='bold 20px monospace';g.fillText('NINCS AKTÍV AUTÓ',230,160)}}
+function drawTrack(){const c=$('raceCanvas'),g=c.getContext('2d');g.imageSmoothingEnabled=false;g.fillStyle='#151a27';g.fillRect(0,0,720,260);g.fillStyle='#252d3b';g.fillRect(0,0,720,105);g.fillStyle='#30384a';g.fillRect(0,105,720,5);g.fillStyle='#262b36';g.fillRect(0,110,720,150);g.fillStyle='#3c414c';g.fillRect(0,190,720,4);for(let x=0;x<720;x+=48){g.fillStyle='#ddd';g.fillRect(x,225,25,5)}g.fillStyle='#c9a7ff';g.font='bold 15px monospace';g.fillText('DRAG STRIP  /  402 M',20,25);g.fillStyle='#9298a8';g.font='11px monospace';g.fillText('START',20,178);g.fillText('FINISH',660,178);g.fillStyle='#d7d7df';g.fillRect(676,135,5,88);if(running||finished){const px=26+Math.min(630,dist/track*630);drawCar(g,Math.max(20,px-30),115,.55,state.paint)}else drawCar(g,38,115,.55,state.paint)}
+let running=false,finished=false,gas=false,braking=false,gear=1,speed=0,rpm=900,dist=0,elapsed=0,track=402.336,last=0,raf=0;function render(){ $('money').textContent=fmt(state.money);$('activeName').textContent=state.hasCivic?'Honda Civic EK4 VTi':'Nincs aktív autó';$('carTag').textContent=state.hasCivic?(state.wins?'SAJÁT AUTÓ':'KEZDŐAUTÓ'):'ÜRES GARÁZS';$('garageDescription').textContent=state.hasCivic?'1998 • RP-25P lila metál • B16A2':'Vásárolj autót a kereskedésben.';$('hpStat').textContent=hp()+' LE';$('nmStat').textContent=tq()+' Nm';$('mileStat').textContent=state.wins;$('wins').textContent=state.wins;$('races').textContent=state.races;$('sellCar').disabled=!state.hasCivic;$('goRace').disabled=!state.hasCivic;$('buyCivic').disabled=state.hasCivic||state.money<3500;$('buyCivic').textContent=state.hasCivic?'MÁR A GARÁZSBAN':'MEGVESZEM';$('ecu').value=state.ecu;$('turbo').value=state.turbo;$('gearbox').value=state.gearbox;$('tires').value=state.tires;$('tunePower').textContent=hp()+' LE • '+tq()+' Nm';drawGarage();drawTrack();drawTune()}
+function drawTune(){const c=$('tuneCanvas'),g=c.getContext('2d');g.imageSmoothingEnabled=false;g.fillStyle='#111522';g.fillRect(0,0,720,230);g.fillStyle='#292e3c';g.fillRect(0,176,720,54);g.fillStyle='#8e68ca';g.fillRect(65,70,260,90);g.fillStyle='#b38de8';g.fillRect(90,54,170,18);g.fillStyle='#5e6272';g.fillRect(115,89,145,48);g.fillStyle='#1b1e29';g.fillRect(140,97,95,32);g.fillStyle='#d3c4ef';g.font='bold 18px monospace';g.fillText('B16A2 ENGINE',390,88);g.fillStyle='#a3a6b8';g.font='14px monospace';g.fillText(hp()+' HP  /  '+tq()+' NM',390,116);g.fillText('STAGE '+state.ecu+'  •  TURBO '+state.turbo,390,142)}
+const costs={ecu:[0,700,1400,2500],turbo:[0,1000,2200,4000],gearbox:[0,600,1500],tires:[0,500,1200,2000]};function buyTune(){let next={ecu:+$('ecu').value,turbo:+$('turbo').value,gearbox:+$('gearbox').value,tires:+$('tires').value};let cost=Object.keys(next).reduce((a,k)=>a+Math.max(0,costs[k][next[k]]-costs[k][state[k]]),0);if(cost>state.money){$('raceStatus').textContent='Nincs elég pénzed a fejlesztéshez.';return}state.money-=cost;Object.assign(state,next);save();$('dealerMessage').textContent='Fejlesztés megvásárolva: '+fmt(cost);}
+function show(tab){document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('active',s.id===tab));if(tab==='race')drawTrack()};document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>show(b.dataset.tab)));$('goRace').onclick=()=>show('race');$('applyTune').onclick=buyTune;
+$('sellCar').onclick=()=>{if(!state.hasCivic)return;const value=1800;if(!confirm('Eladod a Civic EK4-et '+fmt(value)+' összegért? Később 3 500 ₡-ért újra megveheted.'))return;state.money+=value;state.hasCivic=false;state.active='';save()};$('buyCivic').onclick=()=>{if(state.hasCivic||state.money<3500)return;state.money-=3500;state.hasCivic=true;state.active='civic';save();$('dealerMessage').textContent='A Civic EK4 újra a garázsodban van!'};
+function resetRace(){running=false;finished=false;gas=false;braking=false;gear=1;speed=0;rpm=900;dist=0;elapsed=0;$('speed').textContent='0 km/h';$('rpm').textContent='900';$('elapsed').textContent='0.00 s';$('raceProgress').style.width='0%';$('raceStatus').textContent='Állj készen a rajtra!';$('startRace').disabled=false;['l1','l2','l3','l4'].forEach(id=>$(id).className='light');drawTrack()}
+function startRace(){if(!state.hasCivic)return;resetRace();$('startRace').disabled=true;$('raceStatus').textContent='Felkészülés…';let n=0;const lights=()=>{if(n<3){$('l'+(++n)).classList.add('on');setTimeout(lights,620)}else{$('l4').classList.add('go');$('raceStatus').textContent='RAJT!';running=true;last=performance.now();raf=requestAnimationFrame(loop)}};setTimeout(lights,350)}
+function loop(now){if(!running)return;let dt=Math.min(.04,(now-last)/1000);last=now;elapsed+=dt;const power=Math.max(.65,hp()/160),grip=1+state.tires*.12;let accel=gas&&gear>0?(7.5+gear*1.1)*power*grip*Math.max(.35,1-Math.max(0,rpm-6900)/1800):0;speed+=accel*dt;if(!gas)speed-=speed*.22*dt;if(braking)speed-=42*dt;const max=[0,78,132,188,238,285][gear]||285;speed=Math.max(0,Math.min(max,speed));let target=gear===0?900:900+speed*[0,3.25,2.15,1.58,1.22,.98][gear]*25;rpm+=(target-rpm)*Math.min(1,dt*5);rpm=Math.min(7800,rpm);dist+=speed/3.6*dt;if(dist>=track){dist=track;running=false;finished=true;state.races++;const reward=500+Math.max(0,Math.round((18-elapsed)*20));state.money+=reward;state.wins++;$('raceStatus').textContent='CÉLBA ÉRTÉL! '+elapsed.toFixed(2)+' mp • +'+fmt(reward);$('startRace').disabled=false;gas=false;save()}$('speed').textContent=Math.round(speed)+' km/h';$('rpm').textContent=Math.round(rpm);$('elapsed').textContent=elapsed.toFixed(2)+' s';$('raceProgress').style.width=(dist/track*100)+'%';drawTrack();if(running)raf=requestAnimationFrame(loop)}
+$('startRace').onclick=startRace;$('shift').onclick=()=>{if(!running)return;if(gear<5){gear++;rpm=Math.max(2600,rpm*.58)}};function hold(el,on,off){el.addEventListener('pointerdown',e=>{e.preventDefault();on()});['pointerup','pointerleave','pointercancel','lostpointercapture'].forEach(ev=>el.addEventListener(ev,e=>{e.preventDefault();off()}))}hold($('gas'),()=>gas=true,()=>gas=false);hold($('brake'),()=>braking=true,()=>braking=false);window.addEventListener('keydown',e=>{if(e.code==='Space'){e.preventDefault();gas=true}else if(e.code==='ArrowUp')$('shift').click();else if(e.code==='ArrowDown')braking=true});window.addEventListener('keyup',e=>{if(e.code==='Space')gas=false;if(e.code==='ArrowDown')braking=false});
+$('resetSave').onclick=()=>{if(!confirm('Biztosan törlöd a helyi mentést és új karaktert kezdesz?'))return;state={...defaults};save();resetRace()};window.addEventListener('resize',()=>{drawGarage();drawTrack();drawTune()});render();resetRace();
+if('serviceWorker'in navigator&&location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+})();
+</script></body></html>
