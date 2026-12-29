@@ -20,3 +20,6 @@ A pedálok a menüben és eredményhirdetéskor rejtettek, a rajtlámpáknál cs
 
 ## Részidők
 Az eredménylap a cél előtt elért 60 lábas, ⅛, ¼ és ½ mérföldes pontok áthaladási idejét mutatja, a két szimulációs lépés között interpolálva. A mentés formátuma változatlan. A tests/cups.cjs és tests/landscape.cjs Chromium alatt sikeres volt, beleértve a részidők számát, sorrendjét, új futamnál törlését, a három kupát és az érintésvezérlést. Következő lépés a zöld jelzés utáni reakcióidő mérése, külön kezelve az előre nyomott gázt.
+
+## Rajtreakció
+A zöld jelzéstől az első gázadásig eltelt idő azonnal és a célban is látható. Az előre nyomott gázt külön jelzi a játék. A mentések és a versenyfizika változatlanok. Chromium alatt a tests/landscape.cjs ellenőrizte az előre nyomott érintőpedált, az új rajtot, a késleltetett szóközt, az első mérés megőrzését és az eredménylapot. A tests/cups.cjs is sikeres volt. Következő lépés az egyéni legjobb reakcióidő mentése és kijelzése.
