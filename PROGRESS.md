@@ -14,3 +14,6 @@ Elkészült a három kategóriás kosár és a négy meglévő táv mellé háro
 ## Fekvő mobilnézet
 
 Álló telefonon forgatási útmutató, fekvő nézetben rögzített menü és teljes képernyő gomb. Álló helyzetbe fordításkor a folyamatban lévő futam visszaáll a rajthoz. Chromium érintésemulációval 568×320, 667×375 és 844×390 méreten ellenőrizve (node tests/landscape.cjs), a tests/cups.cjs is sikerült. Következő ellenőrzés a fizikai telefonok biztonsági margója és az iOS főképernyős indítás.
+
+## Versenyvezérlés
+A pedálok a menüben és eredményhirdetéskor rejtettek, a rajtlámpáknál csak a gáz érhető el. A folyamatos gázadást érintésemulációval teszteltük. Az eredménylap a megtett távot, sebességet és időt mutatja. A Pixel Car Racer kézi váltása és a DynoRacer rajtja és időlapja alapján későbbi lehetőség a reakcióidő és a részidők mérése.

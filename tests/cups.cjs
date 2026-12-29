@@ -29,6 +29,7 @@ await p.evaluate(()=>{api.activeBuild().engineSwap=4;api.activeBuild().tires=3})
 for(let i of [1,2,3]){
  await mode(i)
  for(let j=0;j<(i===3?4:3);j++)console.log(await run(true))
+ assert(!await p.isVisible('#gas'));assert(await p.isVisible('#slip'))
  assert.equal(await p.evaluate(i=>api.state.trophies[i],i),1)
 }
 await mode(0);assert(!await p.isDisabled('#distance'));assert(!errors.length)

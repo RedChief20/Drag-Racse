@@ -1,4 +1,4 @@
-const CACHE='drag-racse-v63-landscape1';
+const CACHE='drag-racse-v63-landscape2';
 const FILES=['./models61.png','./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png'];
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(FILES)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key.startsWith('drag-racse-')&&key!==CACHE).map(key=>caches.delete(key)))).then(()=>self.clients.claim())));
