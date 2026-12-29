@@ -1,0 +1,37 @@
+const {chromium}=require('playwright'),fs=require('fs'),assert=require('assert');
+(async()=>{
+let b=await chromium.launch({executablePath:process.env.CHROMIUM || '/usr/bin/chromium'});
+try{
+let p=await b.newPage({serviceWorkers:'block'}),errors=[];
+await p.route('**/*',r=>!r.request().url().startsWith('http://127.')?r.abort():r.fulfill({path:'.'+new URL(r.request().url()).pathname}));p.setDefaultTimeout(5000)
+p.on('pageerror',e=>{errors.push(e);console.log(e.message)});
+await p.route('**/index.html',r=>r.fulfill({contentType:'text/html',body:fs.readFileSync('index.html','utf8').replace('render();resetRace();\nif(',`window.api={state,activeBuild,run(win){
+ startRace();clearTimeout(timer);cancelAnimationFrame(frame);staging=false;running=true;gas=win;launchFactor=1.32;
+ const meters=track;let time=last;
+ for(let i=0;running&&i<5000;i++){if(rpm>6100&&gear<5)$('shift').click();loop(time+=40);cancelAnimationFrame(raf)}
+ if(running)throw Error('timeout');return [meters,$('raceStatus').textContent,state.money]
+ }};render();resetRace();
+if(`)}))
+await p.setViewportSize({width:390,height:844})
+await p.goto('http://127.0.0.1:8765/index.html')
+const click=s=>p.click(s),mode=i=>click('#modes button:nth-child('+(i+1)+')'),run=win=>p.evaluate(w=>api.run(w),win)
+await click('[data-tab=tune]');await click('#ecu + div button:nth-child(2)');await click('#categories button:nth-child(2)');await click('#turbo + div button:nth-child(2)');console.log(await p.innerText('#cart'))
+await click('#applyTune');assert.equal(await p.evaluate(()=>api.state.money),800)
+await p.reload();assert.equal(await p.evaluate(()=>api.activeBuild().turbo),1)
+await click('[data-tab=race]')
+for(let d of [201.168,402.336,804.672,1609.344]){
+ await p.selectOption('#distance',String(d));assert.equal((await run(true))[0],d)
+}
+await mode(1);console.log(await run(true));await p.reload();await click('[data-tab=race]');await mode(1)
+assert.equal(await p.evaluate(()=>api.state.cupRounds[1]),1)
+console.log(await run(false));assert.equal(await p.evaluate(()=>api.state.cupRounds[1]),0)
+await p.evaluate(()=>{api.activeBuild().engineSwap=4;api.activeBuild().tires=3})
+for(let i of [1,2,3]){
+ await mode(i)
+ for(let j=0;j<(i===3?4:3);j++)console.log(await run(true))
+ assert.equal(await p.evaluate(i=>api.state.trophies[i],i),1)
+}
+await mode(0);assert(!await p.isDisabled('#distance'));assert(!errors.length)
+assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth),390)
+}finally{await b.close()}
+})()

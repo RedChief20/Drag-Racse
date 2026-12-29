@@ -6,3 +6,7 @@ A 6.3 után a bbef3c0 és e61db55 javította a Ducktail és GT szárnyakat és a
 1. Készíts újrafuttatható tesztet a spoilercseréhez. Ellenőrizd a hátsó ablak szélét mobilméretben is.
 2. Vizsgáld meg a tuning mentését autóváltáskor és a grafikák offline betöltését.
 3. Ellenőrizd az érintéses versenyvezérlést.
+
+## Tuningáruház és tornák
+
+Elkészült a három kategóriás kosár és a négy meglévő táv mellé három kieséses kupa. A körök és trófeák a játékmentésben maradnak. A tests/cups.cjs Playwright és Chromium mellett a projekt gyökeréből futtatható a node tests/cups.cjs paranccsal. 390 px szélességen sikerült a vásárlás, újratöltés, négy sima táv, kiesés és három kupagyőzelem gyorsított tesztje. A döntőkhöz fejlesztett tesztautót használtunk. Következő feladat a nehézség és az érintős kezelés ellenőrzése valós időben.

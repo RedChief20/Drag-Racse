@@ -40,22 +40,37 @@ button,select{touch-action:manipulation;min-height:44px}
 #viewer canvas{width:100%;image-rendering:pixelated;margin:10px 0}
 #viewer .row{margin-top:12px}
 #viewer button{flex:1}
+</style><style>
+.strip{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.strip button,.shelf button{flex:1;background:#19262b;border:2px solid #405155;color:#d9ebe7;border-radius:0;font:700 12px monospace;padding:10px 6px}
+.strip button[aria-pressed=true],.shelf button[aria-pressed=true]{background:#164942;border-color:#65e8d8;color:white;box-shadow:inset 0 -4px #0e302e}
+#cupInfo,#cart{font: bold 13px/1.6 monospace;color:#ffda80;background:#101b20;border-left:4px solid #ffbc54;padding:8px 12px;margin:8px 0}
+#stock{grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+#stock .field{background:#121c20;padding:12px;border:1px solid #3e5153;min-width:0}
+#stock select{width:100%;min-width:0}
+.shelf{display:flex;gap:4px;margin-top:8px;flex-wrap:wrap}
+.shelf button{font-size:11px;padding:8px 3px;min-width:90px}
+.shelf small{display:block;color:#78e1cc;margin-top:5px}
+#stock [hidden],#cupInfo[hidden]{display:none}
 </style></head>
 <body>
 <header class="top"><div class="brand">DRAG <span>RACSE</span></div><div class="version">6.3 • PIXEL DRAG / PARTS SHOP</div></header>
 <main class="wrap">
 <div class="row"><div class="muted">A saját garázsod • 100 autó • Kezdőautó: Hikari E4</div><div class="wallet">CREDIT <b id="money">2 500 ₡</b></div></div>
-<nav class="tabs"><button class="tab active" data-tab="garage">GARÁZS</button><button class="tab" data-tab="race">VERSENY</button><button class="tab" data-tab="tune">DYNO / TUNING</button><button class="tab" data-tab="dealer">AUTÓKERESKEDÉS</button></nav>
+<nav class="tabs"><button class="tab active" data-tab="garage">GARÁZS</button><button class="tab" data-tab="race">VERSENY</button><button class="tab" data-tab="tune">TUNINGÁRUHÁZ</button><button class="tab" data-tab="dealer">AUTÓKERESKEDÉS</button></nav>
 <section id="garage" class="screen active"><div class="garagecols"><div class="panel"><div class="row"><div><div class="eyebrow">GARÁZSBAN / LIFTEN</div><div class="carname" id="activeName">Hikari E4</div></div><span class="chip" id="carTag">KEZDŐAUTÓ</span></div><canvas class="art" id="garageCanvas" width="720" height="300" style="margin-top:12px"></canvas><div id="custom"><label>MATRICA<select id="decal"><option value="0">Nincs</option><option value="1">Naplemente</option><option value="2">Sarki fény</option></select></label><label>FUTÓMŰ<select id="stance"><option value="0">Gyári</option><option value="1">Sport</option><option value="2">Ültetett</option></select></label></div><div class="specs"><div class="spec"><strong id="hpStat">160 LE</strong><span>TELJESÍTMÉNY</span></div><div class="spec"><strong id="nmStat">150 Nm</strong><span>NYOMATÉK</span></div><div class="spec"><strong id="mileStat">0</strong><span>GYŐZELEM</span></div></div><div class="row" style="margin-top:12px"><span class="muted" id="garageDescription">1998 • RP-25P lila metál • Hikari H16</span><span class="chip">OLDALNÉZET</span></div><div class="actions"><button class="primary" id="goRace">VERSENYRE!</button><button class="danger" id="sellCar">AUTÓ ELADÁSA</button><button id="buyCivic">HIKARI E4 ÚJRAVÁSÁRLÁSA</button></div><p class="muted" id="sellInfo">A Hikari E4 eladható. Később a kereskedésben újra megvásárolhatod.</p></div>
 <div class="panel"><div class="eyebrow">PILÓTA / GARÁZS ADATOK</div><div class="carname">Versenyzői profil</div><div class="specs" style="grid-template-columns:1fr 1fr"><div class="spec"><strong id="wins">0</strong><span>GYŐZELEM</span></div><div class="spec"><strong id="races">0</strong><span>VERSENY</span></div></div><div class="notice">A haladás automatikusan mentődik ezen az eszközön. Ebben a verzióban már többféle oldalnézeti karosszéria jelenik meg az autókhoz, így a modellek jobban elkülönülnek egymástól.</div><div class="specs" style="grid-template-columns:1fr 1fr"><div class="spec"><strong id="rep">0</strong><span>HÍRNÉV</span></div><div class="spec"><strong id="careerLevel">1</strong><span>KARRIER SZINT</span></div></div><div class="notice" id="careerGoal">Következő cél: 3 verseny teljesítése.</div><div class="actions"><button id="resetSave">ÚJ KARAKTER</button></div><p class="muted">A karrier, a garázs és az autónkénti fejlesztések helyi mentéssel működnek.</p></div></div></section>
-<section id="race" class="screen"><div class="panel"><div class="row"><div><div class="eyebrow">DRAG STRIP / NAPLEMENTE</div><div class="carname" id="raceTitle">Párharc a negyedmérföldön</div><div class="field" style="margin-top:7px;max-width:230px"><label>Versenytáv</label><select id="distance"><option value="201.168">1/8 mérföld • 201 m</option><option value="402.336" selected>1/4 mérföld • 402 m</option><option value="804.672">1/2 mérföld • 805 m</option><option value="1609.344">1 mérföld • 1609 m</option></select></div></div><div class="lights"><i class="light" id="l1"></i><i class="light" id="l2"></i><i class="light" id="l3"></i><i class="light" id="l4"></i></div></div><div class="track" style="margin-top:12px"><canvas id="raceCanvas" width="720" height="260"></canvas></div><div class="racehud" style="margin-top:10px"><div class="spec"><strong id="speed">0 km/h</strong><span>SEBESSÉG</span></div><div class="spec"><strong id="rpm">900</strong><span>FORDULAT</span></div><div class="spec"><strong id="elapsed">0.00 s</strong><span>IDŐ</span></div></div><div class="progress"><i id="raceProgress"></i></div><div style="background:#111324;padding:10px;border:1px solid #474367;border-radius:8px;font:bold 12px monospace;color:#69ffce"><div id="coach">RAJT • 3200–4600 RPM</div><div style="height:12px;margin:6px 0;background:#36394a;position:relative"><div id="zone" style="position:absolute;height:100%;background:#13946c;left:41%;width:18%"></div><div id="needle" style="position:absolute;background:white;height:100%;width:3px;left:11%"></div></div><div id="split" style="color:#ded9ff">Tartsd a mutatót a zöld sávban a rajtnál!</div></div><div class="row" style="margin-top:10px"><span class="muted" id="raceStatus">Állj készen a rajtra!</span><button class="primary" id="startRace">RAJT INDÍTÁSA</button></div><div class="pedals"><button class="gas" id="gas">GÁZ</button><button class="shift" id="shift">VÁLTÁS</button><button class="brake" id="brake">FÉK</button><button class="nitro" id="nitro">NITRO<br><span id="nitroLeft">3.0 s</span></button></div><p class="muted">Tartsd nyomva a gázt, majd válts a megfelelő fordulaton. A verseny végén a helyezés és az idő alapján pénzjutalmat kapsz.</p></div></section>
-<section id="tune" class="screen"><div class="panel"><div class="eyebrow">Műhely / fejlesztések</div><div class="carname">Teljesítmény tuning</div><canvas class="art" id="tuneCanvas" width="720" height="230" style="margin-top:10px"></canvas><div class="grid2" style="margin-top:12px"><div class="field"><label>Motorcsere / swap</label><select id="engineSwap"><option value="0">Gyári motor • ingyen</option><option value="1">Hikari H20 • 3 500 ₡</option><option value="2">Raiden T26 • 7 500 ₡</option><option value="3">Hayate T30 • 8 500 ₡</option><option value="4">Stallion V8 • 9 000 ₡</option></select></div><div class="field"><label>Nitró rendszer</label><select id="nitroLevel"><option value="0">Nincs NOS • ingyen</option><option value="1">50 LE NOS • 1 200 ₡</option><option value="2">100 LE NOS • 2 400 ₡</option><option value="3">150 LE NOS • 3 800 ₡</option></select></div><div class="field"><label>Motorvezérlés</label><select id="ecu"><option value="0">Gyári ECU • ingyen</option><option value="1">Stage 1 • 700 ₡</option><option value="2">Stage 2 • 1 400 ₡</option><option value="3">Stage 3 • 2 500 ₡</option></select></div><div class="field"><label>Feltöltés</label><select id="turbo"><option value="0">Szívó motor • ingyen</option><option value="1">Kis turbó • 1 000 ₡</option><option value="2">Nagy turbó • 2 200 ₡</option><option value="3">Versenyturbó • 4 000 ₡</option></select></div><div class="field"><label>Váltó</label><select id="gearbox"><option value="0">Gyári 5 fokozat • ingyen</option><option value="1">Rövid áttétel • 600 ₡</option><option value="2">Versenyváltó • 1 500 ₡</option></select></div><div class="field"><label>Gumik</label><select id="tires"><option value="0">Utcai • ingyen</option><option value="1">Sport • 500 ₡</option><option value="2">Drag radial • 1 200 ₡</option><option value="3">Slick • 2 000 ₡</option></select></div>
+<section id="race" class="screen"><div class="panel">
+<div class="strip" id="modes" aria-label="Versenymód"></div>
+<div id="cupInfo" aria-live="polite" hidden></div><div class="row"><div><div class="eyebrow">DRAG STRIP / NAPLEMENTE</div><div class="carname" id="raceTitle">Párharc a negyedmérföldön</div><div class="field" style="margin-top:7px;max-width:230px"><label>Versenytáv</label><select id="distance"><option value="201.168">1/8 mérföld • 201 m</option><option value="402.336" selected>1/4 mérföld • 402 m</option><option value="804.672">1/2 mérföld • 805 m</option><option value="1609.344">1 mérföld • 1609 m</option></select></div></div><div class="lights"><i class="light" id="l1"></i><i class="light" id="l2"></i><i class="light" id="l3"></i><i class="light" id="l4"></i></div></div><div class="track" style="margin-top:12px"><canvas id="raceCanvas" width="720" height="260"></canvas></div><div class="racehud" style="margin-top:10px"><div class="spec"><strong id="speed">0 km/h</strong><span>SEBESSÉG</span></div><div class="spec"><strong id="rpm">900</strong><span>FORDULAT</span></div><div class="spec"><strong id="elapsed">0.00 s</strong><span>IDŐ</span></div></div><div class="progress"><i id="raceProgress"></i></div><div style="background:#111324;padding:10px;border:1px solid #474367;border-radius:8px;font:bold 12px monospace;color:#69ffce"><div id="coach">RAJT • 3200–4600 RPM</div><div style="height:12px;margin:6px 0;background:#36394a;position:relative"><div id="zone" style="position:absolute;height:100%;background:#13946c;left:41%;width:18%"></div><div id="needle" style="position:absolute;background:white;height:100%;width:3px;left:11%"></div></div><div id="split" style="color:#ded9ff">Tartsd a mutatót a zöld sávban a rajtnál!</div></div><div class="row" style="margin-top:10px"><span class="muted" id="raceStatus">Állj készen a rajtra!</span><button class="primary" id="startRace">RAJT INDÍTÁSA</button></div><div class="pedals"><button class="gas" id="gas">GÁZ</button><button class="shift" id="shift">VÁLTÁS</button><button class="brake" id="brake">FÉK</button><button class="nitro" id="nitro">NITRO<br><span id="nitroLeft">3.0 s</span></button></div><p class="muted">Tartsd nyomva a gázt, majd válts a megfelelő fordulaton. A verseny végén a helyezés és az idő alapján pénzjutalmat kapsz.</p></div></section>
+<section id="tune" class="screen"><div class="panel"><div class="eyebrow">Tuningáruház • Teljesítmény</div><div class="carname">Alkatrészpult</div><canvas class="art" id="tuneCanvas" width="720" height="230" style="margin-top:10px"></canvas><div class="strip" id="categories"></div>
+<div id="stock" class="grid2" style="margin-top:12px"><div class="field"><label>Motorcsere / swap</label><select id="engineSwap"><option value="0">Gyári motor • ingyen</option><option value="1">Hikari H20 • 3 500 ₡</option><option value="2">Raiden T26 • 7 500 ₡</option><option value="3">Hayate T30 • 8 500 ₡</option><option value="4">Stallion V8 • 9 000 ₡</option></select></div><div class="field"><label>Nitró rendszer</label><select id="nitroLevel"><option value="0">Nincs NOS • ingyen</option><option value="1">50 LE NOS • 1 200 ₡</option><option value="2">100 LE NOS • 2 400 ₡</option><option value="3">150 LE NOS • 3 800 ₡</option></select></div><div class="field"><label>Motorvezérlés</label><select id="ecu"><option value="0">Gyári ECU • ingyen</option><option value="1">Stage 1 • 700 ₡</option><option value="2">Stage 2 • 1 400 ₡</option><option value="3">Stage 3 • 2 500 ₡</option></select></div><div class="field"><label>Feltöltés</label><select id="turbo"><option value="0">Szívó motor • ingyen</option><option value="1">Kis turbó • 1 000 ₡</option><option value="2">Nagy turbó • 2 200 ₡</option><option value="3">Versenyturbó • 4 000 ₡</option></select></div><div class="field"><label>Váltó</label><select id="gearbox"><option value="0">Gyári 5 fokozat • ingyen</option><option value="1">Rövid áttétel • 600 ₡</option><option value="2">Versenyváltó • 1 500 ₡</option></select></div><div class="field"><label>Gumik</label><select id="tires"><option value="0">Utcai • ingyen</option><option value="1">Sport • 500 ₡</option><option value="2">Drag radial • 1 200 ₡</option><option value="3">Slick • 2 000 ₡</option></select></div>
 <div class="field"><label>Szívórendszer</label><select id="intake"><option value="0">Gyári légszűrő • ingyen</option><option value="1">Sport betétszűrő • 250 ₡</option><option value="2">Hideglevegős rendszer • 650 ₡</option><option value="3">Verseny szívósor • 1 400 ₡</option></select></div>
 <div class="field"><label>Kipufogó</label><select id="exhaust"><option value="0">Gyári kipufogó • ingyen</option><option value="1">Cat-back • 450 ₡</option><option value="2">Teljes rendszer • 1 000 ₡</option><option value="3">Verseny leömlő • 1 800 ₡</option></select></div>
 <div class="field"><label>Vezérműtengely</label><select id="camshaft"><option value="0">Gyári • ingyen</option><option value="1">Street cam • 700 ₡</option><option value="2">Sport cam • 1 500 ₡</option><option value="3">Race cam • 2 600 ₡</option></select></div>
 <div class="field"><label>Intercooler</label><select id="intercooler"><option value="0">Nincs / gyári • ingyen</option><option value="1">Kis intercooler • 350 ₡</option><option value="2">Front mount • 900 ₡</option><option value="3">Verseny intercooler • 1 600 ₡</option></select></div>
 <div class="field"><label>Üzemanyagrendszer</label><select id="fuelSystem"><option value="0">Gyári • ingyen</option><option value="1">Nagyobb pumpa • 400 ₡</option><option value="2">Nagy injektorok • 950 ₡</option><option value="3">Verseny üzemanyag-rendszer • 1 700 ₡</option></select></div>
-<div class="field"><label>Kuplung</label><select id="clutch"><option value="0">Gyári • ingyen</option><option value="1">Erősített • 500 ₡</option><option value="2">Kerámia • 1 100 ₡</option><option value="3">Verseny kuplung • 1 900 ₡</option></select></div></div><div class="row" style="margin-top:12px"><strong id="tunePower">160 LE • 150 Nm</strong><div class="order"><output id="noteTune" aria-live="polite"></output><button id="undoTune">VISSZAÁLLÍTÁS</button><button class="primary" id="applyTune">FEJLESZTÉS MEGVÉTELE</button></div></div><div class="notice">ALKATRÉSZBOLT • 12 külön fejlesztési ág. Az alkatrészek autónként mentődnek, és a teljesítményre vagy a rajttapadásra is hatnak.</div><p class="muted">Az árlistán az alapárakat látod. Minden alkatrésznél csak a korábban elért legdrágább szint feletti különbözetet fizeted. Az olcsóbb szintek visszaszerelése ingyenes.</p>
+<div class="field"><label>Kuplung</label><select id="clutch"><option value="0">Gyári • ingyen</option><option value="1">Erősített • 500 ₡</option><option value="2">Kerámia • 1 100 ₡</option><option value="3">Verseny kuplung • 1 900 ₡</option></select></div></div><div id="cart" aria-live="polite"></div><div class="row" style="margin-top:12px"><strong id="tunePower">160 LE • 150 Nm</strong><div class="order"><output id="noteTune" aria-live="polite"></output><button id="undoTune">VISSZAÁLLÍTÁS</button><button class="primary" id="applyTune">FEJLESZTÉS MEGVÉTELE</button></div></div><div class="notice">ALKATRÉSZBOLT • 12 külön fejlesztési ág. Az alkatrészek autónként mentődnek, és a teljesítményre vagy a rajttapadásra is hatnak.</div><p class="muted">Az árlistán az alapárakat látod. Minden alkatrésznél csak a korábban elért legdrágább szint feletti különbözetet fizeted. Az olcsóbb szintek visszaszerelése ingyenes.</p>
 <div class="eyebrow" style="margin-top:20px">KÜLSŐ ÁTALAKÍTÁS</div><div class="carname">Karosszéria és felnik</div>
 <div class="grid2" style="margin-top:10px">
 <div class="field"><label>Karosszéria csomag</label><select id="bodykit"><option value="0">Gyári / OEM</option><option value="1">Street kit • 900 ₡</option><option value="2">Widebody • 1 800 ₡</option><option value="3">Drag spec • 2 600 ₡</option></select></div>
@@ -716,6 +731,45 @@ function drawTune(){const c=$('tuneCanvas'),g=c.getContext('2d');g.imageSmoothin
 const costs={engineSwap:[0,3500,7500,8500,9000],nitroLevel:[0,1200,2400,3800],ecu:[0,700,1400,2500],turbo:[0,1000,2200,4000],gearbox:[0,600,1500],tires:[0,500,1200,2000],intake:[0,250,650,1400],exhaust:[0,450,1000,1800],camshaft:[0,700,1500,2600],intercooler:[0,350,900,1600],fuelSystem:[0,400,950,1700],clutch:[0,500,1100,1900]};
 const appearanceCosts={bodykit:[0,900,1800,2600],rimStyle:[0,350,550,750],spoilerLevel:[0,400,700],hoodStyle:[0,300,500]};
 const groups={Tune:Object.keys(costs),Appearance:[...Object.keys(appearanceCosts),'paint']};
+const departments={
+ 'Motor':['engineSwap','ecu','camshaft','fuelSystem'],
+ 'Levegő':['turbo','intake','exhaust','intercooler'],
+ 'Hajtás':['gearbox','clutch','tires','nitroLevel']
+};
+function department(name){
+ for(const [title,keys] of Object.entries(departments)){
+  for(const key of keys)$(key).parentElement.hidden=title!==name;
+ }
+ for(const btn of $('categories').children)btn.setAttribute('aria-pressed',btn.textContent===name)
+}
+for(const name of Object.keys(departments)){
+ const btn=document.createElement('button');btn.textContent=name;
+ btn.onclick=()=>department(name);$('categories').append(btn)
+}
+for(const key of groups.Tune){
+ const select=$(key),shelf=document.createElement('div');shelf.className='shelf';
+ for(const option of select.options){
+  const btn=document.createElement('button');btn.title=option.textContent;
+  btn.setAttribute('aria-label',option.textContent);
+  btn.onclick=()=>{select.value=option.value;previewParts('Tune')};
+  shelf.append(btn)
+ }
+ select.after(shelf)
+}
+department('Motor');
+function updateCart(b,next,price){
+ const items=[];
+ for(const key of groups.Tune){
+  const select=$(key),list=costs[key],credit=Math.max(b.paid?.[key]||0,list[b[key]]||0);
+  if(next[key]!==Number(b[key]||0))items.push(select.selectedOptions[0].textContent.split('•')[0].trim());
+  Array.from(select.nextElementSibling.children).forEach((btn,i)=>{
+   const due=Math.max(0,list[i]-credit);
+   btn.setAttribute('aria-pressed',i===next[key]);
+   btn.innerHTML=(i?btn.title.split('•')[0].trim():'Gyári')+'<small>'+(i===Number(b[key]||0)?'Fent':due?fmt(due):'Saját')+'</small>'
+  })
+ }
+ $('cart').textContent=items.length?'Kosár • '+items.join(' + ')+' = '+fmt(price):'Üres kosár • A korábbi vásárlásaidat beszámítjuk.'
+}
 function quote(group){
  const b=activeBuild(),next={},paid={...b.paid},paints=new Set(['#8d55d9',b.paint,...(b.paints||[])]);
  let price=0,changed=false;
@@ -746,7 +800,7 @@ function previewParts(group){
  note.textContent=!owned?'Előbb válassz saját autót.':!changed?'Felszerelve • Egyenleg '+fmt(state.money):left<0?'Még '+fmt(-left)+' szükséges':(price?'Marad '+fmt(left):'Már a tiéd • Ingyenes csere');
  const b=activeBuild();
  if(group==='Tune'){
-  const draft={...b,...next};
+  updateCart(b,next,price);const draft={...b,...next};
   $('tunePower').textContent=hp()+' LE / '+tq()+' Nm'+(changed?' → '+hp(draft)+' LE / '+tq(draft)+' Nm':'');
  }else{
   const ctx=$('fitCanvas').getContext('2d');
@@ -791,10 +845,59 @@ function rev(now){
  if(!staging)return;
  rpm=Math.max(900,Math.min(7800,rpm+(gas?3600:-2350)*Math.min(.05,(now-last)/1000)));last=now;meter();frame=requestAnimationFrame(rev)
 }
-function resetRace(){clearTimeout(timer);cancelAnimationFrame(frame);cancelAnimationFrame(raf);staging=false;shiftTime=0;$('split').textContent='Rajtnál a gázzal tartsd a zöld sávot!';running=false;finished=false;gas=false;braking=false;nitro=false;nitroRemaining=3;gear=1;speed=0;rpm=900;dist=0;aiDist=0;aiSpeed=0;elapsed=0;track=+$('distance').value||402.336;$('raceTitle').textContent='Párharc • '+(track<300?'1/8':track<600?'1/4':track<1200?'1/2':'1')+' mérföld';$('speed').textContent='0 km/h';$('rpm').textContent='900';$('elapsed').textContent='0.00 s';$('raceProgress').style.width='0%';$('raceStatus').textContent='Állj készen a rajtra!';$('startRace').disabled=false;['l1','l2','l3','l4'].forEach(id=>$(id).className='light');meter();drawTrack()}
-function startRace(){if(!carOwned(activeModel().id))return;resetRace();const playerId=activeModel().id||0;const candidates=CARS.filter(c=>c.id!==playerId);rivalModel=candidates[Math.floor(Math.random()*candidates.length)]||CARS[1];aiPower=.78+Math.min(.42,rivalModel.hp/1000)+Math.random()*.08;$('raceStatus').textContent='Ellenfél: '+rivalModel.name+' • Felkészülés…';$('startRace').disabled=true;staging=true;last=performance.now();frame=requestAnimationFrame(rev);let n=0;const lights=()=>{if(n<3){$('l'+(++n)).classList.add('on');timer=setTimeout(lights,620)}else{$('l4').classList.add('go');$('raceStatus').textContent='RAJT!';staging=false;launchFactor=rpm<3200?.8:rpm>4600?.7:1.32;$('split').textContent=launchFactor>1?'Tökéletes rajt!':rpm<3200?'Alacsony rajtfordulat':'Kipörögtek a kerekek!';running=true;last=performance.now();raf=requestAnimationFrame(loop)}};timer=setTimeout(lights,350)}
-function loop(now){if(!running)return;let dt=Math.min(.04,(now-last)/1000);last=now;elapsed+=dt;const power=Math.max(.65,hp()/160),grip=1+activeBuild().tires*.12;const traction=(activeBuild().tires===0?0.86:activeBuild().tires===1?0.93:activeBuild().tires===2?1.02:1.08)*(1+(activeBuild().clutch||0)*.025);const launch=elapsed<1.2?launchFactor+(activeBuild().clutch||0)*.035:1;let boost=nitro&&nitroRemaining>0&&activeBuild().nitroLevel>0?1+[0,.22,.38,.55][activeBuild().nitroLevel]:1;if(boost>1)nitroRemaining=Math.max(0,nitroRemaining-dt);let accel=gas&&gear>0?(7.5+gear*1.1)*power*grip*traction*launch*boost*Math.max(.22,1-Math.max(0,rpm-6800)/1700):0;shiftTime=Math.max(0,shiftTime-dt);if(!shiftTime)speed+=accel*dt;if(!gas)speed-=speed*.22*dt;if(braking)speed-=42*dt;const max=[0,78,132,188,238,285][gear]||285;speed=Math.max(0,Math.min(max,speed));let target=gear===0?900:900+speed*[0,3.25,2.15,1.58,1.22,.98][gear]*25;rpm+=(target-rpm)*Math.min(1,dt*5);rpm=Math.min(7800,rpm);meter();dist+=speed/3.6*dt;const aiTarget= Math.min(245, 112*aiPower*(1+activeBuild().ecu*.035+activeBuild().turbo*.055));aiSpeed+=(aiTarget-aiSpeed)*Math.min(1,dt*1.7);aiDist+=aiSpeed/3.6*dt;if(dist>=track||aiDist>=track){dist=Math.min(dist,track);aiDist=Math.min(aiDist,track);running=false;finished=true;state.races++;const won=dist>=track&&aiDist<track;const reward=won?650+Math.max(0,Math.round((22-elapsed)*22)):180;state.money+=reward;if(won)state.wins++;const result=won?'GYŐZELEM!':'VERESÉG';$('raceStatus').textContent=result+' • '+elapsed.toFixed(2)+' mp • '+(won?'+':'')+fmt(reward);$('startRace').disabled=false;gas=false;const key=String(track);if(won&&(!state.bestTimes[key]||elapsed<state.bestTimes[key]))state.bestTimes[key]=+elapsed.toFixed(2);save()}$('speed').textContent=Math.round(speed)+' km/h';$('rpm').textContent=Math.round(rpm);$('nitroLeft').textContent=nitroRemaining.toFixed(1)+' s';$('nitro').disabled=activeBuild().nitroLevel===0||nitroRemaining<=0;$('elapsed').textContent=elapsed.toFixed(2)+' s';$('raceProgress').style.width=(dist/track*100)+'%';drawTrack();if(running)raf=requestAnimationFrame(loop)}
-$('distance').addEventListener('change',()=>{resetRace();drawTrack()});$('startRace').onclick=startRace;$('shift').onclick=()=>{if(!running)return;if(gear<5){const bad=rpm<5900||rpm>6800;shiftTime=bad?.35:.08;$('split').textContent=bad?(rpm<5900?'Túl korai váltás':'Késői váltás'):'Pontos váltás!';gear++;rpm=Math.max(2400,rpm*(bad?.43:.61));meter()}};function hold(el,on,off){el.addEventListener('pointerdown',e=>{e.preventDefault();on()});['pointerup','pointerleave','pointercancel','lostpointercapture'].forEach(ev=>el.addEventListener(ev,e=>{e.preventDefault();off()}))}hold($('gas'),()=>gas=true,()=>gas=false);hold($('brake'),()=>braking=true,()=>braking=false);hold($('nitro'),()=>{if(running&&activeBuild().nitroLevel>0&&nitroRemaining>0)nitro=true},()=>nitro=false);window.addEventListener('keydown',e=>{if(e.code==='Space'){e.preventDefault();gas=true}else if(e.code==='ArrowUp')$('shift').click();else if(e.code==='ArrowDown')braking=true});window.addEventListener('keyup',e=>{if(e.code==='Space')gas=false;if(e.code==='ArrowDown')braking=false});
+// Each cup keeps its own completed rounds between visits.
+const cups=[
+ {name:'Sima verseny'},
+ {name:'Sprint kupa',legs:[0,0,1],bonus:1200,pace:0.38},
+ {name:'Éjféli kupa',legs:[1,2,2],bonus:2400,pace:0.67},
+ {name:'Mérföldkirály',legs:[0,1,2,3],bonus:4500,pace:0.95}
+];
+state.cupRounds??={};state.trophies??={};
+let mode=0,freeDistance=$('distance').value;
+function round(){return state.cupRounds[mode]||0}
+function raceMenu(locked=false){
+ $('distance').disabled=locked||mode!==0;
+ Array.from($('modes').children).forEach((btn,i)=>{
+  btn.disabled=locked;btn.setAttribute('aria-pressed',i===mode)
+ });
+ $('cupInfo').hidden=!mode;
+ if(!mode)return;
+ const cup=cups[mode],r=round();
+ $('distance').selectedIndex=cup.legs[r];
+ $('raceTitle').textContent=(finished?'Következő • ':'')+(r===cup.legs.length-1?'Döntő':(r+1)+'. forduló')+' • '+$('distance').selectedOptions[0].textContent.split(' •')[0];
+ const route=cup.legs.map((leg,i)=>{
+  const label=['⅛','¼','½','1'][leg];
+  return i<r?'✓'+label:i===r?'['+label+']':label
+ });
+ $('cupInfo').textContent=route.join(' → ')+' mi • Fődíj '+fmt(cup.bonus)+' • Kupák '+(state.trophies[mode]||0)+' • Vereségnél újrakezded.'
+}
+cups.forEach((cup,i)=>{
+ const btn=document.createElement('button');btn.textContent=cup.name;
+ btn.onclick=()=>{if(!mode)freeDistance=$('distance').value;mode=i;resetRace()};
+ $('modes').append(btn)
+});
+function settleCup(won){
+ if(!mode)return '';
+ const cup=cups[mode],next=round()+1;
+ state.cupRounds[mode]=0;
+ let message=' • Kiestél';
+ if(won&&next===cup.legs.length){
+  state.trophies[mode]=(state.trophies[mode]||0)+1;
+  state.money+=cup.bonus;message=' • KUPAGYŐZELEM! +'+fmt(cup.bonus)
+ }else if(won){
+  state.cupRounds[mode]=next;message=' • Továbbjutottál!'
+ }
+ $('startRace').textContent=round()?'KÖVETKEZŐ FUTAM':'ÚJ TORNA';
+ return message
+}
+function resetRace(){
+ finished=false;
+ if(!mode)$('distance').value=freeDistance;
+ raceMenu();$('startRace').textContent='RAJT INDÍTÁSA';
+ clearTimeout(timer);cancelAnimationFrame(frame);cancelAnimationFrame(raf);staging=false;shiftTime=0;$('split').textContent='Rajtnál a gázzal tartsd a zöld sávot!';running=false;finished=false;gas=false;braking=false;nitro=false;nitroRemaining=3;gear=1;speed=0;rpm=900;dist=0;aiDist=0;aiSpeed=0;elapsed=0;track=+$('distance').value||402.336;if(!mode)$('raceTitle').textContent='Párharc • '+$('distance').selectedOptions[0].textContent.split(' •')[0];$('speed').textContent='0 km/h';$('rpm').textContent='900';$('elapsed').textContent='0.00 s';$('raceProgress').style.width='0%';$('raceStatus').textContent='Állj készen a rajtra!';$('startRace').disabled=false;['l1','l2','l3','l4'].forEach(id=>$(id).className='light');meter();drawTrack()}
+function startRace(){if(!carOwned(activeModel().id))return;resetRace();raceMenu(true);const playerId=activeModel().id||0;const candidates=CARS.filter(c=>c.id!==playerId);rivalModel=candidates[Math.floor(Math.random()*candidates.length)]||CARS[1];aiPower=mode?cups[mode].pace+round()*.085:.78+Math.min(.42,rivalModel.hp/1000)+Math.random()*.08;$('raceStatus').textContent='Ellenfél: '+rivalModel.name+' • Felkészülés…';$('startRace').disabled=true;staging=true;last=performance.now();frame=requestAnimationFrame(rev);let n=0;const lights=()=>{if(n<3){$('l'+(++n)).classList.add('on');timer=setTimeout(lights,620)}else{$('l4').classList.add('go');$('raceStatus').textContent='RAJT!';staging=false;launchFactor=rpm<3200?.8:rpm>4600?.7:1.32;$('split').textContent=launchFactor>1?'Tökéletes rajt!':rpm<3200?'Alacsony rajtfordulat':'Kipörögtek a kerekek!';running=true;last=performance.now();raf=requestAnimationFrame(loop)}};timer=setTimeout(lights,350)}
+function loop(now){if(!running)return;let dt=Math.min(.04,(now-last)/1000);last=now;elapsed+=dt;const power=Math.max(.65,hp()/160),grip=1+activeBuild().tires*.12;const traction=(activeBuild().tires===0?0.86:activeBuild().tires===1?0.93:activeBuild().tires===2?1.02:1.08)*(1+(activeBuild().clutch||0)*.025);const launch=elapsed<1.2?launchFactor+(activeBuild().clutch||0)*.035:1;let boost=nitro&&nitroRemaining>0&&activeBuild().nitroLevel>0?1+[0,.22,.38,.55][activeBuild().nitroLevel]:1;if(boost>1)nitroRemaining=Math.max(0,nitroRemaining-dt);let accel=gas&&gear>0?(7.5+gear*1.1)*power*grip*traction*launch*boost*Math.max(.22,1-Math.max(0,rpm-6800)/1700):0;shiftTime=Math.max(0,shiftTime-dt);if(!shiftTime)speed+=accel*dt;if(!gas)speed-=speed*.22*dt;if(braking)speed-=42*dt;const max=[0,78,132,188,238,285][gear]||285;speed=Math.max(0,Math.min(max,speed));let target=gear===0?900:900+speed*[0,3.25,2.15,1.58,1.22,.98][gear]*25;rpm+=(target-rpm)*Math.min(1,dt*5);rpm=Math.min(7800,rpm);meter();const prev=dist,prevAI=aiDist;dist+=speed/3.6*dt;const aiTarget= Math.min(245, 112*aiPower*(1+activeBuild().ecu*.035+activeBuild().turbo*.055));aiSpeed+=(aiTarget-aiSpeed)*Math.min(1,dt*1.7);aiDist+=aiSpeed/3.6*dt;if(dist>=track||aiDist>=track){const won=dist>=track&&(aiDist<track||(track-prev)*aiSpeed<(track-prevAI)*speed);dist=Math.min(dist,track);aiDist=Math.min(aiDist,track);running=false;finished=true;state.races++;const reward=won?650+Math.max(0,Math.round((22-elapsed)*22)):180;state.money+=reward;if(won)state.wins++;const result=won?'GYŐZELEM!':'VERESÉG';$('raceStatus').textContent=result+' • '+elapsed.toFixed(2)+' mp • '+(won?'+':'')+fmt(reward)+settleCup(won);raceMenu();$('startRace').disabled=false;gas=false;const key=String(track);if(won&&(!state.bestTimes[key]||elapsed<state.bestTimes[key]))state.bestTimes[key]=+elapsed.toFixed(2);save()}$('speed').textContent=Math.round(speed)+' km/h';$('rpm').textContent=Math.round(rpm);$('nitroLeft').textContent=nitroRemaining.toFixed(1)+' s';$('nitro').disabled=activeBuild().nitroLevel===0||nitroRemaining<=0;$('elapsed').textContent=elapsed.toFixed(2)+' s';$('raceProgress').style.width=(dist/track*100)+'%';drawTrack();if(running)raf=requestAnimationFrame(loop)}
+$('distance').addEventListener('change',()=>{freeDistance=$('distance').value;resetRace()});$('startRace').onclick=startRace;$('shift').onclick=()=>{if(!running)return;if(gear<5){const bad=rpm<5900||rpm>6800;shiftTime=bad?.35:.08;$('split').textContent=bad?(rpm<5900?'Túl korai váltás':'Késői váltás'):'Pontos váltás!';gear++;rpm=Math.max(2400,rpm*(bad?.43:.61));meter()}};function hold(el,on,off){el.addEventListener('pointerdown',e=>{e.preventDefault();on()});['pointerup','pointerleave','pointercancel','lostpointercapture'].forEach(ev=>el.addEventListener(ev,e=>{e.preventDefault();off()}))}hold($('gas'),()=>gas=true,()=>gas=false);hold($('brake'),()=>braking=true,()=>braking=false);hold($('nitro'),()=>{if(running&&activeBuild().nitroLevel>0&&nitroRemaining>0)nitro=true},()=>nitro=false);window.addEventListener('keydown',e=>{if(e.code==='Space'){e.preventDefault();gas=true}else if(e.code==='ArrowUp')$('shift').click();else if(e.code==='ArrowDown')braking=true});window.addEventListener('keyup',e=>{if(e.code==='Space')gas=false;if(e.code==='ArrowDown')braking=false});
 $('resetSave').onclick=()=>{if(!confirm('Biztosan törlöd a helyi mentést és új karaktert kezdesz?'))return;state={...defaults};save();resetRace()};window.addEventListener('resize',()=>{drawGarage();drawTrack();drawTune()});
 function factoryPaint(c){
  if(art61[c.id])return art61[c.id].paint;
