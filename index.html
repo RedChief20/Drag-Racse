@@ -370,7 +370,7 @@ const mounts=[
  [-51,12],[22,32,31],[-55,11],[-53,5],[22,33,35],[-39,6],[20,37,41],[22,33,44],[22,32,30],[23,33],
  [22,36],[23,34],[24,34],[22,33],[24,32],[22,35,51],[21,35],[23,32],[-50,9],[24,34],
  [-56,11],[-49,6],[-52,8],[-59,9],[-58,11],[-57,6],[-49,9],[-45,11],[22,34,36],[-52,11],
- [22,34,43],[-57,11],[-54,9],[24,34,55],[23,32,35],[23,33,52],[22,30,39],[20,24],[19,24],[20,29,30],
+ [22,34,43],[-60,14],[-55,13],[24,34,55],[23,32,35],[23,33,52],[22,30,39],[20,24],[19,24],[20,29,30],
  [22,33,34],[31,41,61],[24,39,51],[24,40,55],[24,32],[23,26],[23,23],[21,23],[22,27],[21,30]
 ];
 function drawSpoiler(g,level,paint,x,y,unit,roof=false){
@@ -403,7 +403,17 @@ function drawSpoiler(g,level,paint,x,y,unit,roof=false){
  g.restore()
 }
 function drawBody(g,cv,level,paint,x,y,unit,cut,roof=false,overhang=false){
- if(level&&cut){
+ if(level&&roof){
+  // Replace the projecting roof lip while keeping the rear glass below it.
+  const edge=x+4*unit, base=y+12*unit;
+  g.save();g.beginPath();g.moveTo(edge,0);
+  g.lineTo(cv.width,0);g.lineTo(cv.width,cv.height);g.lineTo(0,cv.height);
+  g.lineTo(0,base);g.lineTo(x-15*unit,base);g.lineTo(edge,y-4*unit);
+  g.closePath();g.clip();g.drawImage(cv,0,0);g.restore()
+  g.save();g.beginPath();g.moveTo(x-16*unit,base);g.lineTo(edge,y-3*unit);
+  g.strokeStyle="#141423";g.lineWidth=3*unit;g.stroke();
+  g.strokeStyle="#525565";g.lineWidth=unit;g.stroke();g.restore()
+ }else if(level&&cut){
   g.save();g.beginPath();g.rect(0,0,cv.width,cv.height);
   g.moveTo(0,0);g.lineTo(cut,0);
   if(overhang){g.lineTo(140,0);g.lineTo(140,16);g.lineTo(86,49)}
@@ -590,7 +600,12 @@ function drawCar(ctx,x,y,s,color,model){
  const drop=(custom.stance||0)*4;
  const spriteKey=model.id===0&&!ctx.canvas.id.startsWith("preview-")?spriteFor(model):model.id===0?"civic-stock":null,baseSprite=spriteKey&&carSprites[spriteKey],sprite=baseSprite&&model&&model.id===0?paintedSprite(spriteKey,color):baseSprite;
  if(sprite&&sprite.complete!==false&&sprite.width||sprite&&sprite.naturalWidth){const sw=sprite.naturalWidth||sprite.width,sh0=sprite.naturalHeight||sprite.height;ctx.save();ctx.translate(x,y);ctx.scale(s,s);ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='medium';const sh=350*sh0/sw;ctx.translate(0,drop);ctx.scale(1,1-drop/sh);
+ ctx.save();
+ if(custom.spoilerLevel){
+  ctx.beginPath();ctx.rect(0,0,350,sh);ctx.rect(0,0,37,33);ctx.clip('evenodd')
+ }
  ctx.drawImage(sprite,0,0,350,sh);
+ ctx.restore();
  drawSpoiler(ctx,custom.spoilerLevel,color,21,32,1);
  if(spriteKey.startsWith('civic-')&&spriteKey!=='civic-hatch'){
   if(custom.bodykit===2){
