@@ -255,3 +255,8 @@ A hét szín mintával és állapotjelzéssel választható. Az arany keret az e
 - A lenyitott váltási jelentés kiemeli a zöld sávtól legmesszebb eső váltást. Fokozatpár, korábbi vagy későbbi váltás és célfordulat segíti a következő próbát.
 - Chromium cups és landscape sikeres. Korai, késői, azonos eltérés, hibátlan és váltás nélküli futam, mobilos kiemelés és elrendezés ellenőrizve.
 - Következő lépés a legutóbbi futam rajtidejének összevetése az előző próbával ugyanazon autón és távon. Pages forrása main, valódi iPhone-os próba még szükséges.
+
+## Előző mért rajt
+- Autó és táv szerint mentjük a legutóbbi befejezett futam 60 lábas részidejét és a reakciót, ha mérhető volt. Az eredménylap mindkét változást külön mutatja. A rekordok változatlanul külön maradnak.
+- Chromium cups és landscape sikeres. Újratöltés, kupa, autó- és távváltás, javulás, lemaradás, egyezés, hiányzó mérés és három fekvő méret ellenőrizve.
+- Következő lépés az előző rajt fordulatszámának feltüntetése az összehasonlítás mellett. Pages továbbra is main. Valódi iPhone-os próba még szükséges.

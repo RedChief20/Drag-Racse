@@ -48,6 +48,19 @@ await p.route('**/index.html',r=>r.fulfill({contentType:'text/html',body:fs.read
  if($('launchReport'))throw Error('Stale launch')
  resetRace()
  return rows
+},previousStarts(){
+ const id=state.activeCarId,saved=state.lastStarts;
+ state.lastStarts={};
+ const attempt=(car,line,ms,rt)=>{
+  state.activeCarId=car;track=line;sixtyMs=ms;reactionMs=rt;
+  return recordStart()
+ }
+ const results=[attempt(0,201.168,2200,350),attempt(1,201.168,3000,400),attempt(0,402.336,2500,350)];
+ state.lastStarts=JSON.parse(JSON.stringify(state.lastStarts));
+ results.push(attempt(0,201.168,null,50),attempt(0,201.168,2300,300),attempt(0,201.168,2250,300),attempt(0,201.168,2250,null));
+ state.activeCarId=id;
+ if(saved===undefined)delete state.lastStarts;else state.lastStarts=saved;
+ resetRace();return results
 },sixtyTest(){
  const id=state.activeCarId
  const results=[]
@@ -221,6 +234,10 @@ assert.deepEqual(await p.evaluate(()=>[
  api.tankAtFinish(2,2,0,.02)
 ]),[2.985,3,2.985,0,2])
 assert.equal(await p.textContent('#sixtyBest'),'—')
+assert.deepEqual(await p.evaluate(()=>api.previousStarts()),[
+ '','','','','Előző 60 ft • 2.200 s\n0.100 s lemaradás\nReakció • 0.050 s javulás',
+ 'Előző 60 ft • 2.300 s\n0.050 s javulás\nReakció • azonos idő',
+ 'Előző 60 ft • 2.250 s\nazonos idő'])
 const times60=await p.evaluate(()=>api.sixtyTest())
 assert.deepEqual(times60.map(r=>r.slice(0,2)),[[null,2200],[null,2700],[2200,2100],[2100,2100],[2100,2100]])
 assert.deepEqual(times60.map(r=>r.slice(4)),[
@@ -391,9 +408,14 @@ for(let d of [201.168,402.336,804.672,1609.344]){
  assert.equal(rows.length,1+[201.168,402.336,804.672].filter(m=>m<d).length)
 }
 const savedSixty=await p.textContent('#sixtyBest')
-await mode(1);console.log(await run(true));assert.equal(await badge.count(),0);await p.reload();await click('[data-tab=race]');await mode(1)
+await p.reload()
+await click('[data-tab=race]')
+await mode(1);console.log(await run(true));assert.equal(await badge.count(),0)
+assert((await p.innerText('#previousStart')).startsWith('Előző 60 ft • '+savedSixty))
+await p.reload();await click('[data-tab=race]');await mode(1)
 await checkTie()
 assert.equal(await p.locator('#sixtyReport').count(),0)
+assert.equal(await p.locator('#previousStart').count(),0)
 await p.reload()
 assert.equal(await p.textContent('#sixtyBest'),savedSixty)
 await checkCareer()

@@ -84,6 +84,7 @@ button,select{touch-action:manipulation;min-height:44px}
 #coach[data-cue=ready],#coach[data-cue=late]{font-size:15px;font-weight:900}
 #coach[data-cue=late]{color:#ffb04d}
 #recordNeedle{position:absolute;top:-3px;border:5px solid transparent;border-top:8px solid #ffda80;transform:translateX(-50%);pointer-events:none}
+#previousStart{display:block;white-space:pre-line;padding:4px;margin:4px 0;background:#203139;color:#e7f0f4;font-variant-numeric:tabular-nums}
 #sixtyReport{white-space:pre-line;display:block;color:#ffda80}
 #launchReport{display:block;overflow-wrap:anywhere;color:#ffcf80}
 #launchReport[data-quality="ready"]{color:#79edcf}
@@ -1667,6 +1668,23 @@ function bestReaction(){
  return Number.isSafeInteger(state.bestReactionMs)&&state.bestReactionMs>=0?state.bestReactionMs:null
 }
 function reactionTime(ms){return (ms/1000).toFixed(3)+' s'}
+function startDelta(current,previous){
+ const difference=current-previous;
+ if(!difference)return 'azonos idő';
+ return reactionTime(Math.abs(difference))+(difference<0?' javulás':' lemaradás')
+}
+function recordStart(){
+ if(sixtyMs===null)return '';
+ const key=activeModel().id+'@'+track;
+ const previous=state.lastStarts?.[key];
+ state.lastStarts={...state.lastStarts,[key]:{ms:sixtyMs,reaction:reactionMs}};
+ if(!Number.isSafeInteger(previous?.ms)||previous.ms<=0)return '';
+ const lines=['Előző 60 ft • '+reactionTime(previous.ms),startDelta(sixtyMs,previous.ms)];
+ if(reactionMs!==null&&Number.isSafeInteger(previous.reaction)&&previous.reaction>=0){
+  lines.push('Reakció • '+startDelta(reactionMs,previous.reaction))
+ }
+ return lines.join('\n')
+}
 function finishReaction(){
  if(reactionMs===null)return;
  const best=bestReaction();
@@ -1787,7 +1805,7 @@ function finishMargin(line,player,rival){
  const percent=Math.min(99.9,100*player/line).toFixed(1);
  return 'Hátrány • '+meters+' a célig • '+percent+'% teljesítve'
 }
-function raceMenu(locked=false,recordMessage=''){
+function raceMenu(locked=false,recordMessage='',previousStart=''){
  pedals.hidden=!locked;
  pedals.classList.toggle('waiting',locked);
  if(!locked)gas=nitro=braking=false;
@@ -1844,6 +1862,12 @@ function raceMenu(locked=false,recordMessage=''){
     comparison.id='sixtyReport';
     comparison.textContent=sixtyMessage;
     $('slip').append(comparison)
+    if(previousStart){
+     const prior=document.createElement('output');
+     prior.id='previousStart';
+     prior.textContent=previousStart;
+     $('slip').append(prior)
+    }
    }
   }
  }
@@ -1984,7 +2008,7 @@ function settleFinish({won,tied}){
   const result=won?'GYŐZELEM!':'VERESÉG';
   $('raceStatus').textContent=result+(won?' • ':' • Ellenfél ideje ')+elapsed.toFixed(2)+' mp • '+'+'+fmt(reward+bonus)+cup.message
  }
- raceMenu(false,won?recordWinningTime():'');
+ raceMenu(false,won?recordWinningTime():'',recordStart());
  showPayout(reward,bonus,previousPoints);
  $('startRace').disabled=false;
  releasePedals();
