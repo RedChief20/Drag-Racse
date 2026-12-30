@@ -11,6 +11,32 @@ for(let [width,height] of [[844,390],[568,320],[667,375]]){
 await p.setViewportSize({width,height});await p.waitForTimeout(150)
 assert(await p.isVisible('#expand'));await p.tap('[data-tab=garage]');await p.screenshot({path:'/tmp/g'+width+'.png'})
 assert(await p.locator('#trophyShelf button').evaluateAll(cards=>cards.length===3&&cards.every(c=>c.scrollWidth<=c.clientWidth)))
+await p.tap('[data-tab=tune]')
+await p.tap('#jumpStyle')
+await p.tap('[data-kit="1"]')
+await p.tap('[data-hood="1"]')
+await p.screenshot({path:'/tmp/shop'+width+'.png'})
+assert(await p.evaluate(()=>{
+ const shop=document.querySelector('#tune'),top=shop.getBoundingClientRect().top
+ return shop.scrollWidth<=shop.clientWidth&&['fitCanvas','compareLook','applyAppearance','undoAppearance'].every(id=>{
+  const r=document.getElementById(id).getBoundingClientRect()
+  return r.top>=top&&r.bottom<=innerHeight&&r.right<=innerWidth
+ })
+}))
+await p.tap('#compareLook')
+await p.tap('#undoAppearance')
+if(width===568){
+ await p.tap('[data-hood="1"]')
+ await p.tap('#applyAppearance')
+ assert.match(await p.innerText('#money'),/2200/)
+ assert.match(await p.innerText('[data-hood="1"]'),/Fent/)
+ await p.tap('[data-hood="0"]')
+ await p.tap('#applyAppearance')
+ assert.match(await p.innerText('#money'),/2200/)
+}
+await p.tap('#jumpPower')
+assert.equal(await p.locator('#tune').evaluate(el=>el.scrollTop),0)
+await p.tap('[data-tab=garage]')
 await p.tap('#trophyShelf button:last-child')
 assert.equal(await p.getAttribute('#modes button:last-child','aria-pressed'),'true')
 assert(await p.isVisible('#expand'));assert(!await p.isVisible('#gas'))

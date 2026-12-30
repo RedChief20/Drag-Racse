@@ -125,3 +125,8 @@ A hét szín mintával és állapotjelzéssel választható. Az arany keret az e
 - A motorháztető rajzolásakor jelentkező hibát a részben betöltött képek kihagyásával javítottam. A tests/wheels.cjs szimulálja ezt, minden modellen ellenőrzi a négy különböző képet, a széleket, az ültetést és a minták törlését.
 - Chromium alatt a javítás után mind a hat csomag sikeres (wheels, cups, hoods, spoilers, decals, landscape). A kosár, fedezethiány, összehasonlítás, visszavonás és három fekvő méret is ellenőrizve.
 - Következő lépés a tuningbolt görgetésének és a teljes autó előnézete elérhetőségének ellenőrzése kis fekvő kijelzőn.
+
+## Külső tuning kis fekvő képernyőn
+- A görgethető alkatrészek mellett látható marad a teljes autó, az összehasonlítás, az egyenleg és a vásárlás. Gyorsugrás a motor és a külső tuning között, kiegyensúlyozott ártördelés.
+- Chromium érintésemulációval a tests/landscape.cjs sikeres 568×320, 667×375 és 844×390 méreten. A legkisebb méreten képen is ellenőriztem az elrendezést, a 300 ₡ vásárlást és az ingyenes visszaállítást érintéssel teszteltem. A tests/cups.cjs is sikeres. Fizikai iPhone-on nem teszteltem.
+- Következő lépés a teljesítménytuning kosarának és teljesítményadatainak elérhetővé tétele görgetés közben.
