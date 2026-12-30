@@ -74,3 +74,8 @@ A hét szín mintával és állapotjelzéssel választható. Az arany keret az e
 - A külső tuning listái és a kosár ugyanazzal a beszámítással számolnak. A felszerelt és ingyenesen választható elemek külön jelölést kaptak.
 - Sikeres Chromium-tesztek (tests/cups.cjs, tests/landscape.cjs). Négy eltérő előnézet, visszavonás, két vásárlás, újratöltés, ingyenes visszaváltás, tornák és három fekvő képernyőméret. Fizikai iPhone-on még ellenőrizendő.
 - Következő lépés a spoilerek képes kiválasztása és a gyári spoiler eltűnésének ellenőrzése.
+
+## Képes spoilerválasztó
+- A gyári, Ducktail és GT gomb a kiválasztott autó hátulját mutatja a próbált színnel. A felnivel közös gombkezelés követi az árakat, a választást és a visszavonást.
+- Chromium alatt a tests/landscape.cjs és a tesztbe kötött drawBody javítása után a tests/cups.cjs is sikeres. Három eltérő minta és előnézet, vásárlás, újratöltés, ingyenes cserelehetőség, visszavonás, tornák és három fekvő méret ellenőrizve. Szintetikus képen mindkét rögzítésnél eltűnt a felső gyári rész és megmaradt az alsó karosszéria.
+- Következő lépés a spoilerkivágások képi ellenőrzése további valódi autómodelleken.

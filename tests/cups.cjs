@@ -5,7 +5,7 @@ try{
 let p=await b.newPage({serviceWorkers:'block'}),errors=[];
 await p.route('**/*',r=>!r.request().url().startsWith('http://127.')?r.abort():r.fulfill({path:'.'+new URL(r.request().url()).pathname}));p.setDefaultTimeout(5000)
 p.on('pageerror',e=>{errors.push(e);console.log(e.message)});
-await p.route('**/index.html',r=>r.fulfill({contentType:'text/html',body:fs.readFileSync('index.html','utf8').replace('render();resetRace();\nif(',`window.api={finishFrame,render,tie(){
+await p.route('**/index.html',r=>r.fulfill({contentType:'text/html',body:fs.readFileSync('index.html','utf8').replace('render();resetRace();\nif(',`window.api={drawBody,finishFrame,render,tie(){
  resetRace();elapsed=10;
  const result=finishFrame(track,track-1,track+1,track-2,track+2)
  dist=result.distance;aiDist=result.rivalDistance
@@ -253,6 +253,34 @@ await click('#applyAppearance')
 await p.reload()
 assert.deepStrictEqual(await p.evaluate(()=>[api.state.money,api.activeBuild().paint,api.activeBuild().spoilerLevel]),[850,'#c52f3b',2])
 await click('[data-tab=tune]')
+const wing=i=>p.locator('[data-spoiler="'+i+'"]')
+assert.match(await wing(2).innerText(),/Fent/)
+const gt=await preview()
+const wings=new Set([gt])
+for(const i of [0,1]){
+ await wing(i).click()
+ assert.equal(await p.inputValue('#spoilerLevel'),String(i))
+ assert.match(await wing(i).innerText(),/Ingyenes/)
+ wings.add(await preview())
+}
+assert.equal(wings.size,3)
+assert.equal(await p.locator('#spoilerPicker canvas').evaluateAll(cs=>new Set(cs.map(c=>c.toDataURL())).size),3)
+await click('#undoAppearance')
+assert.equal(await preview(),gt)
+assert.equal(await wing(2).getAttribute('aria-pressed'),'true')
+// A factory wing marker above the deck or roof must disappear, while the lower body stays.
+assert(await p.evaluate(()=>{
+ const src=document.createElement('canvas'),dst=document.createElement('canvas')
+ for(const c of [src,dst]){c.width=120;c.height=100}
+ src.getContext('2d').fillRect(0,0,120,100)
+ const ctx=dst.getContext('2d'),alpha=y=>ctx.getImageData(4,y,1,1).data[3]
+ for(const roof of [false,true])for(const level of [0,1,2]){
+  ctx.clearRect(0,0,120,100)
+  api.drawBody(ctx,src,level,'#ffffff',40,50,1,70,roof)
+  if(alpha(12)!==(level?0:255)||alpha(85)!==255)return false
+ }
+ return true
+}))
 const swatch=color=>p.locator('#palette [data-color="'+color+'"]')
 assert.equal(await p.locator('#palette button').count(),7)
 assert.equal(await swatch('#c52f3b').innerText(),'Fent')
