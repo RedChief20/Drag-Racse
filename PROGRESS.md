@@ -225,3 +225,8 @@ A hét szín mintával és állapotjelzéssel választható. Az arany keret az e
 - A gáz, fék és nitró külön követi az érintéseket. Az utolsó érintés vagy billentyű felengedése állítja le a vezérlést. Oldalelhagyás és új rajt törli az állapotot.
 - Chromium cups és landscape sikeres. Kétujjas gáz, megszakított érintés, billentyűzet, oldalelhagyás, elfordítás és gáz+nitró együtt ellenőrizve.
 - Következő lépés valódi iPhone-os próba, különösen Safari háttérbe küldése után. Pages továbbra is main.
+
+## Megszakított futam
+- Háttérbe kerüléskor és álló helyzetre váltáskor a visszaszámlálás vagy futam leáll. Új rajt indítható büntetés nélkül. A befejezett eredménylap megmarad.
+- Chromium cups és landscape sikeres. Szimulált lapelrejtés kupában, ismételt pagehide, megszakítás menet közben, újraindítás, eredménymegőrzés és elfordítás ellenőrizve.
+- Következő lépés a rajt előtti fordulatszám-visszajelzés javítása kis kijelzőn. Valódi iPhone-os próba még szükséges, Pages továbbra is main.

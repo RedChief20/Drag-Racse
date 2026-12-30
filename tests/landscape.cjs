@@ -91,6 +91,7 @@ for(const [width,height] of [[844,320],[667,280],[568,250]]){
 }
 await p.setViewportSize({width:375,height:667});await p.waitForTimeout(200);assert(await p.isVisible('#rotate'))
 await p.setViewportSize({width:667,height:375});await p.waitForTimeout(200);assert(await p.isEnabled('#startRace'));assert(!await p.isVisible('#gas'))
+assert.match(await p.innerText('#raceStatus'),/büntetés nélkül/)
 await p.tap('#startRace')
 await p.waitForSelector('#l4.go')
 await p.waitForTimeout(150)

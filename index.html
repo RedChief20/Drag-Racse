@@ -1961,9 +1961,15 @@ function releasePedals(){
  brakeInput.clear();
  nitroInput.clear()
 }
-window.addEventListener('pagehide',releasePedals);
+function interruptRace(){
+ if(!staging&&!running)return;
+ resetRace();
+ $('raceStatus').textContent='A futam megszakadt. Újra rajtolhatsz büntetés nélkül.';
+ $('startRace').textContent='ÚJ RAJT'
+}
+window.addEventListener('pagehide',interruptRace);
 window.addEventListener('blur',releasePedals);
-document.addEventListener('visibilitychange',()=>{if(document.hidden)releasePedals()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)interruptRace()});
 window.addEventListener('keydown',e=>{
  if(!(staging||running)||!['Space','ArrowUp','ArrowDown'].includes(e.code))return;
  e.preventDefault();
@@ -2011,8 +2017,7 @@ const portrait=matchMedia('(orientation:portrait) and (pointer:coarse),(orientat
 portrait.addEventListener('change',()=>{
  if(!portrait.matches)return;
  if($('viewer').open)$('viewer').close();
- if(staging||running)resetRace();
- gas=braking=nitro=false
+ interruptRace()
 });
 const expand=$('expand'),root=document.documentElement;
 expand.onclick=async()=>{

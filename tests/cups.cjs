@@ -131,7 +131,8 @@ await p.route('**/index.html',r=>r.fulfill({contentType:'text/html',body:fs.read
  touch('pointerleave',3);log.push(gas);
  window.dispatchEvent(new KeyboardEvent('keyup',{code:'Space'}));log.push(gas);
  touch('pointerdown',4);window.dispatchEvent(new Event('pagehide'));log.push(gas);
- touch('pointerdown',4);log.push(gas);resetRace();log.push(gas);
+ if(running||staging||!pedals.hidden||$('startRace').disabled)throw Error('Background race');
+ startRace();touch('pointerdown',4);log.push(gas);resetRace();log.push(gas);
  return log
 },checkControls(){
  startRace();clearTimeout(timer);cancelAnimationFrame(frame);staging=false;running=true;
@@ -377,10 +378,26 @@ assert.equal(await p.getAttribute('#modes button:nth-child(2)','aria-pressed'),'
 assert.equal(await p.evaluate(()=>api.state.cupRounds[1]),1)
 assert.equal(await target.innerText(),'1/8 mérföld • Rekord '+expected[0])
 assert.deepStrictEqual(await records(),expected)
+const beforeInterrupt=await p.evaluate(()=>JSON.stringify(api.state))
+await click('#startRace')
+await p.evaluate(()=>{
+ Object.defineProperty(document,'hidden',{configurable:true,value:true})
+ document.dispatchEvent(new Event('visibilitychange'))
+ delete document.hidden
+ window.dispatchEvent(new Event('pagehide'))
+})
+await p.waitForTimeout(2400)
+assert.equal(await p.evaluate(()=>JSON.stringify(api.state)),beforeInterrupt)
+assert.equal(await p.innerText('#startRace'),'ÚJ RAJT')
+assert(!await p.isVisible('#gas'))
+assert(!await p.isVisible('#l4.go'))
 console.log(await run(false))
 assert.match(await p.innerText('#raceStatus'),/^VERESÉG • Ellenfél ideje /)
 assert.deepStrictEqual(await bars(),[0,1])
 assert.equal(await p.innerText('#slip small'),'Hátrány • 201.17 m a célig • 0.0% teljesítve')
+await p.evaluate(()=>window.dispatchEvent(new Event('pagehide')))
+assert(await p.isVisible('#slip'))
+assert.match(await p.innerText('#raceStatus'),/VERESÉG/)
 assert.equal(await badge.count(),0);assert.equal(await p.locator("#slip div").count(),0);assert.equal(await p.evaluate(()=>api.state.cupRounds[1]),0)
 assert.deepStrictEqual(await records(),expected)
 await checkShelf(1,0)
