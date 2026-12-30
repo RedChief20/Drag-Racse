@@ -119,7 +119,21 @@ await p.route('**/index.html',r=>r.fulfill({contentType:'text/html',body:fs.read
  const result=finishFrame(track,track-1,track+1,track-2,track+2)
  dist=result.distance;aiDist=result.rivalDistance
  settleFinish(result)
-},state,activeBuild,checkControls(){
+},state,activeBuild,multiTouch(){
+ startRace();clearTimeout(timer);cancelAnimationFrame(frame);staging=false;running=true;
+ const touch=(type,id)=>$('gas').dispatchEvent(new PointerEvent(type,{pointerId:id}));
+ const log=[];
+ touch('pointerdown',1);touch('pointerdown',2);
+ touch('pointercancel',1);touch('lostpointercapture',1);log.push(gas);
+ touch('pointerup',2);log.push(gas);
+ touch('pointerdown',3);
+ window.dispatchEvent(new KeyboardEvent('keydown',{code:'Space'}));
+ touch('pointerleave',3);log.push(gas);
+ window.dispatchEvent(new KeyboardEvent('keyup',{code:'Space'}));log.push(gas);
+ touch('pointerdown',4);window.dispatchEvent(new Event('pagehide'));log.push(gas);
+ touch('pointerdown',4);log.push(gas);resetRace();log.push(gas);
+ return log
+},checkControls(){
  startRace();clearTimeout(timer);cancelAnimationFrame(frame);staging=false;running=true;
  const key=(code,repeat=false)=>window.dispatchEvent(new KeyboardEvent('keydown',{code,repeat,cancelable:true}));
  key('ArrowUp');key('ArrowUp',true);key('Space');key('ArrowDown');nitro=true;
@@ -268,6 +282,7 @@ assert.deepStrictEqual(await p.evaluate(()=>[.25,5,75,180].map(gap=>{
  return [...chart.querySelectorAll('progress')].map(b=>b.position)
 })),[[.75,1],[.5,1],[.25,1],[.1,1]])
 const badge=p.locator('#slip .track-record')
+assert.deepStrictEqual(await p.evaluate(()=>api.multiTouch()),[true,false,true,false,false,true,false])
 assert.deepStrictEqual(await p.evaluate(()=>api.checkControls()),[[2,true,true,true],[2,false,false,false]])
 assert.deepStrictEqual(await p.evaluate(()=>[0,75,99.999,100].map(d=>api.finishMargin(100,d,100))),[
  'Hátrány • 100.00 m a célig • 0.0% teljesítve',

@@ -1821,6 +1821,7 @@ function updateNitroGauge(flow=false){
  button.disabled=left<=0
 }
 function resetRace(){
+ releasePedals();
  $('recordNeedle').hidden=true;
  launchRev=null;referenceRev=null;launchFactor=1;
  shifts.length=0;
@@ -1933,19 +1934,45 @@ $('shift').onclick=()=>{
  rpm=Math.max(2400,rpm*(bad?.43:.61));
  meter()
 };
-function hold(el,on,off){el.addEventListener('pointerdown',e=>{e.preventDefault();on()});['pointerup','pointerleave','pointercancel','lostpointercapture'].forEach(ev=>el.addEventListener(ev,e=>{e.preventDefault();off()}))}hold($('gas'),pressGas,()=>gas=false);hold($('brake'),()=>braking=true,()=>braking=false);hold($('nitro'),()=>{if(running&&activeBuild().nitroLevel>0&&nitroRemaining>0)nitro=true},()=>nitro=false);
-function releasePedals(){gas=braking=nitro=false}
+// Keep each touch and keyboard key independent until its own release.
+function hold(el,on,off){
+ const sources=new Set();
+ function press(id){
+  if(sources.has(id)||!(running||(staging&&el.id==='gas')))return;
+  sources.add(id);
+  if(sources.size===1)on()
+ }
+ function release(id){
+  if(sources.delete(id)&&!sources.size)off()
+ }
+ el.addEventListener('pointerdown',e=>{e.preventDefault();press(e.pointerId)});
+ for(const event of ['pointerup','pointerleave','pointercancel','lostpointercapture']){
+  el.addEventListener(event,e=>release(e.pointerId))
+ }
+ return {press,release,clear(){sources.clear();off()}}
+}
+const throttleInput=hold($('gas'),pressGas,()=>gas=false);
+const brakeInput=hold($('brake'),()=>braking=true,()=>braking=false);
+const nitroInput=hold($('nitro'),()=>{
+ if(activeBuild().nitroLevel>0&&nitroRemaining>0)nitro=true
+},()=>nitro=false);
+function releasePedals(){
+ throttleInput.clear();
+ brakeInput.clear();
+ nitroInput.clear()
+}
+window.addEventListener('pagehide',releasePedals);
 window.addEventListener('blur',releasePedals);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)releasePedals()});
 window.addEventListener('keydown',e=>{
  if(!(staging||running)||!['Space','ArrowUp','ArrowDown'].includes(e.code))return;
  e.preventDefault();
  if(e.repeat)return;
- if(e.code==='Space')pressGas();
+ if(e.code==='Space')throttleInput.press('key');
  else if(running&&e.code==='ArrowUp')$('shift').click();
- else if(running&&e.code==='ArrowDown')braking=true
+ else if(running&&e.code==='ArrowDown')brakeInput.press('key')
 });
-window.addEventListener('keyup',e=>{if(e.code==='Space')gas=false;if(e.code==='ArrowDown')braking=false});
+window.addEventListener('keyup',e=>{if(e.code==='Space')throttleInput.release('key');if(e.code==='ArrowDown')brakeInput.release('key')});
 $('resetSave').onclick=()=>{if(!confirm('Biztosan törlöd a helyi mentést és új karaktert kezdesz?'))return;state={...defaults,activeCarId:'civic',ownedCars:['civic'],carBuilds:{},bestTimes:{},cupRounds:{},trophies:{}};
  mode=0;save();resetRace()};window.addEventListener('resize',()=>{drawGarage();drawTrack();drawTune()});
 function factoryPaint(c){

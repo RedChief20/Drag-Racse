@@ -220,3 +220,8 @@ A hét szín mintával és állapotjelzéssel választható. Az arany keret az e
 - Rajtindítástól mind a négy gomb látszik. Zöldig csak a gáz használható. A befutó sávjai mellett megjelennek a modellek.
 - Chromium cups és landscape sikeres. A nitróteszt elsőre korán indult, zöld jelzéshez igazítva sikeres. Gombok mérete és takarás ellenőrizve 844×320, 667×280 és 568×250 nézetben.
 - Pages még main. Következő lépés valódi iPhone-on ellenőrizni az elfordítást a javított verzióval.
+
+## Többujjas pedálkezelés
+- A gáz, fék és nitró külön követi az érintéseket. Az utolsó érintés vagy billentyű felengedése állítja le a vezérlést. Oldalelhagyás és új rajt törli az állapotot.
+- Chromium cups és landscape sikeres. Kétujjas gáz, megszakított érintés, billentyűzet, oldalelhagyás, elfordítás és gáz+nitró együtt ellenőrizve.
+- Következő lépés valódi iPhone-os próba, különösen Safari háttérbe küldése után. Pages továbbra is main.
