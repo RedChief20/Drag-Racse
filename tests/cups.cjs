@@ -42,12 +42,18 @@ assert.deepStrictEqual(await finish(99,101,99,103),{won:false,tied:false,fractio
 assert.deepStrictEqual(await finish(0,0,99,100),{won:false,tied:false,fraction:1,distance:0,rivalDistance:100})
 assert.deepStrictEqual(await finish(99,101,98,102),{won:false,tied:true,fraction:.5,distance:100,rivalDistance:100})
 assert.equal((await finish(99,101,98,102.000001)).tied,false)
+async function payout(){
+ return p.locator('#payout').evaluate(list=>Object.fromEntries(
+  [...list.querySelectorAll('dt')].map(dt=>[dt.textContent,dt.nextElementSibling.textContent])))
+}
+const credits=text=>Number(text.replace(/[^0-9]/g,''))
 async function checkTie(){
  const stats=()=>p.evaluate(()=>{const {wins,money,races,trophies,cupRounds,bestTimes}=api.state;return {wins,money,races,trophies,cupRounds,bestTimes}})
  const before=await stats()
  await p.evaluate(()=>api.tie())
  assert.deepStrictEqual(await stats(),{...before,races:before.races+1})
  assert.match(await p.innerText('#raceStatus'),/^HOLTVERSENY/)
+ assert.deepStrictEqual(await payout(),{'Futamdíj':'0 ₡','Hírnév':'+20'})
  assert.equal(await p.innerText('#startRace'),'ÚJRAFUTÁS')
  assert.equal(await p.innerText('#slip small'),'Holtverseny • 0.00 m')
  const rep=before.wins*100+(before.races+1)*20
@@ -105,7 +111,19 @@ for(let i of [1,2,3]){
  await mode(i)
  for(let j=0;j<(i===3?4:3);j++){
   await checkShelf(i,j)
-  console.log(await run(true))
+  const [before,level]=await p.evaluate(()=>[api.state.money,Number(document.getElementById('careerLevel').textContent)])
+  const [,status,after]=await run(true)
+  const rows=await payout(),final=j===routes[i-1].length-1
+  const bonus=final?[1200,2400,4500][i-1]:0
+  assert.equal(after-before,credits(rows['Futamdíj'])+bonus)
+  assert.equal(rows['Hírnév'],'+120')
+  const newLevel=Number(await p.textContent('#careerLevel'))
+  assert.equal(rows['Szintlépés'],newLevel>level?newLevel+'. szint':undefined)
+  if(final){
+   assert.equal(credits(rows['Fődíj']),bonus)
+   assert.equal(credits(rows['Összesen']),after-before)
+   assert(status.includes('KUPAGYŐZELEM'))
+  }else assert(!rows['Fődíj']&&!rows['Összesen'])
   await checkShelf(i,(j+1)%routes[i-1].length)
   if(i===1&&j===0){
    const gain=parseFloat(expected[0])-parseFloat((await records())[0])
@@ -120,7 +138,7 @@ for(let i of [1,2,3]){
  assert(!await p.isVisible('#gas'));assert(await p.isVisible('#slip'))
  assert.equal(await p.evaluate(i=>api.state.trophies[i],i),1)
 }
-await mode(0);assert(!await p.isDisabled('#distance'));assert(!errors.length)
+await mode(0);assert(!await p.isVisible('#payout'));assert(!await p.isDisabled('#distance'));assert(!errors.length)
 await p.selectOption('#distance','201.168')
 const fastest=await records()
 await p.evaluate(()=>{api.activeBuild().engineSwap=0;api.activeBuild().tires=0})

@@ -50,3 +50,6 @@ A profil a mentett trófeákat összesítve és tornánként mutatja. Egy érint
 
 ## Kupák a garázsban
 A kártyákon látható a fődíj, a következő táv és a döntő. A sáv türkizzel mutatja a teljesített fordulókat, arannyal az aktuálisat. Érvénytelen fordulószámnál a garázs és a rajt az első futamot mutatja. A mentés formátuma változatlan. A tests/cups.cjs és tests/landscape.cjs sikeres Chromium alatt. Ellenőriztük mindhárom kupa minden fordulóját, az újratöltést, kiesést, kupagyőzelmet, három képernyőméretet és az érintéses indítást. Következő lépés a kupagyőzelemkor kapott futamdíj és fődíj összesítése az eredménylapon.
+
+## Nyeremény és szintlépés
+Az eredménylap külön mutatja a döntő futamdíját, a kupa fődíját és a két összegből képzett egyszeri jóváírást. Minden futam után megjelenik a szerzett hírnév és szintlépéskor az új szint. A díjszabás és a mentési formátum változatlan. A tests/cups.cjs és tests/landscape.cjs Chromium alatt sikeres. Mindhárom torna minden fordulójánál ellenőriztük az egyenlegváltozást és a szintjelzést, továbbá a holtverseny elszámolását és a mobilos kezelést. Következő lépés a garázsban a következő karrierszinthez tartozó haladás grafikus megjelenítése.

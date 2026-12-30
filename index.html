@@ -55,6 +55,9 @@ button,select{touch-action:manipulation;min-height:44px}
 </style><style>
 #rotate,#race .pedals[hidden]{display:none}
 #race .pedals.waiting button:not(#gas){visibility:hidden}
+#payout{display:grid;grid-template-columns:1fr auto;gap:2px 6px;border-top:1px solid #47615e;padding-top:4px;margin:5px 0 0;color:#d3e4e2}
+#payout dd{margin:0;text-align:right}
+#payout .highlight{color:#ffda80}
 #slip .track-record{display:block;color:#ffda80}
 #slip{font: bold 12px/1.5 monospace;padding:6px;color:#75efce;background:#101b20;border-left:3px solid #75efce}
 #expand{min-width:42px;font:22px monospace;padding:3px;color:#75efce}
@@ -820,8 +823,8 @@ function renderTrackRecords(){
   list.append(label,value)
  }
 }
-function render(){renderTrackRecords();renderTrophies();$('reactionBest').textContent=bestReaction()===null?'—':reactionTime(bestReaction());$('money').textContent=fmt(state.money);$('activeName').textContent=activeModel().name;$('carTag').textContent=carOwned(activeModel().id)?(activeModel().id===0?'KEZDŐAUTÓ':'SAJÁT AUTÓ'):'NINCS AUTÓ';$('garageDescription').textContent=activeModel().year+' • '+activeModel().engine+' • '+activeModel().drive+' • '+activeModel().body;$('hpStat').textContent=hp()+' LE';$('nmStat').textContent=tq()+' Nm';$('mileStat').textContent=state.wins;$('wins').textContent=state.wins;$('races').textContent=state.races;const reputation=state.wins*100+state.races*20;
- const level=1+Math.floor(reputation/500);
+function render(){renderTrackRecords();renderTrophies();$('reactionBest').textContent=bestReaction()===null?'—':reactionTime(bestReaction());$('money').textContent=fmt(state.money);$('activeName').textContent=activeModel().name;$('carTag').textContent=carOwned(activeModel().id)?(activeModel().id===0?'KEZDŐAUTÓ':'SAJÁT AUTÓ'):'NINCS AUTÓ';$('garageDescription').textContent=activeModel().year+' • '+activeModel().engine+' • '+activeModel().drive+' • '+activeModel().body;$('hpStat').textContent=hp()+' LE';$('nmStat').textContent=tq()+' Nm';$('mileStat').textContent=state.wins;$('wins').textContent=state.wins;$('races').textContent=state.races;const reputation=careerPoints();
+ const level=careerLevel(reputation);
  $('rep').textContent=reputation;
  $('careerLevel').textContent=level;
  $('careerGoal').textContent='Még '+(level*500-reputation)+' hírnévpont szükséges a következő szinthez.';
@@ -1122,18 +1125,19 @@ cups.forEach((cup,i)=>{
  $('modes').append(btn)
 });
 function settleCup(won){
- if(!mode)return '';
+ if(!mode)return {message:'',bonus:0};
+ let bonus=0;
  const cup=cups[mode],next=round()+1;
  state.cupRounds[mode]=0;
  let message=' • Kiestél';
  if(won&&next===cup.legs.length){
   state.trophies[mode]=(state.trophies[mode]||0)+1;
-  state.money+=cup.bonus;message=' • KUPAGYŐZELEM! +'+fmt(cup.bonus)
+  bonus=cup.bonus;message=' • KUPAGYŐZELEM!'
  }else if(won){
   state.cupRounds[mode]=next;message=' • Továbbjutottál!'
  }
  $('startRace').textContent=round()?'KÖVETKEZŐ FUTAM':'ÚJ TORNA';
- return message
+ return {message,bonus}
 }
 function resetRace(){
  splits.length=0;greenAt=null;reactionMs=null;reaction='';
@@ -1153,7 +1157,31 @@ function finishFrame(line,from,to,rivalFrom,rivalTo){
   rivalDistance:rival===fraction?line:rivalFrom+(rivalTo-rivalFrom)*fraction
  }
 }
+function careerPoints(){return state.wins*100+state.races*20}
+function careerLevel(points){return 1+Math.floor(points/500)}
+function showPayout(reward,bonus,previousPoints){
+ const list=document.createElement('dl');
+ list.id='payout';
+ function row(label,value,highlight=false){
+  const term=document.createElement('dt'),amount=document.createElement('dd');
+  term.textContent=label;
+  amount.textContent=value;
+  if(highlight)term.className=amount.className='highlight';
+  list.append(term,amount)
+ }
+ row('Futamdíj',fmt(reward));
+ if(bonus){
+  row('Fődíj',fmt(bonus));
+  row('Összesen',fmt(reward+bonus),true)
+ }
+ const points=careerPoints(),level=careerLevel(points);
+ row('Hírnév','+'+(points-previousPoints));
+ if(level>careerLevel(previousPoints))row('Szintlépés',level+'. szint',true);
+ $('slip').append(list)
+}
 function settleFinish({won,tied}){
+ const previousPoints=careerPoints();
+ let reward=0,bonus=0;
  running=false;
  finished=true;
  finishReaction();
@@ -1162,13 +1190,16 @@ function settleFinish({won,tied}){
   $('raceStatus').textContent=mode?'HOLTVERSENY • A forduló újrajátszható':'HOLTVERSENY';
   $('startRace').textContent='ÚJRAFUTÁS'
  }else{
-  const reward=won?650+Math.max(0,Math.round((22-elapsed)*22)):180;
-  state.money+=reward;
+  reward=won?650+Math.max(0,Math.round((22-elapsed)*22)):180;
+  const cup=settleCup(won);
+  bonus=cup.bonus;
+  state.money+=reward+bonus;
   if(won)state.wins++;
   const result=won?'GYŐZELEM!':'VERESÉG';
-  $('raceStatus').textContent=result+' • '+elapsed.toFixed(2)+' mp • '+(won?'+':'')+fmt(reward)+settleCup(won)
+  $('raceStatus').textContent=result+' • '+elapsed.toFixed(2)+' mp • '+'+'+fmt(reward+bonus)+cup.message
  }
  raceMenu(false,won?recordWinningTime():'');
+ showPayout(reward,bonus,previousPoints);
  $('startRace').disabled=false;
  releasePedals();
  $('startRace').scrollIntoView({block:'nearest'});
