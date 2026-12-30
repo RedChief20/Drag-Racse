@@ -53,3 +53,6 @@ A kártyákon látható a fődíj, a következő táv és a döntő. A sáv tür
 
 ## Nyeremény és szintlépés
 Az eredménylap külön mutatja a döntő futamdíját, a kupa fődíját és a két összegből képzett egyszeri jóváírást. Minden futam után megjelenik a szerzett hírnév és szintlépéskor az új szint. A díjszabás és a mentési formátum változatlan. A tests/cups.cjs és tests/landscape.cjs Chromium alatt sikeres. Mindhárom torna minden fordulójánál ellenőriztük az egyenlegváltozást és a szintjelzést, továbbá a holtverseny elszámolását és a mobilos kezelést. Következő lépés a garázsban a következő karrierszinthez tartozó haladás grafikus megjelenítése.
+
+## Karrierhaladás
+A profilban az aktuális szinten gyűjtött pontokat sáv és számláló mutatja, mellette a következő szint és a győzelmek aránya látható. Az eredménylapon is szerepel a hátralévő pontszám. A mentési formátum és a pontozás változatlan. A tests/cups.cjs és tests/landscape.cjs Chromium alatt sikeres. Ellenőriztük a kezdőállapotot, a pontosan 500 pontnál történő szintlépést, a kupákat, az újratöltést, a karaktertörlést és a mobilos vezérlést. Következő lépés a garázsban az aktív autó tuningjának rövid összefoglalása.

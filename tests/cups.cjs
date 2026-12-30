@@ -47,13 +47,23 @@ async function payout(){
   [...list.querySelectorAll('dt')].map(dt=>[dt.textContent,dt.nextElementSibling.textContent])))
 }
 const credits=text=>Number(text.replace(/[^0-9]/g,''))
+async function checkCareer(){
+ const {wins,races}=await p.evaluate(()=>api.state)
+ const points=wins*100+races*20
+ assert.deepEqual(await p.locator('#careerProgress').evaluate(el=>[el.value,el.max]),[points%500,500])
+ assert.equal(await p.textContent('#levelPoints'),(points%500)+' / 500')
+ assert.equal(await p.textContent('#nextLevel'),'Cél • '+(2+Math.floor(points/500))+'. szint')
+ assert.equal(await p.textContent('#winRate'),races?(100*wins/races).toFixed(1).replace('.',',')+'%':'—')
+ if(await p.isVisible('#payout'))assert.equal((await payout())['A következő szintig'],(500-points%500)+' pont')
+}
+await checkCareer()
 async function checkTie(){
  const stats=()=>p.evaluate(()=>{const {wins,money,races,trophies,cupRounds,bestTimes}=api.state;return {wins,money,races,trophies,cupRounds,bestTimes}})
  const before=await stats()
  await p.evaluate(()=>api.tie())
  assert.deepStrictEqual(await stats(),{...before,races:before.races+1})
  assert.match(await p.innerText('#raceStatus'),/^HOLTVERSENY/)
- assert.deepStrictEqual(await payout(),{'Futamdíj':'0 ₡','Hírnév':'+20'})
+ assert.equal((await payout())['Futamdíj'],'0 ₡');assert.equal((await payout())['Hírnév'],'+20');await checkCareer()
  assert.equal(await p.innerText('#startRace'),'ÚJRAFUTÁS')
  assert.equal(await p.innerText('#slip small'),'Holtverseny • 0.00 m')
  const rep=before.wins*100+(before.races+1)*20
@@ -68,6 +78,7 @@ for(let d of [201.168,402.336,804.672,1609.344]){
  await p.selectOption('#distance',String(d))
  assert((await target.innerText()).endsWith('Rekord —'))
  const [meters,status]=await run(true)
+ await checkCareer()
  assert.equal(meters,d)
  assert.match(await p.innerText('#slip small'),/^Előny • /)
  assert.match(await p.innerText('#slip'),/\d+[.]\d km.h • \d+[.]\d{3} s/)
@@ -84,6 +95,7 @@ for(let d of [201.168,402.336,804.672,1609.344]){
 await mode(1);console.log(await run(true));assert.equal(await badge.count(),0);await p.reload();await click('[data-tab=race]');await mode(1)
 await checkTie()
 await p.reload()
+await checkCareer()
 const routes=[['1/8','1/8','1/4'],['1/4','1/2','1/2'],['1/8','1/4','1/2','1']]
 async function checkShelf(i,completed){
  const card=p.locator('#trophyShelf button').nth(i-1)
@@ -117,6 +129,7 @@ for(let i of [1,2,3]){
   const bonus=final?[1200,2400,4500][i-1]:0
   assert.equal(after-before,credits(rows['Futamdíj'])+bonus)
   assert.equal(rows['Hírnév'],'+120')
+  await checkCareer()
   const newLevel=Number(await p.textContent('#careerLevel'))
   assert.equal(rows['Szintlépés'],newLevel>level?newLevel+'. szint':undefined)
   if(final){
@@ -149,6 +162,7 @@ assert(gap>0)
 assert.equal(await badge.innerText(),'Lemaradás a rekordtól • '+gap.toFixed(2)+' s')
 assert.deepStrictEqual(await records(),fastest)
 await p.reload()
+await checkCareer()
 assert.equal(await p.innerText('#trophyTotal'),'3')
 assert.deepStrictEqual(await p.locator('#trophyShelf b').allTextContents(),Array(3).fill('🏆 1'))
 assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth),844)
@@ -159,6 +173,7 @@ p.once('dialog',dialog=>dialog.accept())
 await click('#resetSave')
 assert.equal(await p.innerText('#trophyTotal'),'0')
 await p.reload()
+await checkCareer()
 assert.equal(await p.innerText('#trophyTotal'),'0')
 assert.deepStrictEqual(await records(),Array(4).fill('—'))
 await click('#trophyShelf button:last-child')
