@@ -235,3 +235,8 @@ A hét szín mintával és állapotjelzéssel választható. Az arany keret az e
 - A visszaszámlálás alatt nagyobb számokkal látható a fordulat. Szín és nyíl mutatja az irányt, a szám a zöld sávig hátralévő eltérést. Zöld lámpánál eltűnik.
 - Chromium cups és landscape sikeres. Hat fordulatszám 900 és 7800 között, a határok, a zöld jelzés és az 568×320-as elrendezés ellenőrizve.
 - Következő lépés a váltásjelző olvashatósága kis képernyőn. Valódi iPhone-os próba még szükséges. Pages forrása main.
+
+## Váltásjelző
+- Hat fény 4400 RPM-től, zöld 5900–6800 között, utána narancs. Nagyobb váltási utasítás, külön felirat váltáskor és ötödikben.
+- Chromium cups és landscape sikeres. Határértékek, visszaeső fordulat, váltás, ötödik fokozat, befutó és három csökkentett magasságú fekvő nézet ellenőrizve.
+- Következő lépés a váltás pontosságának rövid visszajelzése a futam közben. Valódi iPhone-os ellenőrzés még szükséges. Pages forrása main.

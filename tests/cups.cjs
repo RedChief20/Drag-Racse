@@ -83,11 +83,18 @@ await p.route('**/index.html',r=>r.fulfill({contentType:'text/html',body:fs.read
   if($('launchReadout').hidden||$('launchValue').textContent!==rev+' RPM'||$('launchHint').textContent!==hint)throw Error('Launch cue '+rev)
  }
  staging=false;running=true
+ for(const [rev,n,cue] of [[4399,0,'idle'],[4400,1,'idle'],[5899,5,'idle'],[5900,6,'ready'],[6800,6,'ready'],[6801,6,'late'],[4000,0,'idle']]){
+  sample('shift',rev)
+  const lights=$('shiftLights')
+  if(lights.hidden||lights.querySelectorAll('.on').length!==n||lights.dataset.cue!==cue||$('coach').dataset.cue!==cue)throw Error('Shift lights '+rev)
+ }
  const cues=[5899,5899.6,5900,6800,6800.6].map(rev=>sample('shift',rev))
  if(!$('launchReadout').hidden)throw Error('Launch cue after green')
  gear=4;rpm=6100;$('shift').click()
+ if(!$('shiftLights').hidden||!$('coach').textContent.includes('VÁLTÁS…'))throw Error('Busy lights')
  cues.push($('shift').dataset.cue)
  poweredSeconds(.4);cues.push(sample('shift',6100))
+ if(!$('shiftLights').hidden||!$('coach').textContent.includes('PADLÓGÁZ'))throw Error('Top gear lights')
  resetRace()
  return [gasCues,cues,$('shift').textContent,$('gas').textContent]
 },shiftSummary(){
