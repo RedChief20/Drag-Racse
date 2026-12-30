@@ -61,6 +61,8 @@ button,select{touch-action:manipulation;min-height:44px}
 #shiftReport{color:#ffda80;margin:4px 0}
 #shiftReport summary{cursor:pointer;padding:6px 3px;background:#202d34}
 #shiftReport ol{padding:0;margin:4px 0;list-style:none;color:#d5e5ee}
+#launchReport{display:block;overflow-wrap:anywhere;color:#ffcf80}
+#launchReport[data-quality="ready"]{color:#79edcf}
 #nitroReport{display:block;color:#8de8ff;font-variant-numeric:tabular-nums}
 #slip .track-record{display:block;color:#ffda80}
 #slip{font: bold 12px/1.5 monospace;padding:6px;color:#75efce;background:#101b20;border-left:3px solid #75efce}
@@ -1423,8 +1425,11 @@ function shiftReport(){
 function shiftQuality(rev){
  return rev<shiftMin?'korai':rev>shiftMax?'késői':'pontos'
 }
+const launchMin=3200,launchMax=4600;
+let launchRev=null;
+const launchMessages={low:'Alacsony rajtfordulat',ready:'Tökéletes rajt!',late:'Kipörögtek a kerekek!'};
 function launchQuality(rev){
- return rev<3200?'low':rev>4600?'late':'ready'
+ return rev<launchMin?'low':rev>launchMax?'late':'ready'
 }
 function pedalCue(id,cue,labels){
  const button=$(id);
@@ -1440,10 +1445,10 @@ function meter(){
   quality==='pontos'?'ready':quality==='késői'?'late':'idle';
  pedalCue('shift',cue,shiftLabels);
  pedalCue('gas',staging?launchQuality(rev):'idle',gasLabels);
- const low=staging||(!running&&!finished)?3200:shiftMin,high=low===3200?4600:shiftMax;
+ const low=staging||(!running&&!finished)?launchMin:shiftMin,high=low===launchMin?launchMax:shiftMax;
  $('zone').style.left=low/78+'%';$('zone').style.width=(high-low)/78+'%';
  $('needle').style.left=Math.min(99,rpm/78)+'%';
- $('coach').textContent=low===3200?'RAJT • 3200–4600 RPM':gear+' / 5 • '+(gear===5?'PADLÓGÁZ':Math.round(rpm)>high?'VÁLTS FEL!':'VÁLTÁS • '+shiftMin+'–'+shiftMax+' RPM');
+ $('coach').textContent=low===launchMin?'RAJT • '+launchMin+'–'+launchMax+' RPM':gear+' / 5 • '+(gear===5?'PADLÓGÁZ':Math.round(rpm)>high?'VÁLTS FEL!':'VÁLTÁS • '+shiftMin+'–'+shiftMax+' RPM');
  $('rpm').textContent=Math.round(rpm)
 }
 function rev(now){
@@ -1522,6 +1527,10 @@ function finishReaction(){
 }
 function markGreen(){
  greenAt=performance.now();
+ launchRev=Math.round(rpm);
+ const cue=launchQuality(launchRev);
+ launchFactor=cue==='low'?.8:cue==='late'?.7:1.32;
+ $('split').textContent=launchMessages[cue];
  reaction=gas?'Előre nyomott gáz':'';
  $('raceStatus').textContent=reaction?'RAJT! • '+reaction:'RAJT!'
 }
@@ -1574,7 +1583,20 @@ function raceMenu(locked=false,recordMessage=''){
   const launch=document.createElement('span');
   launch.style.display='block';
   launch.textContent=reaction||'Nem volt gázadás';
-  $('slip').append(launch,shiftReport());
+  $('slip').append(launch);
+  if(launchRev!==null){
+   const report=document.createElement('output'),cue=launchQuality(launchRev);
+   report.id='launchReport';
+   report.dataset.quality=cue;
+   report.textContent='Rajt • '+launchRev+' RPM • '+launchMessages[cue];
+   if(cue!=='ready'){
+    const low=cue==='low';
+    const gap=low?launchMin-launchRev:launchRev-launchMax;
+    report.append(document.createElement('br'),'A zöld sávig '+gap+' RPM-mel '+(low?'több':'kevesebb')+' kell.')
+   }
+   $('slip').append(report)
+  }
+  $('slip').append(shiftReport());
   if(activeBuild().nitroLevel){
    const report=document.createElement('output');
    report.id='nitroReport';
@@ -1651,13 +1673,14 @@ function updateNitroGauge(flow=false){
  button.disabled=left<=0
 }
 function resetRace(){
+ launchRev=null;launchFactor=1;
  shifts.length=0;
  splits.length=0;greenAt=null;reactionMs=null;reaction='';
  finished=false;
  if(!mode)$('distance').value=freeDistance;
  raceMenu();$('startRace').textContent='RAJT INDÍTÁSA';
  clearTimeout(timer);cancelAnimationFrame(frame);cancelAnimationFrame(raf);staging=false;shiftTime=0;$('split').textContent='Rajtnál a gázzal tartsd a zöld sávot!';running=false;finished=false;gas=false;braking=false;nitro=false;nitroRemaining=nitroDuration;updateNitroGauge();gear=1;speed=0;rpm=900;dist=0;aiDist=0;aiSpeed=0;elapsed=0;track=+$('distance').value||402.336;if(!mode)$('raceTitle').textContent='Párharc • '+$('distance').selectedOptions[0].textContent.split(' •')[0];$('speed').textContent='0 km/h';$('rpm').textContent='900';$('elapsed').textContent='0.00 s';$('raceProgress').style.width='0%';$('raceStatus').textContent='Állj készen a rajtra!';$('startRace').disabled=false;['l1','l2','l3','l4'].forEach(id=>$(id).className='light');meter();drawTrack()}
-function startRace(){if(!carOwned(activeModel().id))return;resetRace();raceMenu(true);const playerId=activeModel().id||0;const candidates=CARS.filter(c=>c.id!==playerId);rivalModel=candidates[Math.floor(Math.random()*candidates.length)]||CARS[1];aiPower=mode?cups[mode].pace+round()*.085:.78+Math.min(.42,rivalModel.hp/1000)+Math.random()*.08;$('raceStatus').textContent='Ellenfél: '+rivalModel.name+' • Felkészülés…';$('startRace').disabled=true;staging=true;last=performance.now();frame=requestAnimationFrame(rev);let n=0;const lights=()=>{if(n<3){$('l'+(++n)).classList.add('on');timer=setTimeout(lights,620)}else{$('l4').classList.add('go');markGreen();staging=false;pedals.classList.remove('waiting');const launchCue=launchQuality(Math.round(rpm));launchFactor=launchCue==='low'?.8:launchCue==='late'?.7:1.32;$('split').textContent=launchFactor>1?'Tökéletes rajt!':launchCue==='low'?'Alacsony rajtfordulat':'Kipörögtek a kerekek!';running=true;meter();last=performance.now();raf=requestAnimationFrame(loop)}};timer=setTimeout(lights,350)}
+function startRace(){if(!carOwned(activeModel().id))return;resetRace();raceMenu(true);const playerId=activeModel().id||0;const candidates=CARS.filter(c=>c.id!==playerId);rivalModel=candidates[Math.floor(Math.random()*candidates.length)]||CARS[1];aiPower=mode?cups[mode].pace+round()*.085:.78+Math.min(.42,rivalModel.hp/1000)+Math.random()*.08;$('raceStatus').textContent='Ellenfél: '+rivalModel.name+' • Felkészülés…';$('startRace').disabled=true;staging=true;last=performance.now();frame=requestAnimationFrame(rev);let n=0;const lights=()=>{if(n<3){$('l'+(++n)).classList.add('on');timer=setTimeout(lights,620)}else{$('l4').classList.add('go');markGreen();staging=false;pedals.classList.remove('waiting');running=true;meter();last=performance.now();raf=requestAnimationFrame(loop)}};timer=setTimeout(lights,350)}
 // Stop both lanes at the first crossing, even when both cars finish in one frame.
 function finishFrame(line,from,to,rivalFrom,rivalTo){
  const player=to>=line?(line-from)/(to-from):Infinity;

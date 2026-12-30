@@ -35,6 +35,19 @@ await p.route('**/index.html',r=>r.fulfill({contentType:'text/html',body:fs.read
  const result=accelerationSeconds(1.21,.04,1.32,{nitroLevel:3})
  if(Math.abs(result-(.02*1.32+.01+.01*1.32*.55))>1e-9)throw Error('Partial boost')
  resetRace()
+},launchResults(){
+ const rows=[3199,3199.6,3200,4600,4600.6,7800].map(rev=>{
+  resetRace();rpm=rev;markGreen()
+  const message=$('split').textContent
+  rpm=900;finished=true;raceMenu()
+  const report=$('launchReport')
+  if(!report.textContent.includes(message))throw Error('Launch feedback mismatch')
+  return [report.dataset.quality,launchFactor,report.textContent]
+ })
+ resetRace();finished=true;raceMenu()
+ if($('launchReport'))throw Error('Stale launch')
+ resetRace()
+ return rows
 },pedalCues(){
  resetRace();staging=true
  const sample=(id,rev)=>{rpm=rev;meter();return $(id).dataset.cue}
@@ -127,6 +140,12 @@ assert.deepEqual(await p.evaluate(()=>[
  api.tankAtFinish(.01,0,0,.02),
  api.tankAtFinish(2,2,0,.02)
 ]),[2.985,3,2.985,0,2])
+const starts=await p.evaluate(()=>api.launchResults())
+assert.deepEqual(starts.map(r=>r.slice(0,2)),[['low',.8],['ready',1.32],['ready',1.32],['ready',1.32],['late',.7],['late',.7]])
+assert.match(starts[0][2],/3199 RPM.*1 RPM-mel több/)
+assert.equal(starts[1][2],'Rajt • 3200 RPM • Tökéletes rajt!')
+assert.match(starts[4][2],/4601 RPM.*1 RPM-mel kevesebb/)
+assert.match(starts[5][2],/3200 RPM-mel kevesebb/)
 assert.deepEqual(await p.evaluate(()=>api.pedalCues()),[
  ['low','ready','ready','late'],['idle','ready','ready','ready','late','busy','top'],'VÁLTÁS','GÁZ'])
 assert.deepEqual(await p.evaluate(()=>api.shiftSummary()),[
