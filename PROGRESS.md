@@ -114,3 +114,8 @@ A hét szín mintával és állapotjelzéssel választható. Az arany keret az e
 - A választó mind a négy mintát az autó első kerekén mutatja. A kezdőautó gyári, ültetett és drag képéhez külön kerékközéppont tartozik. Ültetéskor a tuningfelni kör alakú marad.
 - Chromium alatt sikeres a tests/wheels.cjs (minden modell gyári és ültetett futóművel, a kezdőautón további karosszériacsomagok, eltérő képek, a módosított terület középpontja és arányai), tests/decals.cjs, tests/spoilers.cjs, tests/landscape.cjs és tests/cups.cjs. Hat modell előnézeteit képen is ellenőriztem.
 - Következő lépés a motorháztető-választó képes előnézete és illeszkedésének ellenőrzése.
+
+## Motorháztető-próba
+- A képes választó a saját autón mutatja a gyári, kiemelt és légbeömlős változatot. A rajzolás az autókép két pontján mért lejtéshez igazodik, a mérést képenként eltároljuk.
+- Chromium alatt sikeres a tests/hoods.cjs (mindegyik modellen három eltérő kép, gyári és ültetett futómű, a módosítás nem ér a kép széléhez), tests/cups.cjs (gombok, árak, visszavonás, kosár, mentés és torna), tests/wheels.cjs, tests/spoilers.cjs, tests/decals.cjs és tests/landscape.cjs. Hat modell képeit külön is ellenőriztem.
+- Következő lépés a karosszériacsomagok képes összehasonlítása.
