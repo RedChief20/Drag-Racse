@@ -114,7 +114,7 @@ await p.route('**/index.html',r=>r.fulfill({contentType:'text/html',body:fs.read
  }
  b.gearbox=saved;resetRace()
  return results
-},drawBody,finishFrame,finishMargin,render,tie(){
+},drawBody,finishFrame,finishMargin,finishChart,render,tie(){
  resetRace();elapsed=10;
  const result=finishFrame(track,track-1,track+1,track-2,track+2)
  dist=result.distance;aiDist=result.rivalDistance
@@ -262,6 +262,11 @@ assert(!/GT szárny/.test(await p.textContent('#partsList')))
 assert.deepEqual(await p.evaluate(()=>[250,320,null,185].map(api.record)),[250,250,250,185])
 await click('[data-tab=race]')
 const target=p.locator('#targetTime')
+const bars=()=>p.locator('#slip .finishChart progress').evaluateAll(items=>items.map(b=>b.position))
+assert.deepStrictEqual(await p.evaluate(()=>[.25,5,75,180].map(gap=>{
+ const chart=api.finishChart(200,200-gap,200)
+ return [...chart.querySelectorAll('progress')].map(b=>b.position)
+})),[[.75,1],[.5,1],[.25,1],[.1,1]])
 const badge=p.locator('#slip .track-record')
 assert.deepStrictEqual(await p.evaluate(()=>api.checkControls()),[[2,true,true,true],[2,false,false,false]])
 assert.deepStrictEqual(await p.evaluate(()=>[0,75,99.999,100].map(d=>api.finishMargin(100,d,100))),[
@@ -300,6 +305,7 @@ async function checkTie(){
  assert.match(await p.innerText('#raceStatus'),/^HOLTVERSENY/)
  assert.equal((await payout())['Futamdíj'],'0 ₡');assert.equal((await payout())['Hírnév'],'+20');await checkCareer()
  assert.equal(await p.innerText('#startRace'),'ÚJRAFUTÁS')
+ assert.deepStrictEqual(await bars(),[1,1])
  assert.equal(await p.innerText('#slip small'),'Holtverseny • 0.00 m')
  const rep=before.wins*100+(before.races+1)*20
  assert.equal(await p.textContent('#careerLevel'),String(1+Math.floor(rep/500)))
@@ -315,6 +321,7 @@ for(let d of [201.168,402.336,804.672,1609.344]){
  const [meters,status]=await run(true)
  await checkCareer()
  assert.equal(meters,d)
+ assert((await bars())[0]===1&&(await bars())[1]<1)
  assert.match(await p.innerText('#slip small'),/^Előny • /)
  assert.match(await p.innerText('#slip'),/\d+[.]\d km.h • \d+[.]\d{3} s/)
  assert.match(await badge.innerText(),/^Első győztes idő/)
@@ -357,6 +364,7 @@ assert.equal(await target.innerText(),'1/8 mérföld • Rekord '+expected[0])
 assert.deepStrictEqual(await records(),expected)
 console.log(await run(false))
 assert.match(await p.innerText('#raceStatus'),/^VERESÉG • Ellenfél ideje /)
+assert.deepStrictEqual(await bars(),[0,1])
 assert.equal(await p.innerText('#slip small'),'Hátrány • 201.17 m a célig • 0.0% teljesítve')
 assert.equal(await badge.count(),0);assert.equal(await p.locator("#slip div").count(),0);assert.equal(await p.evaluate(()=>api.state.cupRounds[1]),0)
 assert.deepStrictEqual(await records(),expected)

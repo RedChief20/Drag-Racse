@@ -210,3 +210,8 @@ A hét szín mintával és állapotjelzéssel választható. Az arany keret az e
 - Vereségnél külön felirat jelöli az ellenfél idejét. A meglévő hátrány mellett látható a teljesített százalék, és a szín jelzi az eredményt.
 - A cups és landscape Chromium-tesztek sikeresek. Álló autó, 75%, milliméteres különbség, holtverseny, tornák és három fekvő képernyőméret ellenőrizve.
 - Következő lépés a célkülönbség grafikus ábrázolása az eredménylapon.
+
+## Grafikus befutó
+- Az eredménylapon két sáv mutatja a befutó pillanatát. A célkülönbség alapján nagyít, és felirattal jelzi a megjelenített szakaszt.
+- A cups és landscape Chromium-tesztek sikeresek. Győzelem, vereség, holtverseny, négy eltérő célkülönbség és három fekvő méret ellenőrizve. A grafikon 568×320 méreten is elfért.
+- Következő lépés a célfotóhoz az autók típusának feltüntetése az eredménylapon.
