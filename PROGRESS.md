@@ -280,3 +280,8 @@ A hét szín mintával és állapotjelzéssel választható. Az arany keret az e
 - Az Előző rajt gomb csak elérhető mérésnél látható. Érintéssel és billentyűzettel nyitható, Escape-pel bezárható. Távváltáskor bezárul, rajtkor a gomb is eltűnik.
 - Chromium cups és landscape sikeres. Három fekvő méret, 568×320-on távváltás, újratöltés, érintés, billentyűzet, rekordfelirat és rajtgomb ellenőrizve.
 - Következő lépés a versenymenüben a legutóbb választott szabad táv megőrzése újratöltéskor. Pages továbbra is main. Valódi iPhone-os próba szükséges.
+
+## Sima verseny távjának megjegyzése
+- A távválasztás azonnal mentődik. A kupa nem írja felül. Hiányzó vagy érvénytelen távnál a negyedmérföld az alapérték. A garázs rekordlistájában nyíl jelöli a választást.
+- Chromium cups és landscape sikeres. Futam nélküli újratöltés, kupaváltás, garázsjelölés, törlés megszakítása és új játék, három fekvő méret ellenőrizve.
+- Következő lépés a versenytáv kiválasztása közvetlenül a garázs rekordlistájából. Pages továbbra is main, valódi iPhone-os teszt még szükséges.
