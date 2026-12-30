@@ -68,3 +68,9 @@ A külső módosítások külön kosárban egyenként törölhetők. Mindkét ko
 
 ## Fényezési paletta
 A hét szín mintával és állapotjelzéssel választható. Az arany keret az előnézetet jelöli. A gyári szín autónként ingyen visszaállítható, a korábbi színek és a mentési formátum megmaradtak. Chromium alatt a tests/cups.cjs és tests/landscape.cjs sikeres. Ellenőriztük a színválasztást, visszavonást, másik modell gyári színét, a megvett szín újratöltés utáni díjmentes felszerelését, kupákat és mobilos vezérlést. Következő lépés a saját és megvásárolható felnik vizuális választója.
+
+## Vizuális felniválasztó és beszámítás
+- Négy választható felnikép, szinkronizált legördülő lista és autóelőnézet. A gyári ikon jelképes, az autón a saját gyári kerék látható.
+- A külső tuning listái és a kosár ugyanazzal a beszámítással számolnak. A felszerelt és ingyenesen választható elemek külön jelölést kaptak.
+- Sikeres Chromium-tesztek (tests/cups.cjs, tests/landscape.cjs). Négy eltérő előnézet, visszavonás, két vásárlás, újratöltés, ingyenes visszaváltás, tornák és három fekvő képernyőméret. Fizikai iPhone-on még ellenőrizendő.
+- Következő lépés a spoilerek képes kiválasztása és a gyári spoiler eltűnésének ellenőrzése.

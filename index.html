@@ -174,6 +174,12 @@ button,select{touch-action:manipulation;min-height:44px}
 #palette button::before{content:'';display:block;height:17px;background:var(--color);border:1px solid #ffffff55;margin-bottom:4px}
 #palette button[aria-pressed=true]{border-color:#ffda80;color:#ffda80}
 #palette button[data-owned=true]:not([aria-pressed=true]){color:#76e7d6}
+</style><style>
+#rimPicker{display:grid;grid-template-columns:repeat(auto-fit,minmax(78px,1fr));gap:5px;margin-top:6px}
+#rimPicker button{display:grid;justify-items:center;gap:3px;padding:5px 2px;background:#132328;color:#d1deda;border:2px solid #3d5357;font:bold 11px monospace}
+#rimPicker canvas{width:48px;height:48px}
+#rimPicker small{font-size:11px;color:#76e7d6}
+#rimPicker [aria-pressed=true]{border-color:#ffda80;background:#223535}
 </style></head>
 <body>
 <div id="rotate" role="status"><b>DRAG RACSE</b><i></i><strong>Fordítsd oldalra a telefonod!</strong><p>A játék fekvő nézetben indul.</p></div>
@@ -212,7 +218,7 @@ button,select{touch-action:manipulation;min-height:44px}
 <div class="eyebrow" style="margin-top:20px">KÜLSŐ ÁTALAKÍTÁS</div><div class="carname">Karosszéria és felnik</div>
 <div class="grid2" style="margin-top:10px">
 <div class="field"><label>Karosszéria csomag</label><select id="bodykit"><option value="0">Gyári / OEM</option><option value="1">Street kit • 900 ₡</option><option value="2">Widebody • 1 800 ₡</option><option value="3">Drag spec • 2 600 ₡</option></select></div>
-<div class="field"><label>Felni stílus</label><select id="rimStyle"><option value="0">Gyári 5 küllős</option><option value="1">Turbina / multi-spoke • 350 ₡</option><option value="2">Deep dish • 550 ₡</option><option value="3">Drag wheelie • 750 ₡</option></select></div>
+<div class="field"><label for="rimStyle">Felni stílus</label><select id="rimStyle"><option value="0">Gyári</option><option value="1">Turbina / multi-spoke • 350 ₡</option><option value="2">Deep dish • 550 ₡</option><option value="3">Drag wheelie • 750 ₡</option></select><div id="rimPicker" role="group" aria-label="Felniminták"></div></div>
 <div class="field"><label>Hátsó spoiler</label><select id="spoilerLevel"><option value="0">Gyári</option><option value="1">Ducktail • 400 ₡</option><option value="2">GT szárny • 700 ₡</option></select></div>
 <div class="field"><label>Motorháztető</label><select id="hoodStyle"><option value="0">Gyári</option><option value="1">Power bulge • 300 ₡</option><option value="2">Szellőző / scoop • 500 ₡</option></select></div><div class="field"><label for="paint">Fényezés</label><select id="paint"><option value="#8d55d9">RP-25P lila</option><option value="#e9e9e9">Gyöngyház fehér</option><option value="#c52f3b">Verseny piros</option><option value="#15191e">Fekete metál</option><option value="#246a9e">Kék metál</option><option value="#c6a84b">Arany</option><option value="#4c8b62">Zöld</option></select><div id="palette" role="group" aria-label="Fényezési minták"></div></div>
 </div><div class="row" style="margin-top:12px"><span class="muted">Az arany keret az előnézetet jelzi. A gyári és a saját színeidre ingyen válthatsz vissza.</span><div class="parts-cart" id="appearanceCart" aria-live="polite"></div><div class="order"><canvas class="art" id="fitCanvas" width="420" height="155" aria-label="Külső előnézete"></canvas><output id="noteAppearance" aria-live="polite"></output><button id="undoAppearance">VISSZAÁLLÍTÁS</button><button class="primary" id="applyAppearance">KÜLSŐ ELEMEK MEGVÉTELE</button></div></div>
@@ -508,7 +514,7 @@ function pixelModel(model,paint,b){
  modelCache.set(key,cv);return cv
 }
 function poly(ctx,pts,fill,stroke='#080b0d',lw=2){ctx.beginPath();ctx.moveTo(pts[0][0],pts[0][1]);for(let i=1;i<pts.length;i++)ctx.lineTo(pts[i][0],pts[i][1]);ctx.closePath();ctx.fillStyle=fill;ctx.fill();if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=lw;ctx.stroke()}}
-function drawWheel(ctx,x,y,r,style=0){const rim=activeBuild().rimStyle||0;ctx.fillStyle='#080b0d';ctx.beginPath();ctx.arc(x,y,r+3,0,Math.PI*2);ctx.fill();ctx.fillStyle=rim===2?'#9b7955':'#252b30';ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill();ctx.strokeStyle=rim===1?'#5ad8cc':'#aeb8b8';ctx.lineWidth=2;ctx.beginPath();ctx.arc(x,y,r-3,0,Math.PI*2);ctx.stroke();ctx.fillStyle='#77878b';ctx.beginPath();ctx.arc(x,y,4,0,Math.PI*2);ctx.fill();const spokes=rim===1?12:rim===2?5:rim===3?6:8;for(let i=0;i<spokes;i++){let a=i*Math.PI*2/spokes;ctx.strokeStyle=rim===1?'#5ad8cc':rim===2?'#e4c08a':rim===3?'#d85b53':style%2?'#5ad8cc':'#d5d9d3';ctx.lineWidth=rim===2?3:2;ctx.beginPath();ctx.moveTo(x+Math.cos(a)*4,y+Math.sin(a)*4);ctx.lineTo(x+Math.cos(a)*(r-4),y+Math.sin(a)*(r-4));ctx.stroke()}ctx.fillStyle='#0a0d0e';ctx.beginPath();ctx.arc(x,y,2,0,Math.PI*2);ctx.fill()}
+function drawWheel(ctx,x,y,r,rim=activeBuild().rimStyle||0){ctx.fillStyle='#080b0d';ctx.beginPath();ctx.arc(x,y,r+3,0,Math.PI*2);ctx.fill();ctx.fillStyle=rim===2?'#9b7955':'#252b30';ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill();ctx.strokeStyle=rim===1?'#5ad8cc':'#aeb8b8';ctx.lineWidth=2;ctx.beginPath();ctx.arc(x,y,r-3,0,Math.PI*2);ctx.stroke();ctx.fillStyle='#77878b';ctx.beginPath();ctx.arc(x,y,4,0,Math.PI*2);ctx.fill();const spokes=rim===1?12:rim===2?5:rim===3?6:8;for(let i=0;i<spokes;i++){let a=i*Math.PI*2/spokes;ctx.strokeStyle=rim===1?'#5ad8cc':rim===2?'#e4c08a':rim===3?'#d85b53':'#d5d9d3';ctx.lineWidth=rim===2?3:2;ctx.beginPath();ctx.moveTo(x+Math.cos(a)*4,y+Math.sin(a)*4);ctx.lineTo(x+Math.cos(a)*(r-4),y+Math.sin(a)*(r-4));ctx.stroke()}ctx.fillStyle='#0a0d0e';ctx.beginPath();ctx.arc(x,y,2,0,Math.PI*2);ctx.fill()}
 const carSprites={},paintedSprites={};[['civic-stock','./civic-stock.png'],['civic-lowered','./civic-lowered.png'],['civic-drag','./civic-drag.png']].forEach(([k,src])=>{const im=new Image();im.onload=()=>{if(typeof drawGarage==='function'){drawGarage();drawTrack();drawTune();previewParts('Appearance');if(k==='civic-stock'&&$('dealer').classList.contains('active'))renderCatalog()}};im.src=src;carSprites[k]=im;});
 function paintedSprite(key,paint){const base=carSprites[key];if(!base||!base.complete||!base.naturalWidth)return base;const color=paint||'#8d55d9',cacheKey=key+'|'+color;if(paintedSprites[cacheKey])return paintedSprites[cacheKey];const cv=document.createElement('canvas'),cx=cv.getContext('2d',{willReadFrequently:true});cv.width=base.naturalWidth;cv.height=base.naturalHeight;cx.drawImage(base,0,0);if(color.toLowerCase()!=='#8d55d9'){const im=cx.getImageData(0,0,cv.width,cv.height),d=im.data;const hex=color.replace('#','');const tr=parseInt(hex.slice(0,2),16),tg=parseInt(hex.slice(2,4),16),tb=parseInt(hex.slice(4,6),16);for(let i=0;i<d.length;i+=4){const r=d[i],g=d[i+1],b=d[i+2];if(d[i+3]>30&&r>18&&b>r*1.08&&b>g*1.28&&r>g*1.2){const lum=(r*.30+g*.59+b*.11)/100;const f=Math.max(.35,Math.min(1.65,lum));d[i]=Math.min(255,tr*f);d[i+1]=Math.min(255,tg*f);d[i+2]=Math.min(255,tb*f)}}cx.putImageData(im,0,0)}paintedSprites[cacheKey]=cv;return cv}
 function spriteFor(model){if(model?.id===0){const b=activeBuild();return Number(b.bodykit)===3?'civic-drag':(Number(b.bodykit)||b.stance)?'civic-lowered':'civic-stock'}return null}
@@ -978,7 +984,7 @@ function updateCart(group,b,next,price,charges){
    items.push(remove)
   }
   if(group!=='Tune')continue;
-  const list=costs[key],credit=Math.max(b.paid?.[key]||0,list[b[key]]||0);
+  const list=costs[key],credit=partCredit(b,key,list);
   Array.from(select.nextElementSibling.children).forEach((btn,i)=>{
    const due=Math.max(0,list[i]-credit);
    btn.setAttribute('aria-pressed',i===next[key]);
@@ -1020,6 +1026,44 @@ function refreshPalette(build,selected,owned){
   button.setAttribute('aria-pressed',color===selected)
  }
 }
+const rimButtons=Array.from($('rimStyle').options,(option,index)=>{
+ const button=document.createElement('button'),icon=document.createElement('canvas');
+ const status=document.createElement('small');
+ button.type='button';
+ button.dataset.rim=index;
+ icon.width=icon.height=96;
+ icon.setAttribute('aria-hidden','true');
+ const ctx=icon.getContext('2d');
+ ctx.scale(2,2);
+ drawWheel(ctx,24,24,17,index);
+ button.append(icon,option.textContent.split(/[•/]/)[0].trim(),status);
+ button.onclick=()=>{
+  $('rimStyle').value=option.value;
+  previewParts('Appearance')
+ };
+ $('rimPicker').append(button);
+ return button
+});
+function partCredit(build,key,list){
+ return Math.max(build.paid?.[key]||0,list[build[key]]||0)
+}
+function refreshAppearanceOptions(build,selected,owned){
+ for(const [key,list] of Object.entries(appearanceCosts)){
+  const credit=partCredit(build,key,list);
+  for(const option of $(key).options){
+   const index=Number(option.value),due=Math.max(0,list[index]-credit);
+   const status=index===Number(build[key]||0)?'Fent':due?fmt(due):'Ingyenes';
+   const label=option.textContent.split('•')[0].trim()+' • '+status;
+   if(option.textContent!==label)option.textContent=label;
+   if(key!=='rimStyle')continue;
+   const button=rimButtons[index];
+   button.disabled=!owned;
+   button.lastElementChild.textContent=status;
+   button.setAttribute('aria-label',label);
+   button.setAttribute('aria-pressed',index===selected)
+  }
+ }
+}
 function quote(group){
  const b=activeBuild(),next={},paid={...b.paid},paints=ownedPaints(b);
  const charges={};
@@ -1033,7 +1077,7 @@ function quote(group){
    paints.add(value);
   }else{
    const list=costs[key]||appearanceCosts[key];
-   const credit=Math.max(paid[key]||0,list[b[key]]||0);
+   const credit=partCredit(b,key,list);
    charges[key]=Math.max(0,list[value]-credit);
    paid[key]=Math.max(credit,list[value]);
   }
@@ -1050,7 +1094,10 @@ function previewParts(group){
  note.style.color=left<0?'#ffa794':'#88f2da';
  note.textContent=!owned?'Előbb válassz saját autót.':!changed?'Felszerelve • Egyenleg '+fmt(state.money):left<0?'Még '+fmt(-left)+' szükséges':(price?'Marad '+fmt(left):'Már a tiéd • Ingyenes csere');
  const b=activeBuild();
- if(group==='Appearance')refreshPalette(b,next.paint,owned);
+ if(group==='Appearance'){
+  refreshPalette(b,next.paint,owned);
+  refreshAppearanceOptions(b,next.rimStyle,owned)
+ }
  updateCart(group,b,next,price,charges);
  if(group==='Tune'){
   const draft={...b,...next};
