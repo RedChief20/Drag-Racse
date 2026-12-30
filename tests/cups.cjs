@@ -48,7 +48,7 @@ await p.route('**/index.html',r=>r.fulfill({contentType:'text/html',body:fs.read
  if($('launchReport'))throw Error('Stale launch')
  resetRace()
  return rows
-},recordOwners(){
+},recordPower,hp,tq,recordOwners(){
  const saved={bestTimes:state.bestTimes,recordCars:state.recordCars,activeCarId:state.activeCarId}
  state.bestTimes={[track]:12};state.recordCars={}
  const owners=[]
@@ -260,6 +260,7 @@ assert.deepEqual(await p.evaluate(()=>[
  api.tankAtFinish(2,2,0,.02)
 ]),[2.985,3,2.985,0,2])
 assert.equal(await p.textContent('#sixtyBest'),'—')
+assert.deepEqual(await p.evaluate(()=>[{}, {hp:-1,torque:'300'}, {hp:210}, {torque:320}, {hp:250,torque:420}].map(api.recordPower)),['','','210 LE','320 Nm','250 LE • 420 Nm'])
 assert.deepEqual(await p.evaluate(()=>api.recordOwners()),[null,0,0,0,1,null,null])
 const previews=await p.evaluate(()=>api.historyPreview())
 assert.match(previews[0],/60 ft rekordtól \+0.100 s/)
@@ -445,6 +446,9 @@ for(let d of [201.168,402.336,804.672,1609.344]){
 }
 const savedSixty=await p.textContent('#sixtyBest')
 assert((await p.innerText('#trackRecords dt[aria-current=true]')).startsWith('1 mérföld'))
+const recordPowerRows=()=>p.locator('#trackRecords .recordPower').allTextContents()
+const currentPower=()=>p.evaluate(()=>api.hp()+' LE • '+api.tq()+' Nm')
+assert.deepEqual(await recordPowerRows(),Array(4).fill(await currentPower()))
 const recordNames=await p.locator('#trackRecords .recordCar').allTextContents()
 assert.deepEqual(recordNames,Array(4).fill(await p.textContent('#activeName')))
 await p.reload()
@@ -551,14 +555,19 @@ for(let i of [1,2,3]){
 await mode(0);assert.equal(await p.inputValue('#distance'),'1609.344');assert(!await p.isVisible('#payout'));assert(!await p.isDisabled('#distance'));assert(!errors.length)
 await p.selectOption('#distance','201.168')
 const fastest=await records()
+const savedPower=await recordPowerRows()
+assert.equal(savedPower[0],await currentPower())
 await p.evaluate(()=>{api.activeBuild().engineSwap=0;api.activeBuild().tires=0})
+assert.notEqual(savedPower[0],await currentPower())
 const [,slower]=await run(true)
 assert(slower.startsWith('GYŐZELEM'))
 const gap=parseFloat(slower.split(' • ')[1])-parseFloat(fastest[0])
 assert(gap>0)
 assert.equal(await badge.innerText(),'Lemaradás a rekordtól • '+gap.toFixed(2)+' s')
 assert.deepStrictEqual(await records(),fastest)
+assert.deepEqual(await recordPowerRows(),savedPower)
 await p.reload()
+assert.deepEqual(await recordPowerRows(),savedPower)
 await checkCareer()
 assert.equal(await p.innerText('#trophyTotal'),'3')
 assert.deepStrictEqual(await p.locator('#trophyShelf b').allTextContents(),Array(3).fill('🏆 1'))
@@ -576,6 +585,7 @@ await checkCareer()
 assert.equal(await p.innerText('#trophyTotal'),'0')
 assert.deepStrictEqual(await records(),Array(4).fill('—'))
 assert.equal(await p.locator('#trackRecords .recordCar').count(),0)
+assert.deepEqual(await recordPowerRows(),[])
 await click('[data-tab=tune]')
 const exterior=p.locator('#appearanceCart')
 const preview=()=>p.locator('#fitCanvas').evaluate(el=>el.toDataURL())

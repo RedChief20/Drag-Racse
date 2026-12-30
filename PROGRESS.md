@@ -295,3 +295,8 @@ A hét szín mintával és állapotjelzéssel választható. Az arany keret az e
 - A garázs az új győztes rekordokhoz elmenti és kiírja a modell nevét az azonosító alapján. Azonos időnél megmarad a korábbi autó. Régi vagy hibás adatból nem következtetünk a modellre.
 - Chromium cups és landscape sikeres. Négy táv, modellváltás, azonos, jobb és rosszabb idő, hibás azonosító, újratöltés, új játék és három fekvő méret ellenőrizve.
 - Következő lépés az új rekordhoz tartozó teljesítmény megőrzése a garázsban. Pages továbbra is main, valódi iPhone-os ellenőrzés szükséges.
+
+## Rekordkori teljesítmény
+- A garázs az új győztes rekordok mellett megőrzi az akkori lóerőt és nyomatékot. A régi mentések hiányzó értékeit nem pótolja az aktuális tuningból.
+- Chromium cups és landscape sikeres. Négy táv, motorcsere, lassabb győzelem, újratöltés, hiányos adatok, új játék és három fekvő méret ellenőrizve.
+- Következő lépés az azonos autó aktuális és rekordkori teljesítményének összevetése. Pages továbbra is main. Valódi iPhone-os teszt szükséges.
