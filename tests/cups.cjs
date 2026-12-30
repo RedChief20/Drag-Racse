@@ -59,12 +59,16 @@ await p.route('**/index.html',r=>r.fulfill({contentType:'text/html',body:fs.read
   finishSixty()
   results.push([before,bestSixty(),sixtyMessage,bestLaunchRev()])
  }
+ launchRev=4200;finishSixty()
+ if(!sixtyMessage.includes('Eltérés: 0 RPM'))throw Error('Equal launch RPM')
  state.activeCarId=1
  if(bestLaunchRev()!==4100)throw Error('Car record overwritten')
  state.sixtyLaunch[1].ms=3000
  if(bestLaunchRev()!==null)throw Error('Mismatched time')
  delete state.sixtyLaunch
  if(bestLaunchRev()!==null||bestSixty()!==2700)throw Error('Legacy save')
+ finishSixty()
+ if(sixtyMessage.includes('Eltérés'))throw Error('Invented legacy comparison')
  state.activeCarId=id;delete state.sixtyByCar;resetRace()
  return results
 },pedalCues(){
@@ -164,6 +168,11 @@ const times60=await p.evaluate(()=>api.sixtyTest())
 assert.deepEqual(times60.map(r=>r.slice(0,2)),[[null,2200],[null,2700],[2200,2100],[2100,2100],[2100,2100]])
 assert.deepEqual(times60.map(r=>r[3]),[3300,4100,4200,4200,4200])
 assert.match(times60[4][2],/4200 RPM/)
+assert(!times60[0][2].includes('Eltérés'))
+assert(!times60[1][2].includes('Eltérés'))
+assert(times60[2][2].includes('Előző rekordrajt (3300 RPM) • Eltérés: +900 RPM'))
+assert(times60[3][2].includes('Eltérés: -300 RPM'))
+assert(times60[4][2].includes('Eltérés: -500 RPM'))
 assert.match(times60[2][2],/0.100 s javulás/)
 assert.match(times60[3][2],/Rekordbeállítás/)
 assert.match(times60[4][2],/\+0.200 s/)

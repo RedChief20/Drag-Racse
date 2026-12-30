@@ -185,3 +185,8 @@ A hét szín mintával és állapotjelzéssel választható. Az arany keret az e
 - Az első és a javított rekordhoz modellenként mentjük a zöld lámpánál mért fordulatot. A garázs és az eredménylap kiírja, a rajt előtt arany háromszög jelzi. Azonos vagy lassabb idő nem írja felül. Régi mentésnél az idő megmarad, mért fordulat nélkül nincs jelölő.
 - Chromium alatt a tests/cups.cjs és tests/landscape.cjs sikeres. Két modell, eltérő és azonos idők, régi és nem egyező adatok, újratöltés, jelölő megjelenése és eltűnése, tornák, nitró és három fekvő képernyőméret ellenőrizve.
 - Következő lépés az aktuális és rekordrajt fordulatszám-különbségének kijelzése az eredménylapon.
+
+## Rajtfordulat összehasonlítása
+- Visszaszámlálás alatt az autó 60 lábas rekordjához mért előjeles RPM-eltérés látszik. A célban rekordjavításkor is a korábbi rekordhoz viszonyítunk. Hiányzó rajtfordulat esetén nincs összehasonlítás.
+- Chromium alatt a tests/cups.cjs és tests/landscape.cjs sikeres. Pozitív, negatív és nulla eltérés, rekordjavítás, azonos idő, régi mentés, autóváltás, újratöltés, gázadás és zöld lámpa ellenőrizve. Az 568×320-as képen a 900-as rekordhoz 1080 RPM mellett +180 RPM jelent meg.
+- Következő lépés a 60 lábas részidő élő visszajelzése a mérési pont átlépésekor.
