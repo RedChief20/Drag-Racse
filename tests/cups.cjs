@@ -40,6 +40,47 @@ await p.route('**/index.html',r=>r.fulfill({contentType:'text/html',body:fs.read
  resetRace()
  rows.push(read())
  return rows
+},repressBoost(level){
+ const b=activeBuild(),saved=b.nitroLevel
+ b.nitroLevel=level
+ resetRace()
+ running=true
+ gear=1
+ rpm=6000
+ const touch=(type,id)=>$('nitro').dispatchEvent(new PointerEvent(type,{pointerId:id,pointerType:'touch'}))
+ const key=(type,ctrlKey=false)=>window.dispatchEvent(new KeyboardEvent(type,{code:'KeyN',ctrlKey}))
+ const titles=[]
+ const read=()=>titles.push($('nitroTitle').textContent)
+ throttleInput.press(1)
+ touch('pointerdown',2)
+ $('shift').click()
+ read()
+ touch('pointercancel',2)
+ key('keydown',true)
+ read()
+ touch('pointerdown',3)
+ touch('pointerdown',4)
+ touch('lostpointercapture',3)
+ read()
+ throttleInput.release(1)
+ read()
+ throttleInput.press(1)
+ read()
+ key('keydown')
+ touch('pointerup',4)
+ read()
+ const delay=shiftTime
+ accelerationSeconds(2,delay,1,b)
+ const full=nitroRemaining
+ accelerationSeconds(2.01,.01,1,b)
+ updateNitroGauge(nitroRemaining<full)
+ read()
+ key('keyup')
+ read()
+ const left=nitroRemaining
+ b.nitroLevel=saved
+ resetRace()
+ return {titles,full,left}
 },lastBoost(level,release){
  const b=activeBuild(),saved=b.nitroLevel
  b.nitroLevel=level
@@ -301,6 +342,9 @@ assert.deepEqual(tank.slice(0,5),[
 assert.deepEqual(tank[5],tank[1])
 await p.evaluate(()=>api.checkNitro())
 for(const [level,boost] of [[1,'+22%'],[2,'+38%'],[3,'+55%']]){
+ assert.deepEqual(await p.evaluate(l=>api.repressBoost(l),level),{
+  titles:['VÁLTÁS','NITRO','VÁLTÁS','GÁZT!','VÁLTÁS','VÁLTÁS',boost,'NITRO'],full:3,left:2.99
+ })
  for(const release of [true,false]){
   const {seconds,...status}=await p.evaluate(([l,r])=>api.lastBoost(l,r),[level,release])
   assert.deepEqual(status,{title:release?'NITRO':'VÁLTÁS',left:release ? .005 : 0,gas:true,nitro:false,

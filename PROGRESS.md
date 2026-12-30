@@ -400,3 +400,8 @@ A hét szín mintával és állapotjelzéssel választható. Az arany keret az e
 - A nitrógomb az első lenyomáskor és az utolsó érintés felengedésekor azonnal frissül. Váltás alatt felengedve a VÁLTÁS jelzés rögtön eltűnik.
 - Chromium cups és landscape sikeres. Mindhárom fokozaton 5 ms maradék töltet felengedve megmarad, nyomva tartva csak váltás után fogy el. Ellenőrizve a gyorsítás mértéke, a gáz és az üres tartály jelzése.
 - Következő lépés a nitró újbóli lenyomása ugyanazon váltáson belül, több érintéssel és megszakítással. Fizikai iPhone-os próba szükséges.
+
+## Nitró ismételt aktiválása
+- A nitró jelzése gázfelengedéskor és váltás alatti újragyorsításkor azonnal frissül. Futam közben az N billentyű nyomva tartása is aktiválja a felszerelt nitrót.
+- Chromium cups és landscape sikeres. Mindhárom fokozaton szimulált megszakítás, ismételt lenyomás, két érintés, érintés és billentyű együttes használata, Ctrl+N mellőzése, váltás alatti töltet és utána 0,01 s fogyás ellenőrizve.
+- Következő lépés a verseny előtti irányítási súgó frissítése az új billentyűvel és érintéses tippekkel. Fizikai iPhone-os próba szükséges.
