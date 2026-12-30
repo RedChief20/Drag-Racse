@@ -380,3 +380,8 @@ A hét szín mintával és állapotjelzéssel választható. Az arany keret az e
 - A lenyomott gáz és fék világos belső keretet kap. A jelzés az utolsó aktív érintés vagy billentyű felengedésekor, illetve megszakításkor törlődik.
 - Chromium cups és landscape sikeres. Két egyidejű érintés, megszakítás nyomva tartott szóközzel, képernyőfordítás mindkét pedál lenyomásakor, majd új rajt 0 km/h-val ellenőrizve.
 - Következő lépés a nitró visszajelzésének és kifogyásának ellenőrzése nyomva tartott gáz mellett. Fizikai iPhone-os próba szükséges.
+
+## Nitró és gáz összehangolása
+- Gáz nélkül nyomott nitrónál a gomb sárga kerettel és GÁZT! felirattal jelez. Kifogyáskor a nitró bemenete törlődik, a gáz aktív marad.
+- Chromium cups és landscape sikeres. Ellenőrizve a teljes 3,0 másodperces töltet gáz nélkül, a második ujjal indított gyorsítás, az alacsony szint, a kifogyás, a lenyomott gáz és a futam utáni jelentés.
+- Következő lépés a nitró szakaszos használatának ellenőrzése gázfelengedés és újragyorsítás közben. Fizikai iPhone-os próba szükséges.
