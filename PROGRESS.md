@@ -355,3 +355,8 @@ A hét szín mintával és állapotjelzéssel választható. Az arany keret az e
 - A másik kosár vásárlása után a már csökkentett tervhez is kérhető új előnézet, ha több tételt kell elhagyni. A visszavonás a legelső összeállítást hozza vissza.
 - Chromium cups és landscape sikeres. Ellenőrizve a 7100 → 2300 → 700 kredites előnézet és teljes visszavonás, két párhuzamos előnézet, mindkét vásárlási irány, fedezethiány, mentés és újratöltés.
 - Következő lépés a két kosár együttes árának és a közös keret hiányának jelzése vásárlás előtt. Valódi iPhone-os próba szükséges.
+
+## Közös tuningkeret
+- Két nem üres kosár esetén mindkettőben látszik az együttes ár és a maradék vagy hiányzó kredit. A külön megfizethető kosár továbbra is megvásárolható.
+- Chromium cups és landscape sikeres. Ellenőrizve 400 kredit hiány, pontos fedezet, 1150 kredit maradvány, vásárlás és visszaállítás utáni eltűnés, három fekvő méretben a sorok szélessége.
+- Következő lépés a két kosár közötti gyors váltás a közös összeg megérintésével. Valódi iPhone-os próba szükséges.

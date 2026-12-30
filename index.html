@@ -277,6 +277,8 @@ button,select{touch-action:manipulation;min-height:44px}
 #cart{margin:0;padding:5px 7px}
 #cart button{display:block;width:100%;margin-right:0;padding:4px}
 #cart .recordDelta span{white-space:nowrap}
+.combinedCost{display:block;color:#88f2da;font:bold 12px/1.35 monospace;overflow-wrap:anywhere}
+.combinedCost.shortfall{color:#ffa794}
 #appearanceTotal,#cartTotal{background:#101b20;display:block}
 @media (orientation:landscape){
  #powerShop{grid-template-columns:minmax(0,1fr) clamp(224px,38vw,440px)}
@@ -1297,6 +1299,7 @@ function updateCart(group,b,next,price,charges){
   return
  }
  const total=document.createElement('strong');
+ total.dataset.price=price;
  total.id=group==='Tune'?'cartTotal':'appearanceTotal';
  total.textContent=items.length+' tétel • '+fmt(price);
  if(group==='Appearance'){
@@ -1481,6 +1484,21 @@ function drivePreview(power,b,draft){
   power.append(line)
  }
 }
+function updateCombinedCost(){
+ const totals=[$('cartTotal'),$('appearanceTotal')];
+ for(const cart of [$('cart'),$('appearanceCart')])cart.querySelector('.combinedCost')?.remove();
+ if(!totals.every(Boolean)||!carOwned(activeModel().id))return;
+ const sum=totals.reduce((n,total)=>n+Number(total.dataset.price),0);
+ const balance=state.money-sum;
+ for(const total of totals){
+  const line=document.createElement('small');
+  line.className='combinedCost';
+  line.classList.toggle('shortfall',balance<0);
+  line.append('Két kosár • '+fmt(sum),document.createElement('br'),
+   balance<0?'Hiányzik '+fmt(-balance):'Marad '+fmt(balance));
+  total.after(line)
+ }
+}
 function previewParts(group){
  const {price,charges,changed,next}=quote(group),left=state.money-price;
  const owned=carOwned(activeModel().id),apply=$('apply'+group);
@@ -1497,6 +1515,7 @@ function previewParts(group){
   refreshAppearanceOptions(b,next,owned)
  }
  updateCart(group,b,next,price,charges);
+ updateCombinedCost();
  if(group==='Tune'){
   const draft={...b,...next};
   const power=$('tunePower'),before=hp(),torque=tq();
@@ -1516,7 +1535,7 @@ function previewParts(group){
      const comparison=recordDelta(state.recordCars[distance],draft,'Terv a rekordhoz képest • ');
      if(comparison){
       comparison.prepend(label+' • Rekord '+trackTime(distance),document.createElement('br'));
-      $('cartTotal').after(comparison);
+      ($('cart').querySelector('.combinedCost')||$('cartTotal')).after(comparison);
       $('cart').scrollTop=0
      }
     }
