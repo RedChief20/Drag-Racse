@@ -188,7 +188,7 @@ button,select{touch-action:manipulation;min-height:44px}
 #trackRecords button:focus-visible::after{outline:2px solid #ffda80}
 #trackRecords>div:hover{background:#22373b}
 #trackRecords dt{color:#99b8b9;min-width:0}
-#trackRecords .recordDelta{display:block;color:#c2d4de;font:11px/1.4 monospace;overflow-wrap:anywhere}
+#cart .recordDelta,#trackRecords .recordDelta{display:block;color:#c2d4de;font:11px/1.4 monospace;overflow-wrap:anywhere}
 .recordDelta .up{color:#79edcf}
 .recordDelta .down{color:#ffb697}
 #trackRecords .recordPower{display:block;color:#ffda80;font:11px/1.4 monospace;overflow-wrap:anywhere}
@@ -1058,17 +1058,17 @@ function recordPower(entry){
  if(Number.isSafeInteger(entry.torque)&&entry.torque>0)specs.push(entry.torque+' Nm');
  return specs.join(' • ')
 }
-function recordDelta(entry){
+function recordDelta(entry,build=activeBuild(),prefix='Most '){
  if(entry.carId!==activeModel().id)return null;
  const line=document.createElement('small');
  line.className='recordDelta';
- for(const [saved,current,unit] of [[entry.hp,hp(),'LE'],[entry.torque,tq(),'Nm']]){
+ for(const [saved,current,unit] of [[entry.hp,hp(build),'LE'],[entry.torque,tq(build),'Nm']]){
   if(!Number.isSafeInteger(saved)||saved<=0||!Number.isSafeInteger(current))continue;
   const diff=current-saved;
   const part=document.createElement('span');
   part.className=diff>0?'up':diff<0?'down':'';
   part.textContent=(diff>0?'+':'')+diff+' '+unit;
-  line.append(line.childElementCount?' • ':'Most ',part)
+  line.append(line.childElementCount?' • ':prefix,part)
  }
  return line.childElementCount?line:null
 }
@@ -1424,7 +1424,15 @@ function previewParts(group){
    planned.textContent='→ '+after+' LE / '+nextTorque+' Nm';
    const delta=document.createElement('small');
    delta.textContent=diff(after-before)+' LE • '+diff(nextTorque-torque)+' Nm';
-   if(after!==before||nextTorque!==torque)power.append(planned,delta);
+   if(after!==before||nextTorque!==torque){
+    power.append(planned,delta);
+    const distance=freeDistance();
+    if(recordCar(distance)){
+     const label=distances.find(option=>option.value===distance).textContent.split(' •')[0];
+     const comparison=recordDelta(state.recordCars[distance],draft,label+' • Terv a rekordhoz képest: ');
+     if(comparison)$('cartTotal').after(comparison)
+    }
+   }
    drivePreview(power,b,draft)
   }
  }else{

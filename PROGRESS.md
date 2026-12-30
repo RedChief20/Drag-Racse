@@ -305,3 +305,8 @@ A hét szín mintával és állapotjelzéssel választható. Az arany keret az e
 - A garázs ugyanazon autó rekordkori értékei mellett előjellel és színnel mutatja a jelenlegi lóerő és nyomaték eltérését. A hiányos adatokból csak az összevethető értékeket használja.
 - Chromium cups és landscape sikeres. Eltérő autó, vegyes előjelek, egyezés, hiányos adat, motorcsere, újratöltés, 568×320-as rekordlista és három fekvő nézet ellenőrizve.
 - Következő lépés a kiválasztott táv rekordjának összevetése a tuningkosár tervezett teljesítményével. Pages továbbra is main. Valódi iPhone-os próba szükséges.
+
+## Rekord és tervezett tuning
+- A kosár a kiválasztott sima versenytávon ugyanazzal az autóval elért rekordhoz is mutatja a tervezett LE és Nm eltérését. Az utolsó módosítás törlésekor eltűnik. Frissült az offline gyorsítótár verziója.
+- Chromium landscape és cups sikeres. Az új tesztben javítottam az újratöltés utáni menüválasztást. Azonos és gyengébb motor, kosárból törlés és a rekord megőrzése ellenőrizve.
+- Következő lépés a rekordidő feltüntetése az összehasonlítás mellett és a kosár ellenőrzése kis fekvő kijelzőn. Valódi iPhone-os próba szükséges.
