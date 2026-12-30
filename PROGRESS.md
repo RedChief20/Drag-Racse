@@ -375,3 +375,8 @@ A hét szín mintával és állapotjelzéssel választható. Az arany keret az e
 - Fekvő nézetbe visszatérve a kijelölt kosárváltó gomb visszakapja a fókuszt. Álló nézetben a játék jelzi a megmaradt előnézetet vagy a futam büntetés nélküli újraindítását. A rejtett rajtgomb nem indíthat futamot.
 - Chromium cups és landscape sikeres. Három fekvő méreten összesen kilenc oda-vissza fordítás aktív előnézettel, kosárváltás, vezérlők láthatósága, megszakítás és új rajt ellenőrizve.
 - Következő lépés a gáz és fék felengedésének vizsgálata elfordítás közben, többujjas vezérléssel. Fizikai iPhone-os próba szükséges.
+
+## Gáz és fék többujjas használata
+- A lenyomott gáz és fék világos belső keretet kap. A jelzés az utolsó aktív érintés vagy billentyű felengedésekor, illetve megszakításkor törlődik.
+- Chromium cups és landscape sikeres. Két egyidejű érintés, megszakítás nyomva tartott szóközzel, képernyőfordítás mindkét pedál lenyomásakor, majd új rajt 0 km/h-val ellenőrizve.
+- Következő lépés a nitró visszajelzésének és kifogyásának ellenőrzése nyomva tartott gáz mellett. Fizikai iPhone-os próba szükséges.

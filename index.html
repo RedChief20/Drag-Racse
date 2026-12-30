@@ -27,6 +27,7 @@ button{border-radius:2px;border:2px solid #657579;background:#333d42;box-shadow:
 #custom label{color:#92e9dd;font:bold 12px monospace}
 #custom select{width:100%;margin-top:5px}
 button,select{touch-action:manipulation;min-height:44px}
+#race .pedals button[data-held]{outline:3px solid #fff;outline-offset:-5px;box-shadow:inset 0 5px 0 #0006;filter:brightness(1.18)}
 #gas,#brake,#nitro,#shift{touch-action:none;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
 @media(max-width:600px){select,input{font-size:16px!important;min-width:0}body{padding-bottom:env(safe-area-inset-bottom)}.panel,.field,.grid2>*{min-width:0}body:has(#race.active) header,#race .eyebrow{display:none}#race .panel{padding:9px}#race button{font-size:13px;padding:5px}.tabs .tab{min-width:0;overflow-wrap:anywhere}#race .carname{font-size:16px}#race .row{gap:5px}.spec strong{font-size:15px}}
 </style><style>
@@ -2344,16 +2345,24 @@ function hold(el,on,off){
  function press(id){
   if(sources.has(id)||!(running||(staging&&el.id==='gas')))return;
   sources.add(id);
-  if(sources.size===1)on()
+  if(sources.size===1){
+   if(el.id==='gas'||el.id==='brake')el.toggleAttribute('data-held',true);
+   on()
+  }
+ }
+ function clear(){
+  sources.clear();
+  el.removeAttribute('data-held');
+  off()
  }
  function release(id){
-  if(sources.delete(id)&&!sources.size)off()
+  if(sources.delete(id)&&!sources.size)clear()
  }
  el.addEventListener('pointerdown',e=>{e.preventDefault();press(e.pointerId)});
  for(const event of ['pointerup','pointerleave','pointercancel','lostpointercapture']){
   el.addEventListener(event,e=>release(e.pointerId))
  }
- return {press,release,clear(){sources.clear();off()}}
+ return {press,release,clear}
 }
 const throttleInput=hold($('gas'),pressGas,()=>gas=false);
 const brakeInput=hold($('brake'),()=>braking=true,()=>braking=false);
