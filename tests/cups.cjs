@@ -5,7 +5,25 @@ try{
 let p=await b.newPage({serviceWorkers:'block'}),errors=[];
 await p.route('**/*',r=>!r.request().url().startsWith('http://127.')?r.abort():r.fulfill({path:'.'+new URL(r.request().url()).pathname}));p.setDefaultTimeout(5000)
 p.on('pageerror',e=>{errors.push(e);console.log(e.message)});
-await p.route('**/index.html',r=>r.fulfill({contentType:'text/html',body:fs.readFileSync('index.html','utf8').replace('render();resetRace();\nif(',`window.api={launchSeconds,shiftDelays(){
+await p.route('**/index.html',r=>r.fulfill({contentType:'text/html',body:fs.readFileSync('index.html','utf8').replace('render();resetRace();\nif(',`window.api={launchSeconds,checkNitro(){
+ for(const [nitroLevel,bonus] of [0,.22,.38,.55].entries()){
+  const build={nitroLevel}
+  for(const fps of [25,60,120]){
+   resetRace();nitro=true;gas=false;gear=1
+   accelerationSeconds(2,.04,1,build)
+   gas=true;shiftTime=.04
+   accelerationSeconds(2.04,.04,1,build)
+   if(nitroRemaining!==3)throw Error('Wasted nitro')
+   let total=0
+   for(let i=1;i<=4*fps;i++)total+=accelerationSeconds(2+i/fps,1/fps,1,build)
+   if(Math.abs(total-4-3*bonus)>1e-8||nitroRemaining!==(bonus?0:3))throw Error('Nitro duration')
+  }
+ }
+ nitroRemaining=.01;shiftTime=.01
+ const result=accelerationSeconds(1.21,.04,1.32,{nitroLevel:3})
+ if(Math.abs(result-(.02*1.32+.01+.01*1.32*.55))>1e-9)throw Error('Partial boost')
+ resetRace()
+},shiftDelays(){
  const b=activeBuild(),saved=b.gearbox,results=[]
  for(const level of [0,1,2]){
   b.gearbox=level
@@ -58,6 +76,7 @@ await p.evaluate(()=>{
   if(Math.abs(partial-(.005*multiplier+.01))>1e-9)throw Error('Shift at launch cutoff')
  }
 })
+await p.evaluate(()=>api.checkNitro())
 assert.deepEqual(await p.evaluate(()=>api.shiftDelays()),[350,80,80,350,350,60,60,350,350,40,40,350])
 assert.equal(await p.innerText('#partCount'),'Gyári')
 await click('#installed summary')

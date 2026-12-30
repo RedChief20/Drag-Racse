@@ -145,3 +145,8 @@ A hét szín mintával és állapotjelzéssel választható. Az arany keret az e
 - A Hajtás részben a kuplung cseréjekor külön látszik az első 1,2 s rajtszorzójához adott érték. A verseny ugyanazt a bónuszt használja. A határt átlépő képkockán csak az időablakba eső, váltással meg nem szakított rész kapja a rajtszorzót. Ez kissé módosíthatja a futamidőket.
 - Chromium alatt sikeres a tests/cups.cjs és a tests/landscape.cjs. A rajtszámítás külön tesztje négy kuplungszintet, három rajtszorzót, 24/25/60/120 időlépést másodpercenként és a határra eső váltást ellenőrizte. A vásárlás, visszavonás, torna és három fekvő méret is rendben volt.
 - Következő lépés a nitró gyorsítási bónuszának és időkeretének előnézete.
+
+## Nitró előnézete és fogyasztása
+- A bolt a három másodperces keretet és a kapcsolható gyorsítási bónuszt (+22%, +38%, +55%) mutatja. A korábbi LE-számítás megmaradt. Gázelvétel és váltási szünet alatt nem fogy nitró. Az utolsó képkockán csak a maradék időre jár a bónusz, így a nitrós futamidők változhatnak.
+- Chromium alatt a tests/cups.cjs és tests/landscape.cjs sikeres. Nitró nélküli és három felszerelt szint 25/60/120 időlépéssel másodpercenként, váltás, rajtbónusz, részleges kifogyás, kosár, fedezethiány, tornák és három fekvő méret ellenőrizve. Az 568×320-as nézetet képen is ellenőriztem.
+- Következő lépés a verseny közbeni nitrókészlet grafikus kijelzése.

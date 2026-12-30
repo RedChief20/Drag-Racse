@@ -213,6 +213,7 @@ button,select{touch-action:manipulation;min-height:44px}
  #noteTune{font-size:12px;padding:2px}
  #cart{max-height:clamp(76px,calc(100dvh - 196px - env(safe-area-inset-bottom)),38dvh);overflow:auto;scroll-padding-top:26px}
  #tunePower .driveChange{font-size:12px;color:#ffda80}
+ #powerSummary:has(.driveChange + .driveChange + .driveChange + .driveChange) #tunePower{gap:0}
  #powerSummary:has(.driveChange) #cart{max-height:clamp(70px,calc(100dvh - 242px - env(safe-area-inset-bottom)),32dvh)}
  #cartTotal{position:sticky;top:-5px;z-index:1}
  #powerShop #categories button{min-width:95px}
@@ -963,7 +964,8 @@ function drawTrack(){const c=$('raceCanvas'),g=c.getContext('2d');g.imageSmoothi
 
  g.fillStyle='#f2e7c2';g.fillRect(692,88,5,162);g.fillStyle='#f0d56f';g.fillRect(686,86,17,5);
 }
-let running=false,finished=false,gas=false,braking=false,nitro=false,nitroRemaining=3,gear=1,speed=0,rpm=900,dist=0,elapsed=0,track=402.336,aiDist=0,aiSpeed=0,aiPower=.94,last=0,raf=0,rivalModel=CARS[1];
+const nitroDuration=3,nitroPercent=[0,22,38,55];
+let running=false,finished=false,gas=false,braking=false,nitro=false,nitroRemaining=nitroDuration,gear=1,speed=0,rpm=900,dist=0,elapsed=0,track=402.336,aiDist=0,aiSpeed=0,aiPower=.94,last=0,raf=0,rivalModel=CARS[1];
 function trackTime(distance){
  const seconds=state.bestTimes?.[distance];
  return Number.isFinite(seconds)&&seconds>0?seconds.toFixed(2)+' s':'—'
@@ -1219,10 +1221,22 @@ function launchSeconds(end,powered,factor,build){
  const overlap=Math.min(powered,Math.max(0,launchDuration-(end-powered)));
  return powered+overlap*(factor+clutchBonus(build)-1)
 }
+function accelerationSeconds(end,dt,factor,build){
+ const powered=poweredSeconds(dt);
+ const base=launchSeconds(end,powered,factor,build);
+ const percent=nitroPercent[build.nitroLevel||0];
+ if(!nitro||!gas||gear<=0||!percent||!nitroRemaining)return base;
+ // The tank can run out partway through the powered interval.
+ const used=Math.min(powered,nitroRemaining);
+ nitroRemaining-=used;
+ if(nitroRemaining<1e-9)nitroRemaining=0;
+ return base+launchSeconds(end-powered+used,used,factor,build)*percent/100
+}
 function drivePreview(power,b,draft){
  const grip=car=>Math.round(gripFactor(car)/gripFactor({})*100);
  const bonus=car=>'+'+clutchBonus(car).toLocaleString('hu-HU',{maximumFractionDigits:3});
- const metrics=[['Tapadás',grip,'%'],['Pontos váltás',shiftDelayMs,' ms'],
+ const boost=car=>car.nitroLevel?'+'+nitroPercent[car.nitroLevel]+'%':'0%';
+ const metrics=[['Nitró ('+nitroDuration+' s)',boost,''],['Tapadás',grip,'%'],['Pontos váltás',shiftDelayMs,' ms'],
   ['Rajt ('+launchDuration.toLocaleString('hu-HU')+' s)',bonus,'']];
  for(const [label,measure,unit] of metrics){
   const current=measure(b),planned=measure(draft);
@@ -1565,7 +1579,7 @@ function resetRace(){
  finished=false;
  if(!mode)$('distance').value=freeDistance;
  raceMenu();$('startRace').textContent='RAJT INDÍTÁSA';
- clearTimeout(timer);cancelAnimationFrame(frame);cancelAnimationFrame(raf);staging=false;shiftTime=0;$('split').textContent='Rajtnál a gázzal tartsd a zöld sávot!';running=false;finished=false;gas=false;braking=false;nitro=false;nitroRemaining=3;gear=1;speed=0;rpm=900;dist=0;aiDist=0;aiSpeed=0;elapsed=0;track=+$('distance').value||402.336;if(!mode)$('raceTitle').textContent='Párharc • '+$('distance').selectedOptions[0].textContent.split(' •')[0];$('speed').textContent='0 km/h';$('rpm').textContent='900';$('elapsed').textContent='0.00 s';$('raceProgress').style.width='0%';$('raceStatus').textContent='Állj készen a rajtra!';$('startRace').disabled=false;['l1','l2','l3','l4'].forEach(id=>$(id).className='light');meter();drawTrack()}
+ clearTimeout(timer);cancelAnimationFrame(frame);cancelAnimationFrame(raf);staging=false;shiftTime=0;$('split').textContent='Rajtnál a gázzal tartsd a zöld sávot!';running=false;finished=false;gas=false;braking=false;nitro=false;nitroRemaining=nitroDuration;gear=1;speed=0;rpm=900;dist=0;aiDist=0;aiSpeed=0;elapsed=0;track=+$('distance').value||402.336;if(!mode)$('raceTitle').textContent='Párharc • '+$('distance').selectedOptions[0].textContent.split(' •')[0];$('speed').textContent='0 km/h';$('rpm').textContent='900';$('elapsed').textContent='0.00 s';$('raceProgress').style.width='0%';$('raceStatus').textContent='Állj készen a rajtra!';$('startRace').disabled=false;['l1','l2','l3','l4'].forEach(id=>$(id).className='light');meter();drawTrack()}
 function startRace(){if(!carOwned(activeModel().id))return;resetRace();raceMenu(true);const playerId=activeModel().id||0;const candidates=CARS.filter(c=>c.id!==playerId);rivalModel=candidates[Math.floor(Math.random()*candidates.length)]||CARS[1];aiPower=mode?cups[mode].pace+round()*.085:.78+Math.min(.42,rivalModel.hp/1000)+Math.random()*.08;$('raceStatus').textContent='Ellenfél: '+rivalModel.name+' • Felkészülés…';$('startRace').disabled=true;staging=true;last=performance.now();frame=requestAnimationFrame(rev);let n=0;const lights=()=>{if(n<3){$('l'+(++n)).classList.add('on');timer=setTimeout(lights,620)}else{$('l4').classList.add('go');markGreen();staging=false;pedals.classList.remove('waiting');launchFactor=rpm<3200?.8:rpm>4600?.7:1.32;$('split').textContent=launchFactor>1?'Tökéletes rajt!':rpm<3200?'Alacsony rajtfordulat':'Kipörögtek a kerekek!';running=true;last=performance.now();raf=requestAnimationFrame(loop)}};timer=setTimeout(lights,350)}
 // Stop both lanes at the first crossing, even when both cars finish in one frame.
 function finishFrame(line,from,to,rivalFrom,rivalTo){
@@ -1631,7 +1645,7 @@ function settleFinish({won,tied}){
 }
 function loop(now){if(!running)return;
 const previousSpeed=speed,previousAISpeed=aiSpeed;
-let dt=Math.max(0,Math.min(.04,(now-last)/1000));last=now;elapsed+=dt;const power=Math.max(.65,hp()/160),grip=gripFactor(activeBuild());let boost=nitro&&nitroRemaining>0&&activeBuild().nitroLevel>0?1+[0,.22,.38,.55][activeBuild().nitroLevel]:1;if(boost>1)nitroRemaining=Math.max(0,nitroRemaining-dt);let accel=gas&&gear>0?(7.5+gear*1.1)*power*grip*boost*Math.max(.22,1-Math.max(0,rpm-6800)/1700):0;speed+=accel*launchSeconds(elapsed,poweredSeconds(dt),launchFactor,activeBuild());if(!gas)speed-=speed*.22*dt;if(braking)speed-=42*dt;const max=[0,78,132,188,238,285][gear]||285;speed=Math.max(0,Math.min(max,speed));let target=gear===0?900:900+speed*[0,3.25,2.15,1.58,1.22,.98][gear]*25;rpm+=(target-rpm)*Math.min(1,dt*5);rpm=Math.min(7800,rpm);meter();const prev=dist,prevAI=aiDist;dist+=speed/3.6*dt;const aiTarget= Math.min(245, 112*aiPower*(1+activeBuild().ecu*.035+activeBuild().turbo*.055));aiSpeed+=(aiTarget-aiSpeed)*Math.min(1,dt*1.7);aiDist+=aiSpeed/3.6*dt;
+let dt=Math.max(0,Math.min(.04,(now-last)/1000));last=now;elapsed+=dt;const power=Math.max(.65,hp()/160),grip=gripFactor(activeBuild());let accel=gas&&gear>0?(7.5+gear*1.1)*power*grip*Math.max(.22,1-Math.max(0,rpm-6800)/1700):0;speed+=accel*accelerationSeconds(elapsed,dt,launchFactor,activeBuild());if(!gas)speed-=speed*.22*dt;if(braking)speed-=42*dt;const max=[0,78,132,188,238,285][gear]||285;speed=Math.max(0,Math.min(max,speed));let target=gear===0?900:900+speed*[0,3.25,2.15,1.58,1.22,.98][gear]*25;rpm+=(target-rpm)*Math.min(1,dt*5);rpm=Math.min(7800,rpm);meter();const prev=dist,prevAI=aiDist;dist+=speed/3.6*dt;const aiTarget= Math.min(245, 112*aiPower*(1+activeBuild().ecu*.035+activeBuild().turbo*.055));aiSpeed+=(aiTarget-aiSpeed)*Math.min(1,dt*1.7);aiDist+=aiSpeed/3.6*dt;
 const crossed=dist>=track||aiDist>=track;
 if(crossed){
  const finish=finishFrame(track,prev,dist,prevAI,aiDist);
@@ -1644,7 +1658,7 @@ if(crossed){
  recordSplits(prev,dt);
  settleFinish(finish)
 }else recordSplits(prev,dt);
-$('speed').textContent=Math.round(speed)+' km/h';$('rpm').textContent=Math.round(rpm);$('nitroLeft').textContent=nitroRemaining.toFixed(1)+' s';$('nitro').disabled=activeBuild().nitroLevel===0||nitroRemaining<=0;$('elapsed').textContent=elapsed.toFixed(2)+' s';$('raceProgress').style.width=(dist/track*100)+'%';drawTrack();if(running)raf=requestAnimationFrame(loop)}
+$('speed').textContent=Math.round(speed)+' km/h';$('rpm').textContent=Math.round(rpm);$('nitroLeft').textContent=activeBuild().nitroLevel?(Math.ceil(nitroRemaining*10-1e-9)/10).toFixed(1)+' s':'Nincs';$('nitro').disabled=!activeBuild().nitroLevel||nitroRemaining<=0;$('elapsed').textContent=elapsed.toFixed(2)+' s';$('raceProgress').style.width=(dist/track*100)+'%';drawTrack();if(running)raf=requestAnimationFrame(loop)}
 $('distance').addEventListener('change',()=>{freeDistance=$('distance').value;resetRace()});$('startRace').onclick=startRace;$('shift').onclick=()=>{if(!running)return;if(gear<5){const bad=rpm<5900||rpm>6800;shiftTime=shiftDelayMs(activeBuild(),bad)/1000;$('split').textContent=bad?(rpm<5900?'Túl korai váltás':'Késői váltás'):'Pontos váltás!';gear++;rpm=Math.max(2400,rpm*(bad?.43:.61));meter()}};function hold(el,on,off){el.addEventListener('pointerdown',e=>{e.preventDefault();on()});['pointerup','pointerleave','pointercancel','lostpointercapture'].forEach(ev=>el.addEventListener(ev,e=>{e.preventDefault();off()}))}hold($('gas'),pressGas,()=>gas=false);hold($('brake'),()=>braking=true,()=>braking=false);hold($('nitro'),()=>{if(running&&activeBuild().nitroLevel>0&&nitroRemaining>0)nitro=true},()=>nitro=false);
 function releasePedals(){gas=braking=nitro=false}
 window.addEventListener('blur',releasePedals);
