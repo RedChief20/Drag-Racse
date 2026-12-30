@@ -285,3 +285,8 @@ A hét szín mintával és állapotjelzéssel választható. Az arany keret az e
 - A távválasztás azonnal mentődik. A kupa nem írja felül. Hiányzó vagy érvénytelen távnál a negyedmérföld az alapérték. A garázs rekordlistájában nyíl jelöli a választást.
 - Chromium cups és landscape sikeres. Futam nélküli újratöltés, kupaváltás, garázsjelölés, törlés megszakítása és új játék, három fekvő méret ellenőrizve.
 - Következő lépés a versenytáv kiválasztása közvetlenül a garázs rekordlistájából. Pages továbbra is main, valódi iPhone-os teszt még szükséges.
+
+## Távválasztás a garázsból
+- A rekordlista sorai érintéssel és billentyűzettel megnyitják a kiválasztott sima versenyt. A táv mentődik, a rajt külön indítható. A kupák és a sima versenyek közös megnyitási logikát használnak.
+- Chromium cups és landscape sikeres. Mind a négy táv, változatlan rekordok és kupafordulók, három fekvő méreten érintés és legalább 44 px magas gomb ellenőrizve.
+- Következő lépés a garázsban a rekordhoz tartozó autó megjelenítése új győztes rekordoknál. Pages továbbra is main. Valódi iPhone-os próba szükséges.

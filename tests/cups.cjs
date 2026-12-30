@@ -456,6 +456,17 @@ async function checkShelf(i,completed){
  assert.equal(await card.locator('.stages i').count(),route.length)
 }
 await checkShelf(1,1)
+const roundsBefore=await p.evaluate(()=>JSON.stringify(api.state.cupRounds))
+for(const [i,d] of ['201.168','402.336','804.672','1609.344'].entries()){
+ await p.locator('#trackRecords button').nth(i).press('Enter')
+ assert.equal(await p.inputValue('#distance'),d)
+ assert.equal(await p.getAttribute('#modes button:first-child','aria-pressed'),'true')
+ assert(!await p.isVisible('#gas'))
+ assert(await p.isEnabled('#startRace'))
+ await click('[data-tab=garage]')
+ assert.deepEqual(await records(),expected)
+}
+assert.equal(await p.evaluate(()=>JSON.stringify(api.state.cupRounds)),roundsBefore)
 assert.match(await p.innerText('#trophyShelf button:first-child'),/Folytatás • 2\/3/)
 await click('#trophyShelf button:first-child')
 assert(await p.isVisible('#startRace'))
