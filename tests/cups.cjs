@@ -35,6 +35,17 @@ await p.route('**/index.html',r=>r.fulfill({contentType:'text/html',body:fs.read
  const result=accelerationSeconds(1.21,.04,1.32,{nitroLevel:3})
  if(Math.abs(result-(.02*1.32+.01+.01*1.32*.55))>1e-9)throw Error('Partial boost')
  resetRace()
+},shiftSummary(){
+ resetRace();$('shift').click()
+ running=true
+ for(const rev of [5899,5900,6800,6801,6100]){
+  rpm=rev;$('shift').click();$('shift').click();poweredSeconds(.4)
+ }
+ running=false;finished=true;raceMenu()
+ const result=[$('shiftReport').querySelector('summary').textContent,
+  ...Array.from($('shiftReport').querySelectorAll('li'),el=>el.textContent)]
+ resetRace()
+ return [...result,shiftReport().textContent]
 },shiftDelays(){
  const b=activeBuild(),saved=b.gearbox,results=[]
  for(const level of [0,1,2]){
@@ -105,6 +116,10 @@ assert.deepEqual(await p.evaluate(()=>[
  api.tankAtFinish(.01,0,0,.02),
  api.tankAtFinish(2,2,0,.02)
 ]),[2.985,3,2.985,0,2])
+assert.deepEqual(await p.evaluate(()=>api.shiftSummary()),[
+ '2 pontos • 1 korai • 1 késői','1→2 5899 RPM • korai • 350 ms',
+ '2→3 5900 RPM • pontos • 80 ms','3→4 6800 RPM • pontos • 80 ms',
+ '4→5 6801 RPM • késői • 350 ms','Nem volt váltás'])
 assert.deepEqual(await p.evaluate(()=>api.shiftDelays()),[350,80,80,350,350,60,60,350,350,40,40,350])
 assert.equal(await p.innerText('#partCount'),'Gyári')
 await click('#installed summary')

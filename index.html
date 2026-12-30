@@ -58,6 +58,9 @@ button,select{touch-action:manipulation;min-height:44px}
 #payout{display:grid;grid-template-columns:1fr auto;gap:2px 6px;border-top:1px solid #47615e;padding-top:4px;margin:5px 0 0;color:#d3e4e2}
 #payout dd{margin:0;text-align:right}
 #payout .highlight{color:#ffda80}
+#shiftReport{color:#ffda80;margin:4px 0}
+#shiftReport summary{cursor:pointer;padding:6px 3px;background:#202d34}
+#shiftReport ol{padding:0;margin:4px 0;list-style:none;color:#d5e5ee}
 #nitroReport{display:block;color:#8de8ff;font-variant-numeric:tabular-nums}
 #slip .track-record{display:block;color:#ffda80}
 #slip{font: bold 12px/1.5 monospace;padding:6px;color:#75efce;background:#101b20;border-left:3px solid #75efce}
@@ -1393,11 +1396,32 @@ $('jumpPower').onclick=()=>{$('tune').scrollTop=0};
 function show(tab){if(tab!=='race'&&(staging||running))resetRace();document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('active',s.id===tab));if(tab==='race'){drawTrack();window.scrollTo(0,0)}if(tab==='tune')previewParts('Appearance');if(tab==='dealer')renderCatalog()};document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>show(b.dataset.tab)));$('goRace').onclick=()=>show('race');
 $('sellCar').onclick=()=>{const c=activeModel();if(!carOwned(c.id))return;const value=Math.round((c.price||3500)*.62);if(!confirm('Eladod a(z) '+c.name+' modellt '+fmt(value)+' összegért?'))return;state.money+=value;state.ownedCars=state.ownedCars.filter(x=>x!==String(c.id));if(c.id===0){state.hasCivic=false;state.ownedCars=state.ownedCars.filter(x=>x!=='civic')}const nextOwned=state.ownedCars[0]||(state.hasCivic?'civic':null);state.activeCarId=nextOwned||'civic';state.active=state.activeCarId;save();renderCatalog()};$('buyCivic').onclick=()=>{if(state.hasCivic||state.money<3500)return;state.money-=3500;state.hasCivic=true;state.active='civic';state.activeCarId='civic';if(!state.ownedCars.includes('civic'))state.ownedCars.push('civic');save();$('dealerMessage').textContent='A Hikari E4 újra a garázsodban van!'};
 let staging=false,timer,frame,launchFactor=1,shiftTime=0;
+const shifts=[],shiftMin=5900,shiftMax=6800;
+function shiftReport(){
+ const report=document.createElement(shifts.length?'details':'output');
+ report.id='shiftReport';
+ if(!shifts.length){
+  report.textContent='Nem volt váltás';
+  return report
+ }
+ const summary=document.createElement('summary'),list=document.createElement('ol');
+ summary.textContent=['pontos','korai','késői'].map(label=>
+  shifts.filter(s=>s.quality===label).length+' '+label
+ ).join(' • ');
+ summary.setAttribute('aria-label','Váltások: '+summary.textContent);
+ for(const {gear,rev,quality,delay} of shifts){
+  const row=document.createElement('li');
+  row.textContent=gear+'→'+(gear+1)+' '+rev+' RPM • '+quality+' • '+delay+' ms';
+  list.append(row)
+ }
+ report.append(summary,list);
+ return report
+}
 function meter(){
- const low=staging||(!running&&!finished)?3200:5900,high=low===3200?4600:6800;
+ const low=staging||(!running&&!finished)?3200:shiftMin,high=low===3200?4600:shiftMax;
  $('zone').style.left=low/78+'%';$('zone').style.width=(high-low)/78+'%';
  $('needle').style.left=Math.min(99,rpm/78)+'%';
- $('coach').textContent=low===3200?'RAJT • 3200–4600 RPM':gear+' / 5 • '+(gear===5?'PADLÓGÁZ':rpm>high?'VÁLTS FEL!':'VÁLTÁS • 5900–6800 RPM');
+ $('coach').textContent=low===3200?'RAJT • 3200–4600 RPM':gear+' / 5 • '+(gear===5?'PADLÓGÁZ':Math.round(rpm)>high?'VÁLTS FEL!':'VÁLTÁS • '+shiftMin+'–'+shiftMax+' RPM');
  $('rpm').textContent=Math.round(rpm)
 }
 function rev(now){
@@ -1528,7 +1552,7 @@ function raceMenu(locked=false,recordMessage=''){
   const launch=document.createElement('span');
   launch.style.display='block';
   launch.textContent=reaction||'Nem volt gázadás';
-  $('slip').append(launch);
+  $('slip').append(launch,shiftReport());
   if(activeBuild().nitroLevel){
    const report=document.createElement('output');
    report.id='nitroReport';
@@ -1605,6 +1629,7 @@ function updateNitroGauge(flow=false){
  button.disabled=left<=0
 }
 function resetRace(){
+ shifts.length=0;
  splits.length=0;greenAt=null;reactionMs=null;reaction='';
  finished=false;
  if(!mode)$('distance').value=freeDistance;
@@ -1690,7 +1715,21 @@ if(crossed){
  settleFinish(finish)
 }else recordSplits(prev,dt);
 $('speed').textContent=Math.round(speed)+' km/h';$('rpm').textContent=Math.round(rpm);updateNitroGauge(tankBefore>nitroRemaining);$('elapsed').textContent=elapsed.toFixed(2)+' s';$('raceProgress').style.width=(dist/track*100)+'%';drawTrack();if(running)raf=requestAnimationFrame(loop)}
-$('distance').addEventListener('change',()=>{freeDistance=$('distance').value;resetRace()});$('startRace').onclick=startRace;$('shift').onclick=()=>{if(!running)return;if(gear<5){const bad=rpm<5900||rpm>6800;shiftTime=shiftDelayMs(activeBuild(),bad)/1000;$('split').textContent=bad?(rpm<5900?'Túl korai váltás':'Késői váltás'):'Pontos váltás!';gear++;rpm=Math.max(2400,rpm*(bad?.43:.61));meter()}};function hold(el,on,off){el.addEventListener('pointerdown',e=>{e.preventDefault();on()});['pointerup','pointerleave','pointercancel','lostpointercapture'].forEach(ev=>el.addEventListener(ev,e=>{e.preventDefault();off()}))}hold($('gas'),pressGas,()=>gas=false);hold($('brake'),()=>braking=true,()=>braking=false);hold($('nitro'),()=>{if(running&&activeBuild().nitroLevel>0&&nitroRemaining>0)nitro=true},()=>nitro=false);
+$('distance').addEventListener('change',()=>{freeDistance=$('distance').value;resetRace()});$('startRace').onclick=startRace;
+$('shift').onclick=()=>{
+ if(!running||gear>=5||shiftTime>0)return;
+ const rev=Math.round(rpm);
+ const quality=rev<shiftMin?'korai':rev>shiftMax?'késői':'pontos';
+ const bad=quality!=='pontos';
+ const delay=shiftDelayMs(activeBuild(),bad);
+ shifts.push({gear,rev,quality,delay});
+ shiftTime=delay/1000;
+ $('split').textContent=bad?(quality==='korai'?'Túl korai váltás':'Késői váltás'):'Pontos váltás!';
+ gear++;
+ rpm=Math.max(2400,rpm*(bad?.43:.61));
+ meter()
+};
+function hold(el,on,off){el.addEventListener('pointerdown',e=>{e.preventDefault();on()});['pointerup','pointerleave','pointercancel','lostpointercapture'].forEach(ev=>el.addEventListener(ev,e=>{e.preventDefault();off()}))}hold($('gas'),pressGas,()=>gas=false);hold($('brake'),()=>braking=true,()=>braking=false);hold($('nitro'),()=>{if(running&&activeBuild().nitroLevel>0&&nitroRemaining>0)nitro=true},()=>nitro=false);
 function releasePedals(){gas=braking=nitro=false}
 window.addEventListener('blur',releasePedals);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)releasePedals()});

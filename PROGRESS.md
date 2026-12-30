@@ -160,3 +160,8 @@ A hét szín mintával és állapotjelzéssel választható. Az arany keret az e
 - Felszerelt nitrónál az eredménylap századmásodpercben jelzi a felhasznált és a megmaradt időt. A célba érés képkockájában a váltással töltött és a futam lezárása utáni idő nem fogyaszt nitrót.
 - Chromium alatt sikeres a tests/landscape.cjs és tests/cups.cjs. Nitró nélküli és teljesen kiürített futam, újratöltés, részleges képkocka, váltás és kifogyás, torna és három fekvő méret ellenőrizve. Az eredménylapot 568×320 képen is ellenőriztem.
 - Következő lépés a pontos és elhibázott váltások összesítése az eredménylapon.
+
+## Váltások a futam eredménylapján
+- A pontos, korai és késői váltások darabszáma alatt lenyitható a fokozat, a fordulatszám és a váltási idő. A játék a kijelzett egész fordulatszám alapján értékel. Váltás közben a második érintést figyelmen kívül hagyja. Az adatok futamonként nullázódnak.
+- Chromium alatt sikeres a tests/cups.cjs és tests/landscape.cjs. Ellenőrizve 5899, 5900, 6800 és 6801 RPM, dupla váltás, ötödik fokozat, új futam, váltás nélküli eredmény, érintéses lenyitás, nitró, tornák és három fekvő méret.
+- Következő lépés a váltási tartományba érkezés jól látható jelzése a váltógombon.
