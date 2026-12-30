@@ -5,7 +5,25 @@ try{
 let p=await b.newPage({serviceWorkers:'block'}),errors=[];
 await p.route('**/*',r=>!r.request().url().startsWith('http://127.')?r.abort():r.fulfill({path:'.'+new URL(r.request().url()).pathname}));p.setDefaultTimeout(5000)
 p.on('pageerror',e=>{errors.push(e);console.log(e.message)});
-await p.route('**/index.html',r=>r.fulfill({contentType:'text/html',body:fs.readFileSync('index.html','utf8').replace('render();resetRace();\nif(',`window.api={drawBody,finishFrame,render,tie(){
+await p.route('**/index.html',r=>r.fulfill({contentType:'text/html',body:fs.readFileSync('index.html','utf8').replace('render();resetRace();\nif(',`window.api={shiftDelays(){
+ const b=activeBuild(),saved=b.gearbox,results=[]
+ for(const level of [0,1,2]){
+  b.gearbox=level
+  for(const rev of [5899,5900,6800,6801]){
+   running=true;gear=1;rpm=rev;$('shift').click()
+   const delay=shiftTime
+   results.push(delay*1000)
+   for(const frames of [25,60,120]){
+    shiftTime=delay
+    let powered=0
+    for(let i=0;i<frames;i++)powered+=poweredSeconds(1/frames)
+    if(Math.abs(powered-(1-delay))>1e-9)throw Error('Frame-dependent shift delay')
+   }
+  }
+ }
+ b.gearbox=saved;resetRace()
+ return results
+},drawBody,finishFrame,render,tie(){
  resetRace();elapsed=10;
  const result=finishFrame(track,track-1,track+1,track-2,track+2)
  dist=result.distance;aiDist=result.rivalDistance
@@ -28,6 +46,7 @@ if(`)}))
 await p.setViewportSize({width:844,height:390})
 await p.goto('http://127.0.0.1:8765/index.html')
 const click=s=>p.click(s),mode=i=>click('#modes button:nth-child('+(i+1)+')'),run=win=>p.evaluate(w=>api.run(w),win)
+assert.deepEqual(await p.evaluate(()=>api.shiftDelays()),[350,80,80,350,350,60,60,350,350,40,40,350])
 assert.equal(await p.innerText('#partCount'),'Gyári')
 await click('#installed summary')
 await click('#openShop');await click('#ecu + div button:nth-child(2)');await click('#categories button:nth-child(2)');await click('#turbo + div button:nth-child(2)');console.log(await p.innerText('#cart'))

@@ -212,6 +212,8 @@ button,select{touch-action:manipulation;min-height:44px}
  #powerSummary .order button{font-size:clamp(10px,1.7vw,14px);padding:3px;min-height:38px}
  #noteTune{font-size:12px;padding:2px}
  #cart{max-height:clamp(76px,calc(100dvh - 196px - env(safe-area-inset-bottom)),38dvh);overflow:auto;scroll-padding-top:26px}
+ #tunePower .driveChange{font-size:12px;color:#ffda80}
+ #powerSummary:has(.driveChange) #cart{max-height:clamp(70px,calc(100dvh - 224px - env(safe-area-inset-bottom)),32dvh)}
  #cartTotal{position:sticky;top:-5px;z-index:1}
  #powerShop #categories button{min-width:95px}
 }
@@ -1195,6 +1197,31 @@ function quote(group){
  }
  return {price:Object.values(charges).reduce((sum,n)=>sum+n,0),charges,changed,next,paid,paints:[...paints]};
 }
+// Grip is the continuous acceleration factor, excluding the short launch bonus.
+function gripFactor(b){
+ const tire=b.tires||0;
+ return (1+tire*.12)*[.86,.93,1.02,1.08][tire]*(1+(b.clutch||0)*.025)
+}
+function shiftDelayMs(b,bad=false){
+ return bad?350:[80,60,40][b.gearbox||0]
+}
+function poweredSeconds(dt){
+ const interrupted=Math.min(dt,shiftTime);
+ shiftTime-=interrupted;
+ return dt-interrupted
+}
+function drivePreview(power,b,draft){
+ const grip=car=>Math.round(gripFactor(car)/gripFactor({})*100);
+ const metrics=[['Tapadás',grip,'%'],['Pontos váltás',shiftDelayMs,' ms']];
+ for(const [label,measure,unit] of metrics){
+  const current=measure(b),planned=measure(draft);
+  if(current===planned)continue;
+  const line=document.createElement('span');
+  line.className='driveChange';
+  line.textContent=label+' '+current+' → '+planned+unit;
+  power.append(line)
+ }
+}
 function previewParts(group){
  const {price,charges,changed,next}=quote(group),left=state.money-price;
  const owned=carOwned(activeModel().id),apply=$('apply'+group);
@@ -1222,7 +1249,8 @@ function previewParts(group){
    planned.textContent='→ '+after+' LE / '+nextTorque+' Nm';
    const delta=document.createElement('small');
    delta.textContent=diff(after-before)+' LE • '+diff(nextTorque-torque)+' Nm';
-   power.append(planned,delta)
+   if(after!==before||nextTorque!==torque)power.append(planned,delta);
+   drivePreview(power,b,draft)
   }
  }else{
   const draft={...b,...next};
@@ -1591,7 +1619,7 @@ function settleFinish({won,tied}){
 }
 function loop(now){if(!running)return;
 const previousSpeed=speed,previousAISpeed=aiSpeed;
-let dt=Math.max(0,Math.min(.04,(now-last)/1000));last=now;elapsed+=dt;const power=Math.max(.65,hp()/160),grip=1+activeBuild().tires*.12;const traction=(activeBuild().tires===0?0.86:activeBuild().tires===1?0.93:activeBuild().tires===2?1.02:1.08)*(1+(activeBuild().clutch||0)*.025);const launch=elapsed<1.2?launchFactor+(activeBuild().clutch||0)*.035:1;let boost=nitro&&nitroRemaining>0&&activeBuild().nitroLevel>0?1+[0,.22,.38,.55][activeBuild().nitroLevel]:1;if(boost>1)nitroRemaining=Math.max(0,nitroRemaining-dt);let accel=gas&&gear>0?(7.5+gear*1.1)*power*grip*traction*launch*boost*Math.max(.22,1-Math.max(0,rpm-6800)/1700):0;shiftTime=Math.max(0,shiftTime-dt);if(!shiftTime)speed+=accel*dt;if(!gas)speed-=speed*.22*dt;if(braking)speed-=42*dt;const max=[0,78,132,188,238,285][gear]||285;speed=Math.max(0,Math.min(max,speed));let target=gear===0?900:900+speed*[0,3.25,2.15,1.58,1.22,.98][gear]*25;rpm+=(target-rpm)*Math.min(1,dt*5);rpm=Math.min(7800,rpm);meter();const prev=dist,prevAI=aiDist;dist+=speed/3.6*dt;const aiTarget= Math.min(245, 112*aiPower*(1+activeBuild().ecu*.035+activeBuild().turbo*.055));aiSpeed+=(aiTarget-aiSpeed)*Math.min(1,dt*1.7);aiDist+=aiSpeed/3.6*dt;
+let dt=Math.max(0,Math.min(.04,(now-last)/1000));last=now;elapsed+=dt;const power=Math.max(.65,hp()/160),grip=gripFactor(activeBuild());const launch=elapsed<1.2?launchFactor+(activeBuild().clutch||0)*.035:1;let boost=nitro&&nitroRemaining>0&&activeBuild().nitroLevel>0?1+[0,.22,.38,.55][activeBuild().nitroLevel]:1;if(boost>1)nitroRemaining=Math.max(0,nitroRemaining-dt);let accel=gas&&gear>0?(7.5+gear*1.1)*power*grip*launch*boost*Math.max(.22,1-Math.max(0,rpm-6800)/1700):0;speed+=accel*poweredSeconds(dt);if(!gas)speed-=speed*.22*dt;if(braking)speed-=42*dt;const max=[0,78,132,188,238,285][gear]||285;speed=Math.max(0,Math.min(max,speed));let target=gear===0?900:900+speed*[0,3.25,2.15,1.58,1.22,.98][gear]*25;rpm+=(target-rpm)*Math.min(1,dt*5);rpm=Math.min(7800,rpm);meter();const prev=dist,prevAI=aiDist;dist+=speed/3.6*dt;const aiTarget= Math.min(245, 112*aiPower*(1+activeBuild().ecu*.035+activeBuild().turbo*.055));aiSpeed+=(aiTarget-aiSpeed)*Math.min(1,dt*1.7);aiDist+=aiSpeed/3.6*dt;
 const crossed=dist>=track||aiDist>=track;
 if(crossed){
  const finish=finishFrame(track,prev,dist,prevAI,aiDist);
@@ -1605,7 +1633,7 @@ if(crossed){
  settleFinish(finish)
 }else recordSplits(prev,dt);
 $('speed').textContent=Math.round(speed)+' km/h';$('rpm').textContent=Math.round(rpm);$('nitroLeft').textContent=nitroRemaining.toFixed(1)+' s';$('nitro').disabled=activeBuild().nitroLevel===0||nitroRemaining<=0;$('elapsed').textContent=elapsed.toFixed(2)+' s';$('raceProgress').style.width=(dist/track*100)+'%';drawTrack();if(running)raf=requestAnimationFrame(loop)}
-$('distance').addEventListener('change',()=>{freeDistance=$('distance').value;resetRace()});$('startRace').onclick=startRace;$('shift').onclick=()=>{if(!running)return;if(gear<5){const bad=rpm<5900||rpm>6800;shiftTime=bad?.35:.08;$('split').textContent=bad?(rpm<5900?'Túl korai váltás':'Késői váltás'):'Pontos váltás!';gear++;rpm=Math.max(2400,rpm*(bad?.43:.61));meter()}};function hold(el,on,off){el.addEventListener('pointerdown',e=>{e.preventDefault();on()});['pointerup','pointerleave','pointercancel','lostpointercapture'].forEach(ev=>el.addEventListener(ev,e=>{e.preventDefault();off()}))}hold($('gas'),pressGas,()=>gas=false);hold($('brake'),()=>braking=true,()=>braking=false);hold($('nitro'),()=>{if(running&&activeBuild().nitroLevel>0&&nitroRemaining>0)nitro=true},()=>nitro=false);
+$('distance').addEventListener('change',()=>{freeDistance=$('distance').value;resetRace()});$('startRace').onclick=startRace;$('shift').onclick=()=>{if(!running)return;if(gear<5){const bad=rpm<5900||rpm>6800;shiftTime=shiftDelayMs(activeBuild(),bad)/1000;$('split').textContent=bad?(rpm<5900?'Túl korai váltás':'Késői váltás'):'Pontos váltás!';gear++;rpm=Math.max(2400,rpm*(bad?.43:.61));meter()}};function hold(el,on,off){el.addEventListener('pointerdown',e=>{e.preventDefault();on()});['pointerup','pointerleave','pointercancel','lostpointercapture'].forEach(ev=>el.addEventListener(ev,e=>{e.preventDefault();off()}))}hold($('gas'),pressGas,()=>gas=false);hold($('brake'),()=>braking=true,()=>braking=false);hold($('nitro'),()=>{if(running&&activeBuild().nitroLevel>0&&nitroRemaining>0)nitro=true},()=>nitro=false);
 function releasePedals(){gas=braking=nitro=false}
 window.addEventListener('blur',releasePedals);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)releasePedals()});

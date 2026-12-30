@@ -135,3 +135,8 @@ A hét szín mintával és állapotjelzéssel választható. Az arany keret az e
 - A motoralkatrészek mellett görgetéskor látható marad a teljesítmény, a nyomaték, a kosár és a vásárlás. A tervezett változás külön sorban jelenik meg LE és Nm egységben. A hosszú tétellista külön görgethető.
 - A tests/landscape.cjs Chromium érintésemulációval 568×320, 667×375 és 844×390 méreten sikeres. Kategóriaváltás, két tétel, összeg, törlés, visszavonás, külső tuning és verseny ellenőrizve. A tests/cups.cjs is sikeres. Az 568×320-as elrendezést képen ellenőriztem, fizikai iPhone-on nem.
 - Következő lépés a tapadást és váltási időt módosító alkatrészek hatásának megjelenítése.
+
+## Hajtás előnézete és váltási idő
+- A kosár a gumi és kuplung folyamatos tapadási szorzóját a gyárihoz viszonyítva jelzi, a rövid rajtbónusz nélkül. A pontos váltás gyári, rövid és versenyváltóval 80, 60 és 40 ms. Hibás váltásnál maradt 350 ms. A váltás végén csak a képkocka fennmaradó idejében gyorsul az autó, így a korábbi időeredmények kissé eltérhetnek.
+- Chromium alatt a tests/cups.cjs és tests/landscape.cjs sikeres. Három váltó, négy fordulatszám-határérték, 25/60/120 képkocka másodpercenként, három fekvő méret, kosár, visszavonás, vásárlás és torna. Az 568×320-as nézetet képen is ellenőriztem.
+- Következő lépés a kuplung külön rajtbónuszának megjelenítése.
