@@ -265,3 +265,8 @@ A hét szín mintával és állapotjelzéssel választható. Az arany keret az e
 - Az előző mért rajt fordulatszáma, az előjeles eltérés és a két rajt tartománya is megjelenik azonos autón és távon. Hiányzó vagy hibás fordulatnál az időadatok továbbra is összevethetők.
 - Chromium cups és landscape sikeres. Pozitív, negatív és nulla eltérés, határértékek, érvénytelen adatok, régi mentés, autó- és távváltás, három fekvő méret ellenőrizve.
 - Következő lépés az előző rajt adatainak megjelenítése a távválasztásnál. Pages továbbra is main. Valódi iPhone-os próba még szükséges.
+
+## Rajtelőzmény a távválasztásnál
+- A kiválasztott autó és táv utolsó mért 60 lábas ideje mellett megjelenik a rendelkezésre álló reakcióidő és a rajtfordulat színnel és szöveggel jelölt tartománya. A kártya rajtkor eltűnik.
+- Chromium cups és landscape sikeres. Újratöltés, távváltás, előzmény nélküli táv, rajtgomb és rekordfelirat 568×320 méreten is ellenőrizve.
+- Következő lépés a rajtelőzmény és a saját rekord közti különbség kijelzése. Pages továbbra is main, valódi iPhone-os teszt még szükséges.
