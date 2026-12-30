@@ -20,12 +20,14 @@ await click('#applyTune');assert.equal(await p.evaluate(()=>api.state.money),800
 await p.reload();assert.equal(await p.evaluate(()=>api.activeBuild().turbo),1)
 assert.deepEqual(await p.evaluate(()=>[250,320,null,185].map(api.record)),[250,250,250,185])
 await click('[data-tab=race]')
+const badge=p.locator('#slip .track-record')
 const records=()=>p.locator('#trackRecords dd').allTextContents()
 const expected=Array(4).fill('—')
 assert.deepStrictEqual(await records(),expected)
 for(let d of [201.168,402.336,804.672,1609.344]){
  await p.selectOption('#distance',String(d));const [meters,status]=await run(true)
  assert.equal(meters,d)
+ assert.match(await badge.innerText(),/^Első győztes idő/)
  assert(status.startsWith('GYŐZELEM'),status)
  expected[await p.locator('#distance').evaluate(el=>el.selectedIndex)]=status.split(' • ')[1].replace(' mp',' s')
  assert.deepStrictEqual(await records(),expected)
@@ -34,15 +36,23 @@ for(let d of [201.168,402.336,804.672,1609.344]){
  assert(times.every((t,i)=>t>(times[i-1]||0)))
  assert.equal(rows.length,1+[201.168,402.336,804.672].filter(m=>m<d).length)
 }
-await mode(1);console.log(await run(true));await p.reload();await click('[data-tab=race]');await mode(1)
+await mode(1);console.log(await run(true));assert.equal(await badge.count(),0);await p.reload();await click('[data-tab=race]');await mode(1)
 assert.equal(await p.evaluate(()=>api.state.cupRounds[1]),1)
 assert.deepStrictEqual(await records(),expected)
-console.log(await run(false));assert.equal(await p.locator("#slip div").count(),0);assert.equal(await p.evaluate(()=>api.state.cupRounds[1]),0)
+console.log(await run(false));assert.equal(await badge.count(),0);assert.equal(await p.locator("#slip div").count(),0);assert.equal(await p.evaluate(()=>api.state.cupRounds[1]),0)
 assert.deepStrictEqual(await records(),expected)
 await p.evaluate(()=>{api.activeBuild().engineSwap=4;api.activeBuild().tires=3})
 for(let i of [1,2,3]){
  await mode(i)
- for(let j=0;j<(i===3?4:3);j++)console.log(await run(true))
+ for(let j=0;j<(i===3?4:3);j++){
+  console.log(await run(true))
+  if(i===1&&j===0){
+   const gain=parseFloat(expected[0])-parseFloat((await records())[0])
+   assert(gain>0)
+   assert.equal(await badge.innerText(),'Új egyéni rekord! • '+gain.toFixed(2)+' s javulás')
+  }
+  if(i===1&&j===1)assert.equal(await badge.count(),0)
+ }
  assert(!await p.isVisible('#gas'));assert(await p.isVisible('#slip'))
  assert.equal(await p.evaluate(i=>api.state.trophies[i],i),1)
 }

@@ -29,3 +29,6 @@ A befejezett futamok legjobb mért reakciója ezredmásodpercben mentődik, a ga
 
 ## Győztes időrekordok
 A garázs a meglévő bestTimes adataiból megjeleníti mind a négy táv legjobb győztes idejét. A mentési szabály változatlan. A tests/cups.cjs ellenőrizte az üres és kitöltött táblát, az újratöltést, vereséget és a kupákat. A győzelmekhez csak a tesztben csökkent az ellenfél ereje. A tests/landscape.cjs három mobilméretben sikeres. Következő lépés az új rekord jelzése a futam eredménylapján.
+
+## Rekordjelzés az eredménylapon
+Az első győztes idő külön jelzést kap. A további győzelmeknél az eredménylap századmásodpercre mutatja a javulást. Azonos időnél és vereségnél nincs rekordjelzés. A bestTimes formátuma változatlan. A tests/cups.cjs és tests/landscape.cjs sikeres volt Chromium alatt, beleértve a négy távot, három kupát, újratöltést és érintésvezérlést. Következő lépés az adott táv rekordjának kijelzése a rajt előtt.
