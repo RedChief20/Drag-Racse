@@ -48,6 +48,17 @@ await p.route('**/index.html',r=>r.fulfill({contentType:'text/html',body:fs.read
  if($('launchReport'))throw Error('Stale launch')
  resetRace()
  return rows
+},historyPreview(){
+ const {lastStarts,sixtyByCar,bestReactionMs}=state;
+ const distance=201.168,key=startKey(distance),id=activeModel().id;
+ state.lastStarts={[key]:{ms:2200,reaction:350}};
+ const rows=[];
+ for(const [ms,rt] of [[2100,345],[2200,350],[null,null],[2300,355]]){
+  state.sixtyByCar={[id]:ms};state.bestReactionMs=rt;
+  showStartHistory(distance);rows.push($('startHistory').textContent)
+ }
+ Object.assign(state,{lastStarts,sixtyByCar,bestReactionMs});
+ resetRace();return rows
 },launchComparison,previousStarts(){
  const id=state.activeCarId,saved=state.lastStarts;
  state.lastStarts={};
@@ -235,6 +246,12 @@ assert.deepEqual(await p.evaluate(()=>[
  api.tankAtFinish(2,2,0,.02)
 ]),[2.985,3,2.985,0,2])
 assert.equal(await p.textContent('#sixtyBest'),'—')
+const previews=await p.evaluate(()=>api.historyPreview())
+assert.match(previews[0],/60 ft rekordtól \+0.100 s/)
+assert(previews[0].includes('Reakció • 0.350 s (+0.005 s)'))
+assert(previews[1].includes('Az autó 60 ft rekordja')&&previews[1].includes('(rekord)'))
+assert.equal(previews[2],'Előző rajt • 60 ft 2.200 s\nReakció • 0.350 s')
+assert.equal(previews[3],previews[2])
 assert.deepEqual(await p.evaluate(()=>api.previousStarts()),[
  '','','','','Előző 60 ft • 2.200 s\n0.100 s lemaradás\nReakció • 0.050 s javulás',
  'Előző 60 ft • 2.300 s\n0.050 s javulás\nElőző rajt • 3100 RPM\nEltérés • +100 RPM\nalacsony → ideális\nReakció • azonos idő',

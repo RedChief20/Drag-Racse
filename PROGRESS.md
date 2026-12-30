@@ -270,3 +270,8 @@ A hét szín mintával és állapotjelzéssel választható. Az arany keret az e
 - A kiválasztott autó és táv utolsó mért 60 lábas ideje mellett megjelenik a rendelkezésre álló reakcióidő és a rajtfordulat színnel és szöveggel jelölt tartománya. A kártya rajtkor eltűnik.
 - Chromium cups és landscape sikeres. Újratöltés, távváltás, előzmény nélküli táv, rajtgomb és rekordfelirat 568×320 méreten is ellenőrizve.
 - Következő lépés a rajtelőzmény és a saját rekord közti különbség kijelzése. Pages továbbra is main, valódi iPhone-os teszt még szükséges.
+
+## Rajtelőzmény és rekordok
+- A távválasztáskor látható az előző rajt eltérése az autó 60 lábas rekordjától és a játékos legjobb reakcióidejétől. Azonos időnél rekordjelzés, hiányos vagy ellentmondásos adatoknál csak a mért idő jelenik meg.
+- Chromium cups és landscape sikeres. Rekord, lemaradás, hiányos adatok, távváltás, újratöltés, három fekvő méret és a kártya pályán belüli elhelyezése 568×320-on ellenőrizve.
+- Következő lépés a rajtelőzmény összecsukhatóvá tétele, hogy a pálya teljesen látszódjon. Pages továbbra is main. Valódi iPhone-os teszt még szükséges.

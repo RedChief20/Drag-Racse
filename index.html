@@ -1689,6 +1689,10 @@ function launchComparison(before,now){
 function startKey(distance){
  return activeModel().id+'@'+Number(distance)
 }
+function historyGap(ms,best){
+ if(best===null||ms<best)return '';
+ return ms===best?'rekord':'+'+reactionTime(ms-best)
+}
 function showStartHistory(distance){
  const card=$('startHistory');
  const last=state.lastStarts?.[startKey(distance)];
@@ -1697,12 +1701,17 @@ function showStartHistory(distance){
  delete card.dataset.zone;
  if(!Number.isSafeInteger(last?.ms)||last.ms<=0)return;
  const lines=['Előző rajt • 60 ft '+reactionTime(last.ms)];
+ const gap=historyGap(last.ms,bestSixty());
+ if(gap)lines.push(gap==='rekord'?'Az autó 60 ft rekordja':'60 ft rekordtól '+gap);
  if(validLaunchRev(last.rpm)){
   const zone=launchQuality(last.rpm);
   card.dataset.zone=zone;
   lines.push(last.rpm+' RPM • '+({low:'alacsony',ready:'ideális',late:'magas'})[zone])
  }
- if(Number.isSafeInteger(last.reaction)&&last.reaction>=0)lines.push('Reakció • '+reactionTime(last.reaction));
+ if(Number.isSafeInteger(last.reaction)&&last.reaction>=0){
+  const delta=historyGap(last.reaction,bestReaction());
+  lines.push('Reakció • '+reactionTime(last.reaction)+(delta?' ('+delta+')':''))
+ }
  card.textContent=lines.join('\n');
  card.hidden=false
 }

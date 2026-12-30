@@ -177,7 +177,7 @@ await p.selectOption('#distance',selected)
 assert(await historyCard.isVisible())
 assert(await historyCard.evaluate(e=>{
  const r=e.getBoundingClientRect()
- return r.top>=document.querySelector('#targetTime').getBoundingClientRect().bottom&&r.bottom<=innerHeight&&e.scrollWidth<=e.clientWidth&&document.querySelector('#startRace').getBoundingClientRect().bottom<=innerHeight
+ return r.top>=document.querySelector('#targetTime').getBoundingClientRect().bottom&&r.bottom<=e.parentElement.getBoundingClientRect().bottom&&r.bottom<=innerHeight&&e.scrollWidth<=e.clientWidth&&document.querySelector('#startRace').getBoundingClientRect().bottom<=innerHeight
 }))
 await p.tap('#startRace')
 assert(!await historyCard.isVisible())
