@@ -130,7 +130,12 @@ button,select{touch-action:manipulation;min-height:44px}
 #trophyShelf button{display:grid;grid-template-columns:1fr auto;align-items:center;gap:2px;min-height:48px;padding:6px 8px;border:1px solid #47615e;background:#142629;color:#f3f7f6;font:bold 12px monospace;text-align:left}
 #trophyShelf button:active{background:#176e68}
 #trophyShelf small{grid-column:1/-1;color:#76e7d6;font-size:11px}
-#trophyShelf b{color:#ffda80}
+#trophyShelf b,#trophyShelf .prize{color:#ffda80}
+#trophyShelf .leg{color:#d2dfdf}
+#trophyShelf .stages{display:flex;gap:3px;grid-column:1/-1;margin:3px 0}
+#trophyShelf .stages i{flex:1;height:5px;background:#46575a}
+#trophyShelf .stages .done{background:#76e7d6}
+#trophyShelf .stages .next{background:#ffda80}
 </style></head>
 <body>
 <div id="rotate" role="status"><b>DRAG RACSE</b><i></i><strong>Fordítsd oldalra a telefonod!</strong><p>A játék fekvő nézetben indul.</p></div>
@@ -958,7 +963,10 @@ const cups=[
 ];
 state.cupRounds??={};state.trophies??={};
 let mode=0,freeDistance=$('distance').value;
-function round(){return state.cupRounds[mode]||0}
+function round(i=mode){
+ const n=state.cupRounds[i];
+ return i&&Number.isInteger(n)&&n>=0&&n<cups[i].legs.length?n:0
+}
 function selectMode(i){
  if(!mode)freeDistance=$('distance').value;
  mode=i;
@@ -970,13 +978,28 @@ function renderTrophies(){
  let total=0;
  cups.forEach((cup,i)=>{
   if(!i)return;
-  const count=state.trophies[i]||0,completed=state.cupRounds[i]||0;
+  const count=state.trophies[i]||0,completed=round(i);
   total+=count;
   const button=document.createElement('button');
   const tally=document.createElement('b'),action=document.createElement('small');
   tally.textContent='🏆 '+count;
   action.textContent=completed?'Folytatás • '+(completed+1)+'/'+cup.legs.length+'. futam ›':'Indítás • '+cup.legs.length+' futam ›';
-  button.append(cup.name,tally,action);
+  const prize=document.createElement('small'),leg=document.createElement('small');
+  prize.className='prize';
+  prize.textContent='Fődíj • '+fmt(cup.bonus);
+  leg.className='leg';
+  const final=completed===cup.legs.length-1;
+  const distance=$('distance').options[cup.legs[completed]].textContent.split(' •')[0];
+  leg.textContent=(final?'Döntő':'Következő')+' • '+distance;
+  const stages=document.createElement('span');
+  stages.className='stages';
+  stages.setAttribute('aria-hidden','true');
+  cup.legs.forEach((_,index)=>{
+   const step=document.createElement('i');
+   step.className=index<completed?'done':index===completed?'next':'';
+   stages.append(step)
+  });
+  button.append(cup.name,tally,prize,leg,stages,action);
   button.disabled=!carOwned(activeModel().id);
   button.onclick=()=>{
    selectMode(i);

@@ -78,6 +78,18 @@ for(let d of [201.168,402.336,804.672,1609.344]){
 await mode(1);console.log(await run(true));assert.equal(await badge.count(),0);await p.reload();await click('[data-tab=race]');await mode(1)
 await checkTie()
 await p.reload()
+const routes=[['1/8','1/8','1/4'],['1/4','1/2','1/2'],['1/8','1/4','1/2','1']]
+async function checkShelf(i,completed){
+ const card=p.locator('#trophyShelf button').nth(i-1)
+ const route=routes[i-1]
+ const label=completed===route.length-1?'Döntő':'Következő'
+ assert.equal(await card.locator('.leg').textContent(),label+' • '+route[completed]+' mérföld')
+ assert.equal((await card.locator('.prize').textContent()).replace(/[^0-9]/g,''),String([1200,2400,4500][i-1]))
+ assert.equal(await card.locator('.done').count(),completed)
+ assert.equal(await card.locator('.next').count(),1)
+ assert.equal(await card.locator('.stages i').count(),route.length)
+}
+await checkShelf(1,1)
 assert.match(await p.innerText('#trophyShelf button:first-child'),/Folytatás • 2\/3/)
 await click('#trophyShelf button:first-child')
 assert(await p.isVisible('#startRace'))
@@ -87,11 +99,14 @@ assert.equal(await target.innerText(),'1/8 mérföld • Rekord '+expected[0])
 assert.deepStrictEqual(await records(),expected)
 console.log(await run(false));assert.match(await p.innerText('#slip small'),/^Hátrány • /);assert.equal(await badge.count(),0);assert.equal(await p.locator("#slip div").count(),0);assert.equal(await p.evaluate(()=>api.state.cupRounds[1]),0)
 assert.deepStrictEqual(await records(),expected)
+await checkShelf(1,0)
 await p.evaluate(()=>{api.activeBuild().engineSwap=4;api.activeBuild().tires=3})
 for(let i of [1,2,3]){
  await mode(i)
  for(let j=0;j<(i===3?4:3);j++){
+  await checkShelf(i,j)
   console.log(await run(true))
+  await checkShelf(i,(j+1)%routes[i-1].length)
   if(i===1&&j===0){
    const gain=parseFloat(expected[0])-parseFloat((await records())[0])
    assert(gain>0)

@@ -47,3 +47,6 @@ Azonos áthaladási időnél a futam beleszámít a versenyszámba, kredit és g
 
 ## Garázs és trófeák
 A profil a mentett trófeákat összesítve és tornánként mutatja. Egy érintéssel megnyitható a rajtképernyő az elért fordulónál. Új karakter megerősítésekor a kezdőautó, tuning, rekordok és kupák adatszerkezete is létrejön. A tests/cups.cjs és tests/landscape.cjs Chromium alatt sikeres. Három kupagyőzelmet, újratöltést, folytatást, a törlés elutasítását és jóváhagyását külön tesztmentéssel ellenőriztük. Következő lépés a kupák fődíjának és következő távjának megjelenítése a trófeák mellett.
+
+## Kupák a garázsban
+A kártyákon látható a fődíj, a következő táv és a döntő. A sáv türkizzel mutatja a teljesített fordulókat, arannyal az aktuálisat. Érvénytelen fordulószámnál a garázs és a rajt az első futamot mutatja. A mentés formátuma változatlan. A tests/cups.cjs és tests/landscape.cjs sikeres Chromium alatt. Ellenőriztük mindhárom kupa minden fordulóját, az újratöltést, kiesést, kupagyőzelmet, három képernyőméretet és az érintéses indítást. Következő lépés a kupagyőzelemkor kapott futamdíj és fődíj összesítése az eredménylapon.
