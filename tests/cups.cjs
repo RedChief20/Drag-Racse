@@ -5,7 +5,12 @@ try{
 let p=await b.newPage({serviceWorkers:'block'}),errors=[];
 await p.route('**/*',r=>!r.request().url().startsWith('http://127.')?r.abort():r.fulfill({path:'.'+new URL(r.request().url()).pathname}));p.setDefaultTimeout(5000)
 p.on('pageerror',e=>{errors.push(e);console.log(e.message)});
-await p.route('**/index.html',r=>r.fulfill({contentType:'text/html',body:fs.readFileSync('index.html','utf8').replace('render();resetRace();\nif(',`window.api={finishFrame,state,activeBuild,checkControls(){
+await p.route('**/index.html',r=>r.fulfill({contentType:'text/html',body:fs.readFileSync('index.html','utf8').replace('render();resetRace();\nif(',`window.api={finishFrame,tie(){
+ resetRace();elapsed=10;
+ const result=finishFrame(track,track-1,track+1,track-2,track+2)
+ dist=result.distance;aiDist=result.rivalDistance
+ settleFinish(result)
+},state,activeBuild,checkControls(){
  startRace();clearTimeout(timer);cancelAnimationFrame(frame);staging=false;running=true;
  const key=(code,repeat=false)=>window.dispatchEvent(new KeyboardEvent('keydown',{code,repeat,cancelable:true}));
  key('ArrowUp');key('ArrowUp',true);key('Space');key('ArrowDown');nitro=true;
@@ -32,9 +37,24 @@ const target=p.locator('#targetTime')
 const badge=p.locator('#slip .track-record')
 assert.deepStrictEqual(await p.evaluate(()=>api.checkControls()),[[2,true,true,true],[2,false,false,false]])
 const finish=(...args)=>p.evaluate(args=>api.finishFrame(100,...args),args)
-assert.deepStrictEqual(await finish(99,103,99,101),{won:true,fraction:.25,distance:100,rivalDistance:99.5})
-assert.deepStrictEqual(await finish(99,101,99,103),{won:false,fraction:.25,distance:99.5,rivalDistance:100})
-assert.deepStrictEqual(await finish(0,0,99,100),{won:false,fraction:1,distance:0,rivalDistance:100})
+assert.deepStrictEqual(await finish(99,103,99,101),{won:true,tied:false,fraction:.25,distance:100,rivalDistance:99.5})
+assert.deepStrictEqual(await finish(99,101,99,103),{won:false,tied:false,fraction:.25,distance:99.5,rivalDistance:100})
+assert.deepStrictEqual(await finish(0,0,99,100),{won:false,tied:false,fraction:1,distance:0,rivalDistance:100})
+assert.deepStrictEqual(await finish(99,101,98,102),{won:false,tied:true,fraction:.5,distance:100,rivalDistance:100})
+assert.equal((await finish(99,101,98,102.000001)).tied,false)
+async function checkTie(){
+ const stats=()=>p.evaluate(()=>{const {wins,money,races,trophies,cupRounds,bestTimes}=api.state;return {wins,money,races,trophies,cupRounds,bestTimes}})
+ const before=await stats()
+ await p.evaluate(()=>api.tie())
+ assert.deepStrictEqual(await stats(),{...before,races:before.races+1})
+ assert.match(await p.innerText('#raceStatus'),/^HOLTVERSENY/)
+ assert.equal(await p.innerText('#startRace'),'ÚJRAFUTÁS')
+ assert.equal(await p.innerText('#slip small'),'Holtverseny • 0.00 m')
+ const rep=before.wins*100+(before.races+1)*20
+ assert.equal(await p.textContent('#careerLevel'),String(1+Math.floor(rep/500)))
+ assert((await p.textContent('#careerGoal')).startsWith('Még '+(500-rep%500)+' '))
+}
+await checkTie()
 const records=()=>p.locator('#trackRecords dd').allTextContents()
 const expected=Array(4).fill('—')
 assert.deepStrictEqual(await records(),expected)
@@ -56,6 +76,8 @@ for(let d of [201.168,402.336,804.672,1609.344]){
  assert.equal(rows.length,1+[201.168,402.336,804.672].filter(m=>m<d).length)
 }
 await mode(1);console.log(await run(true));assert.equal(await badge.count(),0);await p.reload();await click('[data-tab=race]');await mode(1)
+await checkTie()
+await p.reload();await click('[data-tab=race]');await mode(1)
 assert.equal(await p.evaluate(()=>api.state.cupRounds[1]),1)
 assert.equal(await target.innerText(),'1/8 mérföld • Rekord '+expected[0])
 assert.deepStrictEqual(await records(),expected)

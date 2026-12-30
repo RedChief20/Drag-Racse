@@ -41,3 +41,6 @@ Lassabb győzelemnél az eredménylap századmásodpercben mutatja a rekordtól 
 
 ## Célfotó és befutási különbség
 Az első célba érés pillanatára interpoláljuk a futamidőt, a sebességet és mindkét autó helyét. Az eredménylap ezredmásodpercet, tized km/h-t és méterben mért különbséget mutat. A mentett rekordok továbbra is századmásodpercesek. Chromium alatt a tests/cups.cjs és tests/landscape.cjs sikeres, azonos képkockán belüli mindkét befutási sorrenddel, álló játékossal, négy távval, három tornával és mobilos kezeléssel. Következő lépés a pontos holtverseny önálló kezelése, mert az eddigi szabály ilyenkor az ellenfélnek adja a győzelmet.
+
+## Holtverseny és karriercél
+Azonos áthaladási időnél a futam beleszámít a versenyszámba, kredit és győzelem nélkül. A kupaforduló megmarad, újra lehet futni. A garázs a következő szinthez hiányzó hírnévpontokat mutatja. A tests/cups.cjs és tests/landscape.cjs Chromium alatt sikeres. Ellenőriztük a valódi és közel azonos befutást, a döntetlen utáni mentést és újratöltést, a karrierszintet, a négy távot, a három tornát és az érintésvezérlést. Következő lépés a kupák trófeáinak összesítése a garázsban.

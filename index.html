@@ -807,7 +807,12 @@ function renderTrackRecords(){
   list.append(label,value)
  }
 }
-function render(){renderTrackRecords();$('reactionBest').textContent=bestReaction()===null?'—':reactionTime(bestReaction());$('money').textContent=fmt(state.money);$('activeName').textContent=activeModel().name;$('carTag').textContent=carOwned(activeModel().id)?(activeModel().id===0?'KEZDŐAUTÓ':'SAJÁT AUTÓ'):'NINCS AUTÓ';$('garageDescription').textContent=activeModel().year+' • '+activeModel().engine+' • '+activeModel().drive+' • '+activeModel().body;$('hpStat').textContent=hp()+' LE';$('nmStat').textContent=tq()+' Nm';$('mileStat').textContent=state.wins;$('wins').textContent=state.wins;$('races').textContent=state.races;if($('rep'))$('rep').textContent=state.wins*100+state.races*20;if($('careerLevel'))$('careerLevel').textContent=1+Math.floor((state.wins*100+state.races*20)/500);if($('careerGoal'))$('careerGoal').textContent='Következő cél: '+Math.max(0,3-state.races)+' verseny a következő mérföldkőig.';$('sellCar').disabled=!carOwned(activeModel().id);$('goRace').disabled=!carOwned(activeModel().id);$('buyCivic').disabled=state.hasCivic||state.money<3500;$('buyCivic').textContent=state.hasCivic?'MÁR A GARÁZSBAN':'MEGVESZEM';const b=activeBuild();$('engineSwap').value=b.engineSwap||0;$('nitroLevel').value=b.nitroLevel||0;$('ecu').value=b.ecu;$('turbo').value=b.turbo;$('gearbox').value=b.gearbox;$('tires').value=b.tires;['intake','exhaust','camshaft','intercooler','fuelSystem','clutch'].forEach(k=>$(k).value=b[k]||0);$('bodykit').value=b.bodykit||0;$('rimStyle').value=b.rimStyle||0;$('spoilerLevel').value=b.spoilerLevel||0;$('hoodStyle').value=b.hoodStyle||0;if($('paint'))$('paint').value=b.paint;$('tunePower').textContent=hp()+' LE • '+tq()+' Nm • '+SWAPS[b.engineSwap||0].name;drawGarage();drawTrack();drawTune();previewParts("Tune");previewParts("Appearance")}
+function render(){renderTrackRecords();$('reactionBest').textContent=bestReaction()===null?'—':reactionTime(bestReaction());$('money').textContent=fmt(state.money);$('activeName').textContent=activeModel().name;$('carTag').textContent=carOwned(activeModel().id)?(activeModel().id===0?'KEZDŐAUTÓ':'SAJÁT AUTÓ'):'NINCS AUTÓ';$('garageDescription').textContent=activeModel().year+' • '+activeModel().engine+' • '+activeModel().drive+' • '+activeModel().body;$('hpStat').textContent=hp()+' LE';$('nmStat').textContent=tq()+' Nm';$('mileStat').textContent=state.wins;$('wins').textContent=state.wins;$('races').textContent=state.races;const reputation=state.wins*100+state.races*20;
+ const level=1+Math.floor(reputation/500);
+ $('rep').textContent=reputation;
+ $('careerLevel').textContent=level;
+ $('careerGoal').textContent='Még '+(level*500-reputation)+' hírnévpont szükséges a következő szinthez.';
+ $('sellCar').disabled=!carOwned(activeModel().id);$('goRace').disabled=!carOwned(activeModel().id);$('buyCivic').disabled=state.hasCivic||state.money<3500;$('buyCivic').textContent=state.hasCivic?'MÁR A GARÁZSBAN':'MEGVESZEM';const b=activeBuild();$('engineSwap').value=b.engineSwap||0;$('nitroLevel').value=b.nitroLevel||0;$('ecu').value=b.ecu;$('turbo').value=b.turbo;$('gearbox').value=b.gearbox;$('tires').value=b.tires;['intake','exhaust','camshaft','intercooler','fuelSystem','clutch'].forEach(k=>$(k).value=b[k]||0);$('bodykit').value=b.bodykit||0;$('rimStyle').value=b.rimStyle||0;$('spoilerLevel').value=b.spoilerLevel||0;$('hoodStyle').value=b.hoodStyle||0;if($('paint'))$('paint').value=b.paint;$('tunePower').textContent=hp()+' LE • '+tq()+' Nm • '+SWAPS[b.engineSwap||0].name;drawGarage();drawTrack();drawTune();previewParts("Tune");previewParts("Appearance")}
 function drawTune(){const c=$('tuneCanvas'),g=c.getContext('2d');g.imageSmoothingEnabled=false;
  g.fillStyle='#202a2d';g.fillRect(0,0,720,230);g.fillStyle='#2e3b3e';for(let y=0;y<170;y+=22)g.fillRect(0,y,720,1);for(let x=0;x<720;x+=40)g.fillRect(x,0,1,170);
  // dyno graph panel
@@ -1002,7 +1007,7 @@ function raceMenu(locked=false,recordMessage=''){
   const margin=document.createElement('small');
   margin.style.display='block';
   const gap=Math.abs(dist-aiDist);
-  margin.textContent=(dist>aiDist?'Előny':'Hátrány')+' • '+(gap>0&&gap<0.01?'< 0.01':gap.toFixed(2))+' m';
+  margin.textContent=gap===0?'Holtverseny • 0.00 m':(dist>aiDist?'Előny':'Hátrány')+' • '+(gap>0&&gap<0.01?'< 0.01':gap.toFixed(2))+' m';
   $('slip').append(margin);
   if(recordMessage){
    const badge=document.createElement('b');
@@ -1083,10 +1088,31 @@ function finishFrame(line,from,to,rivalFrom,rivalTo){
  const rival=rivalTo>=line?(line-rivalFrom)/(rivalTo-rivalFrom):Infinity;
  const fraction=Math.min(player,rival);
  return {
-  won:player<rival, fraction,
+  won:player<rival, tied:player===rival, fraction,
   distance:player===fraction?line:from+(to-from)*fraction,
   rivalDistance:rival===fraction?line:rivalFrom+(rivalTo-rivalFrom)*fraction
  }
+}
+function settleFinish({won,tied}){
+ running=false;
+ finished=true;
+ finishReaction();
+ state.races++;
+ if(tied){
+  $('raceStatus').textContent=mode?'HOLTVERSENY • A forduló újrajátszható':'HOLTVERSENY';
+  $('startRace').textContent='ÚJRAFUTÁS'
+ }else{
+  const reward=won?650+Math.max(0,Math.round((22-elapsed)*22)):180;
+  state.money+=reward;
+  if(won)state.wins++;
+  const result=won?'GYŐZELEM!':'VERESÉG';
+  $('raceStatus').textContent=result+' • '+elapsed.toFixed(2)+' mp • '+(won?'+':'')+fmt(reward)+settleCup(won)
+ }
+ raceMenu(false,won?recordWinningTime():'');
+ $('startRace').disabled=false;
+ releasePedals();
+ $('startRace').scrollIntoView({block:'nearest'});
+ save()
 }
 function loop(now){if(!running)return;
 const previousSpeed=speed,previousAISpeed=aiSpeed;
@@ -1101,8 +1127,8 @@ if(crossed){
  speed=previousSpeed+(speed-previousSpeed)*finish.fraction;
  aiSpeed=previousAISpeed+(aiSpeed-previousAISpeed)*finish.fraction;
  recordSplits(prev,dt);
- const won=finish.won;
- running=false;finished=true;finishReaction();state.races++;const reward=won?650+Math.max(0,Math.round((22-elapsed)*22)):180;state.money+=reward;if(won)state.wins++;const result=won?'GYŐZELEM!':'VERESÉG';$('raceStatus').textContent=result+' • '+elapsed.toFixed(2)+' mp • '+(won?'+':'')+fmt(reward)+settleCup(won);raceMenu(false,won?recordWinningTime():'');$('startRace').disabled=false;gas=false;$('startRace').scrollIntoView({block:'nearest'});save()}else recordSplits(prev,dt);
+ settleFinish(finish)
+}else recordSplits(prev,dt);
 $('speed').textContent=Math.round(speed)+' km/h';$('rpm').textContent=Math.round(rpm);$('nitroLeft').textContent=nitroRemaining.toFixed(1)+' s';$('nitro').disabled=activeBuild().nitroLevel===0||nitroRemaining<=0;$('elapsed').textContent=elapsed.toFixed(2)+' s';$('raceProgress').style.width=(dist/track*100)+'%';drawTrack();if(running)raf=requestAnimationFrame(loop)}
 $('distance').addEventListener('change',()=>{freeDistance=$('distance').value;resetRace()});$('startRace').onclick=startRace;$('shift').onclick=()=>{if(!running)return;if(gear<5){const bad=rpm<5900||rpm>6800;shiftTime=bad?.35:.08;$('split').textContent=bad?(rpm<5900?'Túl korai váltás':'Késői váltás'):'Pontos váltás!';gear++;rpm=Math.max(2400,rpm*(bad?.43:.61));meter()}};function hold(el,on,off){el.addEventListener('pointerdown',e=>{e.preventDefault();on()});['pointerup','pointerleave','pointercancel','lostpointercapture'].forEach(ev=>el.addEventListener(ev,e=>{e.preventDefault();off()}))}hold($('gas'),pressGas,()=>gas=false);hold($('brake'),()=>braking=true,()=>braking=false);hold($('nitro'),()=>{if(running&&activeBuild().nitroLevel>0&&nitroRemaining>0)nitro=true},()=>nitro=false);
 function releasePedals(){gas=braking=nitro=false}
