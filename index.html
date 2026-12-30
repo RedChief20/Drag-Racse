@@ -155,7 +155,14 @@ button,select{touch-action:manipulation;min-height:44px}
 #powerDelta{margin:0 10px;color:#ffdb85;line-height:1.5}
 #partsList{display:grid;grid-template-columns:1fr 1fr;margin:8px 10px}
 #partsList>*{padding:6px 0;border-top:1px solid #33484c;overflow-wrap:anywhere}
-#partsList dt{color:#b5ceca}
+#partsList dt{color:#b5ceca;display:flex;align-items:center}
+#partsList button,#cart button{min-height:42px;font:700 12px monospace;color:#79edcf;background:#193430;border:1px solid #427870;padding:6px 8px}
+#partsList button{width:100%;text-align:right}
+#partsList button::after{content:' ›'}
+#cart button{margin:4px 5px 0 0}
+#cart button::after{content:' ×';color:#ffb697}
+#cart button:hover,#partsList button:hover{border-color:#79edcf}
+#garage select:focus,#tune select:focus{outline:2px solid #ffda80;outline-offset:2px}
 #partsList dd{margin:0;text-align:right}
 #openShop{margin:0 10px 10px}
 </style></head>
@@ -870,7 +877,12 @@ function renderInstalled(){
   if(!option)continue;
   const term=document.createElement('dt'),part=document.createElement('dd');
   term.textContent=labels[key]||select.parentElement.querySelector('label').textContent;
-  part.textContent=option.textContent.split('•')[0].trim();
+  const link=document.createElement('button');
+  link.textContent=option.textContent.split('•')[0].trim();
+  link.dataset.part=key;
+  link.setAttribute('aria-label',term.textContent+' – '+link.textContent+' módosítása');
+  link.onclick=()=>openPart(key);
+  part.append(link);
   list.append(term,part);
   count++
  }
@@ -910,6 +922,14 @@ const departments={
  'Levegő':['turbo','intake','exhaust','intercooler'],
  'Hajtás':['gearbox','clutch','tires','nitroLevel']
 };
+function openPart(key){
+ const category=Object.keys(departments).find(name=>departments[name].includes(key));
+ if(category)department(category);
+ if(category||groups.Appearance.includes(key))show('tune');
+ const field=$(key);
+ field.focus({preventScroll:true});
+ field.scrollIntoView({block:'center'})
+}
 function department(name){
  for(const [title,keys] of Object.entries(departments)){
   for(const key of keys)$(key).parentElement.hidden=title!==name;
@@ -935,14 +955,26 @@ function updateCart(b,next,price){
  const items=[];
  for(const key of groups.Tune){
   const select=$(key),list=costs[key],credit=Math.max(b.paid?.[key]||0,list[b[key]]||0);
-  if(next[key]!==Number(b[key]||0))items.push(select.selectedOptions[0].textContent.split('•')[0].trim());
+  if(next[key]!==Number(b[key]||0)){
+   const remove=document.createElement('button');
+   remove.dataset.remove=key;
+   remove.textContent=select.previousElementSibling.textContent+' · '+select.selectedOptions[0].textContent.split('•')[0].trim();
+   remove.setAttribute('aria-label',remove.textContent+' eltávolítása a kosárból');
+   remove.onclick=()=>{
+    select.value=activeBuild()[key]??0;
+    previewParts('Tune')
+   };
+   items.push(remove)
+  }
   Array.from(select.nextElementSibling.children).forEach((btn,i)=>{
    const due=Math.max(0,list[i]-credit);
    btn.setAttribute('aria-pressed',i===next[key]);
    btn.innerHTML=(i?btn.title.split('•')[0].trim():'Gyári')+'<small>'+(i===Number(b[key]||0)?'Fent':due?fmt(due):'Saját')+'</small>'
   })
  }
- $('cart').textContent=items.length?'Kosár • '+items.join(' + ')+' = '+fmt(price):'Üres kosár • A korábbi vásárlásaidat beszámítjuk.'
+ const cart=$('cart');
+ cart.textContent=items.length?'Kosár • '+fmt(price):'Üres kosár • A korábbi vásárlásaidat beszámítjuk.';
+ if(items.length)cart.append(document.createElement('br'),...items)
 }
 function quote(group){
  const b=activeBuild(),next={},paid={...b.paid},paints=new Set(['#8d55d9',b.paint,...(b.paints||[])]);

@@ -59,3 +59,6 @@ A profilban az aktuális szinten gyűjtött pontokat sáv és számláló mutatj
 
 ## Felszerelt tuning a garázsban
 A lenyitható lista autónként mutatja az aktív módosításokat és a gyárihoz képesti LE/Nm eltérést. Közvetlenül megnyitható az áruház. A garázs motorcsere után a beépített motor nevét mutatja. A mentés változatlan. Chromium alatt a tests/cups.cjs és tests/landscape.cjs sikeres. Ellenőriztük az előnézetet, a vásárlást, az újratöltést, a futóművet, a szimulált autóváltást, a kupákat és a mobilos kezelést. Következő lépés az alkatrészlistából az adott áruházi kategória közvetlen megnyitása.
+
+## Alkatrészek és kosár
+A garázs alkatrészlistája közvetlenül a megfelelő beállításhoz vezet. A teljesítménytuning kosarából egyenként kivehetők a tételek, a korábban felszerelt alkatrész visszaáll az előnézetben. Chromium alatt a tests/cups.cjs és tests/landscape.cjs sikeres. Ellenőriztük a turbó, ECU, futómű és spoiler elérését, a kosár megőrzését navigációkor, az ár és a vásárlási gomb frissítését, a mentést, versenyeket és mobilnézetet. Következő lépés a külső tuning tételes kosara.
