@@ -56,3 +56,6 @@ Az eredménylap külön mutatja a döntő futamdíját, a kupa fődíját és a 
 
 ## Karrierhaladás
 A profilban az aktuális szinten gyűjtött pontokat sáv és számláló mutatja, mellette a következő szint és a győzelmek aránya látható. Az eredménylapon is szerepel a hátralévő pontszám. A mentési formátum és a pontozás változatlan. A tests/cups.cjs és tests/landscape.cjs Chromium alatt sikeres. Ellenőriztük a kezdőállapotot, a pontosan 500 pontnál történő szintlépést, a kupákat, az újratöltést, a karaktertörlést és a mobilos vezérlést. Következő lépés a garázsban az aktív autó tuningjának rövid összefoglalása.
+
+## Felszerelt tuning a garázsban
+A lenyitható lista autónként mutatja az aktív módosításokat és a gyárihoz képesti LE/Nm eltérést. Közvetlenül megnyitható az áruház. A garázs motorcsere után a beépített motor nevét mutatja. A mentés változatlan. Chromium alatt a tests/cups.cjs és tests/landscape.cjs sikeres. Ellenőriztük az előnézetet, a vásárlást, az újratöltést, a futóművet, a szimulált autóváltást, a kupákat és a mobilos kezelést. Következő lépés az alkatrészlistából az adott áruházi kategória közvetlen megnyitása.

@@ -148,6 +148,16 @@ button,select{touch-action:manipulation;min-height:44px}
 #careerProgress::-webkit-progress-bar{background:#31464a}
 #careerProgress::-webkit-progress-value{background:#61e6c7}
 #careerProgress::-moz-progress-bar{background:#61e6c7}
+</style><style>
+#installed{margin-top:10px;border:1px solid #41605e;background:#102025;font:12px monospace}
+#installed summary{cursor:pointer;padding:13px 10px;color:#78ebd3;font-weight:bold}
+#partCount{float:right;color:#ffdb85}
+#powerDelta{margin:0 10px;color:#ffdb85;line-height:1.5}
+#partsList{display:grid;grid-template-columns:1fr 1fr;margin:8px 10px}
+#partsList>*{padding:6px 0;border-top:1px solid #33484c;overflow-wrap:anywhere}
+#partsList dt{color:#b5ceca}
+#partsList dd{margin:0;text-align:right}
+#openShop{margin:0 10px 10px}
 </style></head>
 <body>
 <div id="rotate" role="status"><b>DRAG RACSE</b><i></i><strong>Fordítsd oldalra a telefonod!</strong><p>A játék fekvő nézetben indul.</p></div>
@@ -155,7 +165,13 @@ button,select{touch-action:manipulation;min-height:44px}
 <main class="wrap">
 <div class="row"><div class="muted">A saját garázsod • 100 autó • Kezdőautó: Hikari E4</div><div class="wallet">CREDIT <b id="money">2 500 ₡</b></div><button id="expand" aria-label="Teljes képernyő" title="Teljes képernyő">⛶</button></div>
 <nav class="tabs"><button class="tab active" data-tab="garage">GARÁZS</button><button class="tab" data-tab="race">VERSENY</button><button class="tab" data-tab="tune">TUNINGÁRUHÁZ</button><button class="tab" data-tab="dealer">AUTÓKERESKEDÉS</button></nav>
-<section id="garage" class="screen active"><div class="garagecols"><div class="panel"><div class="row"><div><div class="eyebrow">GARÁZSBAN / LIFTEN</div><div class="carname" id="activeName">Hikari E4</div></div><span class="chip" id="carTag">KEZDŐAUTÓ</span></div><canvas class="art" id="garageCanvas" width="720" height="300" style="margin-top:12px"></canvas><div id="custom"><label>MATRICA<select id="decal"><option value="0">Nincs</option><option value="1">Naplemente</option><option value="2">Sarki fény</option></select></label><label>FUTÓMŰ<select id="stance"><option value="0">Gyári</option><option value="1">Sport</option><option value="2">Ültetett</option></select></label></div><div class="specs"><div class="spec"><strong id="hpStat">160 LE</strong><span>TELJESÍTMÉNY</span></div><div class="spec"><strong id="nmStat">150 Nm</strong><span>NYOMATÉK</span></div><div class="spec"><strong id="mileStat">0</strong><span>GYŐZELEM</span></div></div><div class="row" style="margin-top:12px"><span class="muted" id="garageDescription">1998 • RP-25P lila metál • Hikari H16</span><span class="chip">OLDALNÉZET</span></div><div class="actions"><button class="primary" id="goRace">VERSENYRE!</button><button class="danger" id="sellCar">AUTÓ ELADÁSA</button><button id="buyCivic">HIKARI E4 ÚJRAVÁSÁRLÁSA</button></div><p class="muted" id="sellInfo">A Hikari E4 eladható. Később a kereskedésben újra megvásárolhatod.</p></div>
+<section id="garage" class="screen active"><div class="garagecols"><div class="panel"><div class="row"><div><div class="eyebrow">GARÁZSBAN / LIFTEN</div><div class="carname" id="activeName">Hikari E4</div></div><span class="chip" id="carTag">KEZDŐAUTÓ</span></div><canvas class="art" id="garageCanvas" width="720" height="300" style="margin-top:12px"></canvas><div id="custom"><label>MATRICA<select id="decal"><option value="0">Nincs</option><option value="1">Naplemente</option><option value="2">Sarki fény</option></select></label><label>FUTÓMŰ<select id="stance"><option value="0">Gyári</option><option value="1">Sport</option><option value="2">Ültetett</option></select></label></div><div class="specs"><div class="spec"><strong id="hpStat">160 LE</strong><span>TELJESÍTMÉNY</span></div><div class="spec"><strong id="nmStat">150 Nm</strong><span>NYOMATÉK</span></div><div class="spec"><strong id="mileStat">0</strong><span>GYŐZELEM</span></div></div><div class="row" style="margin-top:12px"><span class="muted" id="garageDescription">1998 • RP-25P lila metál • Hikari H16</span><span class="chip">OLDALNÉZET</span></div>
+<details id="installed">
+ <summary>Felszerelt tuning <b id="partCount"></b></summary>
+ <p id="powerDelta"></p>
+ <dl id="partsList"></dl>
+ <button id="openShop">TUNINGÁRUHÁZ ›</button>
+</details><div class="actions"><button class="primary" id="goRace">VERSENYRE!</button><button class="danger" id="sellCar">AUTÓ ELADÁSA</button><button id="buyCivic">HIKARI E4 ÚJRAVÁSÁRLÁSA</button></div><p class="muted" id="sellInfo">A Hikari E4 eladható. Később a kereskedésben újra megvásárolhatod.</p></div>
 <div class="panel"><div class="eyebrow">PILÓTA / GARÁZS ADATOK</div><div class="carname">Versenyzői profil</div><div class="spec"><strong id="reactionBest">—</strong><span>LEGJOBB REAKCIÓ</span></div>
 <div class="eyebrow" style="margin-top:12px">Legjobb győztes idők</div>
 <dl id="trackRecords"></dl>
@@ -837,7 +853,33 @@ function renderTrackRecords(){
   list.append(label,value)
  }
 }
-function render(){renderTrackRecords();renderTrophies();$('reactionBest').textContent=bestReaction()===null?'—':reactionTime(bestReaction());$('money').textContent=fmt(state.money);$('activeName').textContent=activeModel().name;$('carTag').textContent=carOwned(activeModel().id)?(activeModel().id===0?'KEZDŐAUTÓ':'SAJÁT AUTÓ'):'NINCS AUTÓ';$('garageDescription').textContent=activeModel().year+' • '+activeModel().engine+' • '+activeModel().drive+' • '+activeModel().body;$('hpStat').textContent=hp()+' LE';$('nmStat').textContent=tq()+' Nm';$('mileStat').textContent=state.wins;$('wins').textContent=state.wins;$('races').textContent=state.races;const reputation=careerPoints();
+function renderInstalled(){
+ const car=activeModel(),build=activeBuild(),list=$('partsList');
+ const panel=$('installed');
+ panel.hidden=!carOwned(car.id);
+ if(panel.dataset.car!==String(car.id))panel.open=false;
+ panel.dataset.car=car.id;
+ list.replaceChildren();
+ if(panel.hidden)return;
+ const labels={decal:'Matrica',stance:'Futómű'};
+ let count=0;
+ for(const key of [...groups.Tune,...groups.Appearance,'stance','decal']){
+  const value=build[key];
+  if(key==='paint'?(!value||value===factoryPaint(car)):!Number(value))continue;
+  const select=$(key),option=Array.from(select.options).find(o=>o.value===String(value));
+  if(!option)continue;
+  const term=document.createElement('dt'),part=document.createElement('dd');
+  term.textContent=labels[key]||select.parentElement.querySelector('label').textContent;
+  part.textContent=option.textContent.split('•')[0].trim();
+  list.append(term,part);
+  count++
+ }
+ $('partCount').textContent=count?count+' db':'Gyári';
+ const signed=n=>n>0?'+'+n:String(n);
+ $('powerDelta').textContent='Gyárihoz képest • '+signed(hp(build)-car.hp)+' LE / '+signed(tq(build)-car.torque)+' Nm'
+}
+$('openShop').onclick=()=>{show('tune');$('tune').scrollTop=0};
+function render(){renderInstalled();renderTrackRecords();renderTrophies();$('reactionBest').textContent=bestReaction()===null?'—':reactionTime(bestReaction());$('money').textContent=fmt(state.money);$('activeName').textContent=activeModel().name;$('carTag').textContent=carOwned(activeModel().id)?(activeModel().id===0?'KEZDŐAUTÓ':'SAJÁT AUTÓ'):'NINCS AUTÓ';$('garageDescription').textContent=activeModel().year+' • '+(activeBuild().engineSwap?SWAPS[activeBuild().engineSwap].name:activeModel().engine)+' • '+activeModel().drive+' • '+activeModel().body;$('hpStat').textContent=hp()+' LE';$('nmStat').textContent=tq()+' Nm';$('mileStat').textContent=state.wins;$('wins').textContent=state.wins;$('races').textContent=state.races;const reputation=careerPoints();
  const level=careerLevel(reputation);
  $('rep').textContent=reputation;
  $('careerLevel').textContent=level;
