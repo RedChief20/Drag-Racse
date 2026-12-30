@@ -48,7 +48,13 @@ await p.route('**/index.html',r=>r.fulfill({contentType:'text/html',body:fs.read
  if($('launchReport'))throw Error('Stale launch')
  resetRace()
  return rows
-},recordPower,hp,tq,recordOwners(){
+},recordPower,hp,tq,checkDelta(){
+ const carId=activeModel().id
+ const mixed=recordDelta({carId,hp:hp()-15,torque:tq()+8})
+ return [mixed.querySelector('.up').textContent,mixed.querySelector('.down').textContent,
+  recordDelta({carId,hp:hp(),torque:null}).textContent,
+  recordDelta({carId:-1,hp:200}),recordDelta({carId,torque:-1})]
+},recordOwners(){
  const saved={bestTimes:state.bestTimes,recordCars:state.recordCars,activeCarId:state.activeCarId}
  state.bestTimes={[track]:12};state.recordCars={}
  const owners=[]
@@ -261,6 +267,7 @@ assert.deepEqual(await p.evaluate(()=>[
 ]),[2.985,3,2.985,0,2])
 assert.equal(await p.textContent('#sixtyBest'),'—')
 assert.deepEqual(await p.evaluate(()=>[{}, {hp:-1,torque:'300'}, {hp:210}, {torque:320}, {hp:250,torque:420}].map(api.recordPower)),['','','210 LE','320 Nm','250 LE • 420 Nm'])
+assert.deepEqual(await p.evaluate(()=>api.checkDelta()),['+15 LE','-8 Nm','Most 0 LE',null,null])
 assert.deepEqual(await p.evaluate(()=>api.recordOwners()),[null,0,0,0,1,null,null])
 const previews=await p.evaluate(()=>api.historyPreview())
 assert.match(previews[0],/60 ft rekordtól \+0.100 s/)
@@ -449,6 +456,7 @@ assert((await p.innerText('#trackRecords dt[aria-current=true]')).startsWith('1 
 const recordPowerRows=()=>p.locator('#trackRecords .recordPower').allTextContents()
 const currentPower=()=>p.evaluate(()=>api.hp()+' LE • '+api.tq()+' Nm')
 assert.deepEqual(await recordPowerRows(),Array(4).fill(await currentPower()))
+assert.deepEqual(await p.locator('#trackRecords .recordDelta').allTextContents(),Array(4).fill('Most 0 LE • 0 Nm'))
 const recordNames=await p.locator('#trackRecords .recordCar').allTextContents()
 assert.deepEqual(recordNames,Array(4).fill(await p.textContent('#activeName')))
 await p.reload()
@@ -566,7 +574,14 @@ assert(gap>0)
 assert.equal(await badge.innerText(),'Lemaradás a rekordtól • '+gap.toFixed(2)+' s')
 assert.deepStrictEqual(await records(),fastest)
 assert.deepEqual(await recordPowerRows(),savedPower)
+const delta=p.locator('#trackRecords .recordDelta').first()
+assert.match(await delta.textContent(),/^Most -[0-9]+ LE • -[0-9]+ Nm$/)
+const beforeReload=await delta.textContent()
 await p.reload()
+assert.equal(await delta.textContent(),beforeReload)
+await p.setViewportSize({width:568,height:320})
+assert(await p.locator('#trackRecords').evaluate(e=>e.clientWidth>0&&e.scrollWidth<=e.clientWidth))
+await p.setViewportSize({width:844,height:390})
 assert.deepEqual(await recordPowerRows(),savedPower)
 await checkCareer()
 assert.equal(await p.innerText('#trophyTotal'),'3')

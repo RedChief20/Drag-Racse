@@ -300,3 +300,8 @@ A hét szín mintával és állapotjelzéssel választható. Az arany keret az e
 - A garázs az új győztes rekordok mellett megőrzi az akkori lóerőt és nyomatékot. A régi mentések hiányzó értékeit nem pótolja az aktuális tuningból.
 - Chromium cups és landscape sikeres. Négy táv, motorcsere, lassabb győzelem, újratöltés, hiányos adatok, új játék és három fekvő méret ellenőrizve.
 - Következő lépés az azonos autó aktuális és rekordkori teljesítményének összevetése. Pages továbbra is main. Valódi iPhone-os teszt szükséges.
+
+## Teljesítményváltozás a rekord óta
+- A garázs ugyanazon autó rekordkori értékei mellett előjellel és színnel mutatja a jelenlegi lóerő és nyomaték eltérését. A hiányos adatokból csak az összevethető értékeket használja.
+- Chromium cups és landscape sikeres. Eltérő autó, vegyes előjelek, egyezés, hiányos adat, motorcsere, újratöltés, 568×320-as rekordlista és három fekvő nézet ellenőrizve.
+- Következő lépés a kiválasztott táv rekordjának összevetése a tuningkosár tervezett teljesítményével. Pages továbbra is main. Valódi iPhone-os próba szükséges.
