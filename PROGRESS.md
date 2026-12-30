@@ -104,3 +104,8 @@ A hét szín mintával és állapotjelzéssel választható. Az arany keret az e
 - A csíkok helyét és méretét a kerékközéppontok és a keréksugár határozzák meg. Enyhe áttetszőség engedi át a karosszéria árnyalatait. Tizenkét modell képét összehasonlítottam.
 - A tests/decals.cjs az összes modellen ellenőrzi a három minta láthatóságát, eltérését és a karosszéria körvonalát gyári és ültetett futóművel, a képkockákból rajzolt modelleken a középre igazítást is. Chromium alatt sikeres, akárcsak a tests/spoilers.cjs, tests/landscape.cjs és tests/cups.cjs.
 - Következő lépés a matricaikonok megjelenítése az autó saját ajtóján a kiválasztott fényezéssel.
+
+## Ajtóközelik és összehasonlítás
+- A négy matricaminta az aktív autó ajtaját mutatja a próbált fényezéssel és futóművel. A jelenlegi és a tervezett külső között a kosár megtartásával lehet váltani. Új választáskor az előnézet tér vissza.
+- Chromium alatt sikeres a tests/decals.cjs (minden modellen eltérő minták gyári és ültetett futóművel, az első csíkozás széleinek vizsgálata), tests/cups.cjs (fényezés, visszavonás, összehasonlítás, vásárlás, mentés, torna), tests/spoilers.cjs és tests/landscape.cjs (három fekvő méret).
+- Következő lépés a gyári felnik megjelenítése a saját autó kerékkivágásával a jelképes ikon helyett.

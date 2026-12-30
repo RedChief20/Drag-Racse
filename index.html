@@ -223,7 +223,7 @@ button,select{touch-action:manipulation;min-height:44px}
 <div class="field"><label for="fitDecal">Matrica</label><select id="fitDecal"></select><div id="decalPicker" role="group" aria-label="Matricaminták"></div></div>
 <div class="field"><label for="fitStance">Futómű</label><select id="fitStance"></select></div>
 <div class="field"><label>Motorháztető</label><select id="hoodStyle"><option value="0">Gyári</option><option value="1">Power bulge • 300 ₡</option><option value="2">Szellőző / scoop • 500 ₡</option></select></div><div class="field"><label for="paint">Fényezés</label><select id="paint"><option value="#8d55d9">RP-25P lila</option><option value="#e9e9e9">Gyöngyház fehér</option><option value="#c52f3b">Verseny piros</option><option value="#15191e">Fekete metál</option><option value="#246a9e">Kék metál</option><option value="#c6a84b">Arany</option><option value="#4c8b62">Zöld</option></select><div id="palette" role="group" aria-label="Fényezési minták"></div></div>
-</div><div class="row" style="margin-top:12px"><span class="muted">Az arany keret az előnézetet jelzi. A gyári és a saját színeidre ingyen válthatsz vissza.</span><div class="parts-cart" id="appearanceCart" aria-live="polite"></div><div class="order"><canvas class="art" id="fitCanvas" width="420" height="155" aria-label="Külső előnézete"></canvas><output id="noteAppearance" aria-live="polite"></output><button id="undoAppearance">VISSZAÁLLÍTÁS</button><button class="primary" id="applyAppearance">KÜLSŐ ELEMEK MEGVÉTELE</button></div></div>
+</div><div class="row" style="margin-top:12px"><span class="muted">Az arany keret az előnézetet jelzi. A gyári és a saját színeidre ingyen válthatsz vissza.</span><div class="parts-cart" id="appearanceCart" aria-live="polite"></div><div class="order"><canvas class="art" id="fitCanvas" width="420" height="155" aria-label="Külső előnézete"></canvas><button type="button" id="compareLook" hidden>Jelenlegi autó mutatása</button><output id="noteAppearance" aria-live="polite"></output><button id="undoAppearance">VISSZAÁLLÍTÁS</button><button class="primary" id="applyAppearance">KÜLSŐ ELEMEK MEGVÉTELE</button></div></div>
 </div></section>
 <section id="dealer" class="screen"><div class="panel"><div class="eyebrow">100 modellből álló kínálat</div><div class="carname">Autókereskedés</div><p class="muted">A 20 márka 100 modelljének teljesítményét és árát a játékhoz igazítottuk. A Hikari E4 ingyenes, a többi autó megvásárolható.</p><div class="catalog-tools"><input id="carSearch" placeholder="Keresés márka vagy modell szerint" style="min-width:0;width:100%;background:#10121c;color:white;border:1px solid #49465b;border-radius:9px;padding:10px"><select id="carFilter"><option value="all">Minden kategória</option><option value="detail">Új modellek (96)</option><option value="owned">Saját autók</option><option value="available">Megvásárolható</option><option value="FWD">Elsőkerék-hajtás</option><option value="RWD">Hátsókerék-hajtás</option><option value="AWD">Összkerékhajtás</option></select></div><div class="catalog-count" id="catalogCount">100 modell</div><div class="catalog" id="catalog"></div><div class="notice" id="dealerMessage">A Hikari E4 a garázsodban vár.</div></div></section>
 <div class="footer">DRAG RACSE 6.3 • PIXEL DRAG PROJECT • MOBILE WEB</div>
@@ -1071,16 +1071,6 @@ function partButtons(key,type){
  icon.width=icon.height=96;
  icon.setAttribute('aria-hidden','true');
  const ctx=icon.getContext('2d');
- if(type==='decal'){
-  if(index){
-   ctx.setTransform(1.6,0,0,1.6,-196,-68);
-   stripe(ctx,{decal:index})
-  }else{
-   ctx.strokeStyle='#94a7b6';ctx.lineWidth=5;
-   ctx.beginPath();ctx.arc(48,48,27,0,Math.PI*2);ctx.stroke();
-   ctx.beginPath();ctx.moveTo(29,67);ctx.lineTo(67,29);ctx.stroke()
-  }
- }
  if(type==='rim'){
   ctx.scale(2,2);
   drawWheel(ctx,24,24,17,index)
@@ -1155,23 +1145,54 @@ function previewParts(group){
   const draft={...b,...next};
   $('tunePower').textContent=hp()+' LE / '+tq()+' Nm'+(changed?' → '+hp(draft)+' LE / '+tq(draft)+' Nm':'');
  }else{
-  const ctx=$('fitCanvas').getContext('2d');
-  ctx.fillStyle='#141b29';ctx.fillRect(0,0,420,155);
-  ctx.fillStyle='#314356';for(let i=0;i<420;i+=21)ctx.fillRect(i,136,15,2);
-  // Crop the rear of the same car so roof and trunk spoilers use their actual mounts.
-  pickers.spoilerLevel.forEach((button,spoilerLevel)=>{
-   const icon=button.firstElementChild.getContext('2d');
-   icon.clearRect(0,0,96,96);
-   if(!owned)return;
-   drawingBuild={...b,...next,spoilerLevel};
-   try{drawCar(icon,5,5,0.76,drawingBuild.paint,activeModel())}finally{drawingBuild=null}
-  });
-  if(!owned)return;
-  // Only the synchronous drawing pass sees the proposed configuration.
-  drawingBuild={...b,...next};
-  try{drawCar(ctx,35,9,1,drawingBuild.paint,activeModel())}finally{drawingBuild=null}
+  const draft={...b,...next};
+  const compare=$('compareLook');
+  compare.dataset.installed='false';
+  compare.hidden=!owned||!changed;
+  compare.textContent='Jelenlegi autó mutatása';
+  drawPartSamples('spoilerLevel',owned?draft:null,5,5,.76);
+  drawPartSamples('decal',owned?draft:null,...doorView(activeModel()));
+  drawFit(owned?draft:null)
  }
 }
+// Align each close-up with the midpoint of the axles in drawCar coordinates.
+function doorView(car){
+ let center=175;
+ const frame=frames[car.id],art=art61[car.id];
+ if(frame){
+  const [,left,,w,h,rear,front]=frame;
+  center+=((rear+front)/2-left-w/2)*Math.min(346/w,121/h)
+ }else if(art){
+  center+=((art.wheels[0]+art.wheels[1])/2-art.left-art.w/2)*Math.min(350/art.w,124/(art.bottom-art.top))
+ }
+ return [48-center,-36,1]
+}
+function drawDraft(ctx,build,x,y,scale){
+ const previous=drawingBuild;
+ drawingBuild=build;
+ try{drawCar(ctx,x,y,scale,build.paint,activeModel())}finally{drawingBuild=previous}
+}
+function drawPartSamples(key,draft,x,y,scale){
+ pickers[key].forEach((button,index)=>{
+  const ctx=button.firstElementChild.getContext('2d');
+  ctx.clearRect(0,0,96,96);
+  if(draft)drawDraft(ctx,{...draft,[key]:index},x,y,scale)
+ })
+}
+function drawFit(build){
+ const ctx=$('fitCanvas').getContext('2d');
+ ctx.fillStyle='#141b29';ctx.fillRect(0,0,420,155);
+ ctx.fillStyle='#314356';for(let i=0;i<420;i+=21)ctx.fillRect(i,136,15,2);
+ if(build)drawDraft(ctx,build,35,9,1)
+}
+$('compareLook').onclick=()=>{
+ const button=$('compareLook');
+ const installed=button.dataset.installed!=='true';
+ button.dataset.installed=String(installed);
+ button.textContent=installed?'Vissza az előnézethez':'Jelenlegi autó mutatása';
+ const b=activeBuild();
+ drawFit(installed?b:{...b,...quote('Appearance').next})
+};
 function installParts(group){
  const q=quote(group);
  if(!q.changed||q.price>state.money||!carOwned(activeModel().id))return;

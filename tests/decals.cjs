@@ -24,6 +24,15 @@ window.checkDecals=async ()=>{
   state.activeCarId=id
   const wheelCenters=frames[id]?.slice(5,7)
   for(const stance of [0,2]){
+   drawPartSamples('decal',{...blankBuild(),stance},...doorView(car))
+   const icons=pickers.decal.map(btn=>btn.firstElementChild)
+   if(new Set(icons.map(icon=>icon.toDataURL())).size!==4)throw Error('Missing sample '+id)
+   const clean=icons[0].getContext('2d').getImageData(0,0,96,96).data
+   const striped=icons[1].getContext('2d').getImageData(0,0,96,96).data
+   for(let k=0;k<clean.length;k+=4){
+    const x=k/4%96,y=Math.floor(k/384)
+    if((x===0||x===95||y===0||y===95)&&clean[k]!==striped[k])throw Error('Clipped stripe '+id)
+   }
    let base
    const colors=new Set()
    for(const decal of [0,1,2,3]){
