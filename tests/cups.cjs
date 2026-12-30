@@ -17,7 +17,30 @@ await p.route('**/index.html',r=>r.fulfill({contentType:'text/html',body:fs.read
  resetRace();result.push(read())
  b.nitroLevel=saved;resetRace()
  return result
-},launchSeconds,checkNitro(){
+},launchSeconds,shiftBoost(level){
+ const b=activeBuild(),saved=b.nitroLevel
+ b.nitroLevel=level
+ resetRace()
+ running=gas=nitro=true
+ gear=1
+ rpm=6000
+ const read=()=>[$('nitroTitle').textContent,$('nitro').dataset.paused,$('nitro').dataset.flow,nitroRemaining]
+ updateNitroGauge(true)
+ const rows=[read()]
+ $('shift').click()
+ rows.push(read())
+ const delay=shiftTime
+ for(const dt of [delay/2,delay/2+.01]){
+  const before=nitroRemaining
+  accelerationSeconds(2,dt,1,b)
+  updateNitroGauge(before>nitroRemaining)
+  rows.push(read())
+ }
+ b.nitroLevel=saved
+ resetRace()
+ rows.push(read())
+ return rows
+},checkNitro(){
  for(const [nitroLevel,bonus] of [0,.22,.38,.55].entries()){
   const build={nitroLevel}
   for(const fps of [25,60,120]){
@@ -258,6 +281,16 @@ assert.deepEqual(tank.slice(0,5),[
 ])
 assert.deepEqual(tank[5],tank[1])
 await p.evaluate(()=>api.checkNitro())
+for(const [level,boost] of [[1,'+22%'],[2,'+38%'],[3,'+55%']]){
+ const rows=await p.evaluate(level=>api.shiftBoost(level),level)
+ assert.deepEqual(rows,[
+  [boost,'false','true',3],
+  ['VÁLTÁS','true','false',3],
+  ['VÁLTÁS','true','false',3],
+  [boost,'false','true',2.99],
+  ['NITRO','false','false',3]
+ ])
+}
 assert.deepEqual(await p.evaluate(()=>[
  api.tankAtFinish(3,2.96,0,.015),
  api.tankAtFinish(3,2.98,.02,.01),
