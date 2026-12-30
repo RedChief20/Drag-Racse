@@ -89,3 +89,8 @@ A hét szín mintával és állapotjelzéssel választható. Az arany keret az e
 - A kivágás az autókép ablakvonalához igazodik. Az üveg kitölti a réseket, a mért pontot képenként eltároljuk. A 68-as mélyebb kivágást kapott. A 38-asnál talált egyképpontos peremeltérést a vágóhatár bővítése javította.
 - A tests/spoilers.cjs 30 modell három változatát és a gyári kép pontos visszaállítását ellenőrzi. A 22 tetőspoileres modellen a képkivágás alsó 37 sora változatlan. Chromium alatt ez és a tests/cups.cjs, tests/landscape.cjs is sikeres.
 - Következő lépés a spoiler-előnézet ellenőrzése ültetett autókon és eltérő fényezésekkel.
+
+## Futóműpróba a külső tuningnál
+- Gyári, sport és ültetett futómű próbálható a fényezéssel és spoilerrel együtt. A kosárból külön kivehető, csak felszereléskor mentődik, továbbra is ingyenes. A garázs közvetlen beállítása megmaradt.
+- Chromium alatt sikeres a tests/spoilers.cjs (30 modellen 270 kép és a gyári spoiler visszaállítása), tests/cups.cjs (előnézet, fedezethiány, visszavonás, díjmentes mentés, újratöltés és torna), tests/landscape.cjs (három fekvő méret). Fizikai iPhone-on nem teszteltük.
+- Következő lépés a matricák kipróbálása a tuningmenüben, a meglévő garázsbeállítás megtartásával.

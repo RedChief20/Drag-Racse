@@ -220,6 +220,7 @@ button,select{touch-action:manipulation;min-height:44px}
 <div class="field"><label>Karosszéria csomag</label><select id="bodykit"><option value="0">Gyári / OEM</option><option value="1">Street kit • 900 ₡</option><option value="2">Widebody • 1 800 ₡</option><option value="3">Drag spec • 2 600 ₡</option></select></div>
 <div class="field"><label for="rimStyle">Felni stílus</label><select id="rimStyle"><option value="0">Gyári</option><option value="1">Turbina / multi-spoke • 350 ₡</option><option value="2">Deep dish • 550 ₡</option><option value="3">Drag wheelie • 750 ₡</option></select><div id="rimPicker" role="group" aria-label="Felniminták"></div></div>
 <div class="field"><label for="spoilerLevel">Hátsó spoiler</label><select id="spoilerLevel"><option value="0">Gyári</option><option value="1">Ducktail • 400 ₡</option><option value="2">GT szárny • 700 ₡</option></select><div id="spoilerPicker" role="group" aria-label="Spoilerminták"></div></div>
+<div class="field"><label for="fitStance">Futómű</label><select id="fitStance"></select></div>
 <div class="field"><label>Motorháztető</label><select id="hoodStyle"><option value="0">Gyári</option><option value="1">Power bulge • 300 ₡</option><option value="2">Szellőző / scoop • 500 ₡</option></select></div><div class="field"><label for="paint">Fényezés</label><select id="paint"><option value="#8d55d9">RP-25P lila</option><option value="#e9e9e9">Gyöngyház fehér</option><option value="#c52f3b">Verseny piros</option><option value="#15191e">Fekete metál</option><option value="#246a9e">Kék metál</option><option value="#c6a84b">Arany</option><option value="#4c8b62">Zöld</option></select><div id="palette" role="group" aria-label="Fényezési minták"></div></div>
 </div><div class="row" style="margin-top:12px"><span class="muted">Az arany keret az előnézetet jelzi. A gyári és a saját színeidre ingyen válthatsz vissza.</span><div class="parts-cart" id="appearanceCart" aria-live="polite"></div><div class="order"><canvas class="art" id="fitCanvas" width="420" height="155" aria-label="Külső előnézete"></canvas><output id="noteAppearance" aria-live="polite"></output><button id="undoAppearance">VISSZAÁLLÍTÁS</button><button class="primary" id="applyAppearance">KÜLSŐ ELEMEK MEGVÉTELE</button></div></div>
 </div></section>
@@ -901,7 +902,7 @@ function renderInstalled(){
  if(panel.hidden)return;
  const labels={decal:'Matrica',stance:'Futómű'};
  let count=0;
- for(const key of [...groups.Tune,...groups.Appearance,'stance','decal']){
+ for(const key of [...groups.Tune,...groups.Appearance,'decal']){
   const value=build[key];
   if(key==='paint'?(!value||value===factoryPaint(car)):!Number(value))continue;
   const select=$(key),option=Array.from(select.options).find(o=>o.value===String(value));
@@ -933,7 +934,7 @@ function render(){renderInstalled();renderTrackRecords();renderTrophies();$('rea
  $('levelPoints').textContent=bar.value+' / '+bar.max;
  $('careerGoal').textContent='Még '+pointsToNext(reputation)+' hírnévpont szükséges a következő szinthez.';
  $('winRate').textContent=state.races?(100*state.wins/state.races).toFixed(1).replace('.',',')+'%':'—';
- $('sellCar').disabled=!carOwned(activeModel().id);$('goRace').disabled=!carOwned(activeModel().id);$('buyCivic').disabled=state.hasCivic||state.money<3500;$('buyCivic').textContent=state.hasCivic?'MÁR A GARÁZSBAN':'MEGVESZEM';const b=activeBuild();$('engineSwap').value=b.engineSwap||0;$('nitroLevel').value=b.nitroLevel||0;$('ecu').value=b.ecu;$('turbo').value=b.turbo;$('gearbox').value=b.gearbox;$('tires').value=b.tires;['intake','exhaust','camshaft','intercooler','fuelSystem','clutch'].forEach(k=>$(k).value=b[k]||0);$('bodykit').value=b.bodykit||0;$('rimStyle').value=b.rimStyle||0;$('spoilerLevel').value=b.spoilerLevel||0;$('hoodStyle').value=b.hoodStyle||0;if($('paint'))$('paint').value=b.paint;$('tunePower').textContent=hp()+' LE • '+tq()+' Nm • '+SWAPS[b.engineSwap||0].name;drawGarage();drawTrack();drawTune();previewParts("Tune");previewParts("Appearance")}
+ $('sellCar').disabled=!carOwned(activeModel().id);$('goRace').disabled=!carOwned(activeModel().id);$('buyCivic').disabled=state.hasCivic||state.money<3500;$('buyCivic').textContent=state.hasCivic?'MÁR A GARÁZSBAN':'MEGVESZEM';const b=activeBuild();$('engineSwap').value=b.engineSwap||0;$('nitroLevel').value=b.nitroLevel||0;$('ecu').value=b.ecu;$('turbo').value=b.turbo;$('gearbox').value=b.gearbox;$('tires').value=b.tires;['intake','exhaust','camshaft','intercooler','fuelSystem','clutch'].forEach(k=>$(k).value=b[k]||0);$('fitStance').value=b.stance||0;$('bodykit').value=b.bodykit||0;$('rimStyle').value=b.rimStyle||0;$('spoilerLevel').value=b.spoilerLevel||0;$('hoodStyle').value=b.hoodStyle||0;if($('paint'))$('paint').value=b.paint;$('tunePower').textContent=hp()+' LE • '+tq()+' Nm • '+SWAPS[b.engineSwap||0].name;drawGarage();drawTrack();drawTune();previewParts("Tune");previewParts("Appearance")}
 function drawTune(){const c=$('tuneCanvas'),g=c.getContext('2d');g.imageSmoothingEnabled=false;
  g.fillStyle='#202a2d';g.fillRect(0,0,720,230);g.fillStyle='#2e3b3e';for(let y=0;y<170;y+=22)g.fillRect(0,y,720,1);for(let x=0;x<720;x+=40)g.fillRect(x,0,1,170);
  // dyno graph panel
@@ -946,7 +947,10 @@ function drawTune(){const c=$('tuneCanvas'),g=c.getContext('2d');g.imageSmoothin
  g.fillStyle='#f0d56f';g.font='bold 16px monospace';g.fillText(activeModel().name.slice(0,23),300,25);g.fillStyle='#e8f0e9';g.font='bold 13px monospace';g.fillText(hp()+' HP  /  '+tq()+' NM',300,151);g.fillStyle='#72dfd3';g.fillText(SWAPS[activeBuild().engineSwap||0].name+'  •  ECU '+activeBuild().ecu+'  BOOST '+activeBuild().turbo,300,166);
 }
 const costs={engineSwap:[0,3500,7500,8500,9000],nitroLevel:[0,1200,2400,3800],ecu:[0,700,1400,2500],turbo:[0,1000,2200,4000],gearbox:[0,600,1500],tires:[0,500,1200,2000],intake:[0,250,650,1400],exhaust:[0,450,1000,1800],camshaft:[0,700,1500,2600],intercooler:[0,350,900,1600],fuelSystem:[0,400,950,1700],clutch:[0,500,1100,1900]};
-const appearanceCosts={bodykit:[0,900,1800,2600],rimStyle:[0,350,550,750],spoilerLevel:[0,400,700],hoodStyle:[0,300,500]};
+// The garage changes ride height immediately. The shop keeps a separate draft.
+$('fitStance').innerHTML=$('stance').innerHTML;
+function partField(key){return key==='stance'?$('fitStance'):$(key)}
+const appearanceCosts={stance:[0,0,0],bodykit:[0,900,1800,2600],rimStyle:[0,350,550,750],spoilerLevel:[0,400,700],hoodStyle:[0,300,500]};
 const groups={Tune:Object.keys(costs),Appearance:[...Object.keys(appearanceCosts),'paint']};
 const departments={
  'Motor':['engineSwap','ecu','camshaft','fuelSystem'],
@@ -956,7 +960,7 @@ const departments={
 function openPart(key){
  const category=Object.keys(departments).find(name=>departments[name].includes(key));
  if(category)department(category);
- if(category||groups.Appearance.includes(key))show('tune');
+ if(category||(key!=='stance'&&groups.Appearance.includes(key)))show('tune');
  const field=$(key);
  field.focus({preventScroll:true});
  field.scrollIntoView({block:'center'})
@@ -985,7 +989,7 @@ department('Motor');
 function updateCart(group,b,next,price,charges){
  const items=[];
  for(const key of groups[group]){
-  const select=$(key);
+  const select=partField(key);
   if(String(next[key])!==String(b[key]??0)){
    const remove=document.createElement('button');
    remove.dataset.remove=key;
@@ -1043,7 +1047,7 @@ function refreshPalette(build,selected,owned){
  }
 }
 function partButtons(key,type){
- return Array.from($(key).options,(option,index)=>{
+ return Array.from(partField(key).options,(option,index)=>{
  const button=document.createElement('button'),icon=document.createElement('canvas');
  const status=document.createElement('small');
  button.type='button';
@@ -1057,7 +1061,7 @@ function partButtons(key,type){
  }
  button.append(icon,option.textContent.split(/[•/]/)[0].trim(),status);
  button.onclick=()=>{
-  $(key).value=option.value;
+  partField(key).value=option.value;
   previewParts('Appearance')
  };
  $(type+'Picker').append(button);
@@ -1071,7 +1075,7 @@ function partCredit(build,key,list){
 function refreshAppearanceOptions(build,selected,owned){
  for(const [key,list] of Object.entries(appearanceCosts)){
   const credit=partCredit(build,key,list);
-  for(const option of $(key).options){
+  for(const option of partField(key).options){
    const index=Number(option.value),due=Math.max(0,list[index]-credit);
    const status=index===Number(build[key]||0)?'Fent':due?fmt(due):'Ingyenes';
    const label=option.textContent.split('•')[0].trim()+' • '+status;
@@ -1090,7 +1094,7 @@ function quote(group){
  const charges={};
  let changed=false;
  for(const key of groups[group]){
-  const value=key==='paint'?$(key).value:Number($(key).value);
+  const value=key==='paint'?partField(key).value:Number(partField(key).value);
   next[key]=value;
   if(String(value)!==String(b[key]??0))changed=true;
   if(key==='paint'){
@@ -1116,6 +1120,7 @@ function previewParts(group){
  note.textContent=!owned?'Előbb válassz saját autót.':!changed?'Felszerelve • Egyenleg '+fmt(state.money):left<0?'Még '+fmt(-left)+' szükséges':(price?'Marad '+fmt(left):'Már a tiéd • Ingyenes csere');
  const b=activeBuild();
  if(group==='Appearance'){
+  $('fitStance').disabled=!owned;
   refreshPalette(b,next.paint,owned);
   refreshAppearanceOptions(b,next,owned)
  }
@@ -1148,15 +1153,15 @@ function installParts(group){
  Object.assign(activeBuild(),q.next,{paid:q.paid,paints:q.paints});
  state.money-=q.price;
  save();
- for(const key of groups[other])$(key).value=pending[key];
+ for(const key of groups[other])partField(key).value=pending[key];
  previewParts(other);
  $('note'+group).textContent='Felszerelve • '+fmt(q.price)+' • Maradt '+fmt(state.money);
 }
 for(const [group,keys] of Object.entries(groups)){
- for(const key of keys)$(key).addEventListener('change',()=>previewParts(group));
+ for(const key of keys)partField(key).addEventListener('change',()=>previewParts(group));
  $('apply'+group).onclick=()=>installParts(group);
  $('undo'+group).onclick=()=>{
-  for(const key of keys)$(key).value=activeBuild()[key]??0;
+  for(const key of keys)partField(key).value=activeBuild()[key]??0;
   previewParts(group)
  }
 }
