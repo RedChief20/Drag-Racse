@@ -64,6 +64,8 @@ button,select{touch-action:manipulation;min-height:44px}
 #shiftReport li[data-quality=pontos]{color:#79edcf}
 #shiftReport li[data-quality=késői]{color:#ffb697}
 #shiftReport li[data-quality=korai]{color:#ffda80}
+#shiftReport .practice,#shiftReport .shiftTip{border-left:3px solid #ffda80;padding-left:5px;background:#273033}
+#shiftReport .shiftTip{margin:5px 0;padding:5px;color:#fff3d5;line-height:1.4}
 #shiftReport ol{padding:0;margin:4px 0;list-style:none;color:#d5e5ee}
 #sixtyRev{color:#ffda80;font:bold 12px monospace}
 #launchReadout:not([hidden]){display:flex;justify-content:space-between;align-items:center;gap:3px;font:bold 12px monospace;color:#ffda80}
@@ -1447,8 +1449,11 @@ $('sellCar').onclick=()=>{const c=activeModel();if(!carOwned(c.id))return;const 
 let staging=false,timer,frame,launchFactor=1,shiftTime=0;
 const shifts=[],shiftMin=5900,shiftMax=6800;
 let shiftFeedbackUntil=0;
+function shiftDeviation(rev){
+ return rev-Math.max(shiftMin,Math.min(shiftMax,rev))
+}
 function shiftOffset(rev){
- const offset=rev-Math.max(shiftMin,Math.min(shiftMax,rev));
+ const offset=shiftDeviation(rev);
  return offset===0?'':(offset>0?'+':'')+offset+' RPM'
 }
 function showShiftFeedback({gear,rev,quality}){
@@ -1474,9 +1479,15 @@ function shiftReport(){
   shifts.filter(s=>s.quality===label).length+' '+label
  ).join(' • ');
  summary.setAttribute('aria-label','Váltások: '+summary.textContent);
+ let largest=0,focus;
  for(const {gear,rev,quality,delay} of shifts){
   const row=document.createElement('li');
   const offset=shiftOffset(rev);
+  const deviation=shiftDeviation(rev);
+  if(Math.abs(deviation)>largest){
+   largest=Math.abs(deviation);
+   focus={row,gear,early:deviation<0}
+  }
   row.dataset.quality=quality;
   row.textContent=gear+'→'+(gear+1)+' '+rev+' RPM • '+quality+(offset?' ('+offset+')':'')+' • '+delay+' ms';
   list.append(row)
@@ -1485,6 +1496,14 @@ function shiftReport(){
  const extra=shifts.reduce((total,s)=>total+s.extraMs,0);
  advice.textContent=extra?'Váltási többletidő • '+extra+' ms':'Minden váltás pontos!';
  report.append(summary,list,advice);
+ if(focus){
+  const {row,gear,early}=focus;
+  row.classList.add('practice');
+  const tip=document.createElement('p');
+  tip.className='shiftTip';
+  tip.textContent=gear+'→'+(gear+1)+' • '+(early?'Várj a zöld jelzésig, és válts később!':'Válts korábban, még a zöld sávban!')+' Cél '+shiftMin+'–'+shiftMax+' RPM.';
+  report.insertBefore(tip,list)
+ }
  return report
 }
 function shiftQuality(rev){

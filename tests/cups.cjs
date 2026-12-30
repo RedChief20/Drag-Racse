@@ -97,6 +97,13 @@ await p.route('**/index.html',r=>r.fulfill({contentType:'text/html',body:fs.read
  if(!$('shiftLights').hidden||!$('coach').textContent.includes('PADLÓGÁZ'))throw Error('Top gear lights')
  resetRace()
  return [gasCues,cues,$('shift').textContent,$('gas').textContent]
+},practice(revs){
+ resetRace();running=true
+ for(const rev of revs){rpm=rev;$('shift').click();poweredSeconds(.4)}
+ const report=shiftReport()
+ const result=[report.querySelector('.shiftTip')?.textContent||'',Array.from(report.querySelectorAll('.practice'),e=>e.textContent.slice(0,3))]
+ resetRace()
+ return result
 },shiftSummary(){
  resetRace();$('shift').click()
  running=true
@@ -238,6 +245,15 @@ assert.match(starts[4][2],/4601 RPM.*1 RPM-mel kevesebb/)
 assert.match(starts[5][2],/3200 RPM-mel kevesebb/)
 assert.deepEqual(await p.evaluate(()=>api.pedalCues()),[
  ['low','ready','ready','late'],['idle','ready','ready','ready','late','busy','top'],'VÁLTÁS','GÁZ'])
+for(const [revs,gear,word] of [
+ [[5800,7200,6000],'2→3','korábban'],[[6801,5900,5000],'3→4','később'],
+ [[5899,6801],'1→2','később'],[[5900,6800],'',''],[[],'','']
+]){
+ const [tip,marked]=await p.evaluate(revs=>api.practice(revs),revs)
+ assert.deepEqual(marked,gear?[gear]:[])
+ if(gear)assert(tip.startsWith(gear)&&tip.includes(word)&&tip.includes('5900–6800 RPM'))
+ else assert.equal(tip,'')
+}
 assert.deepEqual(await p.evaluate(()=>api.shiftSummary()),[
  '1→2 korai • -1 RPM','2→3 pontos • 5900 RPM','3→4 pontos • 6800 RPM',
  '4→5 késői • +1 RPM','4→5 késői • +1 RPM','4→5 késői • +1 RPM','Pontos váltások • 2/4',

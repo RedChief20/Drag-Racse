@@ -250,3 +250,8 @@ A hét szín mintával és állapotjelzéssel választható. Az arany keret az e
 - A színezett sorok az élő kijelzővel azonos módon mutatják a fordulatszám-eltérést. A váltóhoz képest beállított többletkésleltetések összege is látható, hibátlan váltásoknál külön üzenet jelenik meg.
 - Chromium cups és landscape sikeres. Mindhárom váltószint, ideális tartomány szélei, ±1 RPM, 540 ms összesített többlet, váltás nélküli futam és mobilos elrendezés ellenőrizve.
 - Következő lépés a legnagyobb fordulatszám-eltéréshez célzott gyakorlási tipp. Pages továbbra is main, valódi iPhone-os próba még szükséges.
+
+## Váltási tanács a befutónál
+- A lenyitott váltási jelentés kiemeli a zöld sávtól legmesszebb eső váltást. Fokozatpár, korábbi vagy későbbi váltás és célfordulat segíti a következő próbát.
+- Chromium cups és landscape sikeres. Korai, késői, azonos eltérés, hibátlan és váltás nélküli futam, mobilos kiemelés és elrendezés ellenőrizve.
+- Következő lépés a legutóbbi futam rajtidejének összevetése az előző próbával ugyanazon autón és távon. Pages forrása main, valódi iPhone-os próba még szükséges.
