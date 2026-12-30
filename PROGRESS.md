@@ -370,3 +370,8 @@ A hét szín mintával és állapotjelzéssel választható. Az arany keret az e
 - A váltógomb mutatja a célkosár tételszámát, a felolvasott címke az aktív előnézetet is jelzi. Váltás után a belső lista az elejére áll, hogy a rögzített összeg alatt látható maradjon a gomb.
 - Chromium cups és landscape sikeres. Három fekvő méretben öt külső tétel, aktív teljesítmény-előnézet, görgetés utáni oda-vissza váltás, gombszélek, fókusz, egyenleg és visszavonás ellenőrizve.
 - Következő lépés a kosárváltás és az előnézet ellenőrzése képernyőfordítás után. Fizikai iPhone-os próba szükséges.
+
+## Képernyőfordítás és visszatérés
+- Fekvő nézetbe visszatérve a kijelölt kosárváltó gomb visszakapja a fókuszt. Álló nézetben a játék jelzi a megmaradt előnézetet vagy a futam büntetés nélküli újraindítását. A rejtett rajtgomb nem indíthat futamot.
+- Chromium cups és landscape sikeres. Három fekvő méreten összesen kilenc oda-vissza fordítás aktív előnézettel, kosárváltás, vezérlők láthatósága, megszakítás és új rajt ellenőrizve.
+- Következő lépés a gáz és fék felengedésének vizsgálata elfordítás közben, többujjas vezérléssel. Fizikai iPhone-os próba szükséges.

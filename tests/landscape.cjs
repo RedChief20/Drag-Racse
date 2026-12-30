@@ -78,6 +78,13 @@ assert.match(await p.getAttribute('#appearanceCart .combinedCost','aria-label'),
 await cart.evaluate(el=>{el.scrollTop=el.scrollHeight})
 for(const target of ['cart','appearanceCart','cart']){
  await p.tap('[aria-controls="'+target+'"].combinedCost')
+ await p.setViewportSize({width:height,height:width})
+ await p.waitForSelector('#rotate')
+ await p.waitForFunction(()=>document.querySelector('#rotate p').textContent.includes('előnézet megmaradt'))
+ await p.setViewportSize({width,height})
+ await p.waitForFunction(id=>document.activeElement===document.querySelector('#'+id+' .combinedCost'),target)
+ assert.equal(await p.locator('#cart .undoPlan').count(),1)
+ assert.equal(await p.getAttribute('#cart .combinedCost','data-count'),'5')
  assert(await p.locator('#'+target+' .combinedCost').evaluate(el=>{
   const r=el.getBoundingClientRect()
   return document.activeElement===el&&[r.top+2,r.bottom-2].every(y=>document.elementFromPoint(r.left+10,y)===el)
@@ -171,6 +178,8 @@ for(const [width,height] of [[844,320],[667,280],[568,250]]){
  assert(await p.locator('#shiftLights').evaluate(el=>el.clientHeight>0&&el.scrollWidth<=el.clientWidth&&el.getBoundingClientRect().bottom<=innerHeight))
 }
 await p.setViewportSize({width:375,height:667});await p.waitForTimeout(200);assert(await p.isVisible('#rotate'))
+assert.match(await p.innerText('#rotate p'),/Büntetés nélkül/)
+await p.evaluate(()=>document.querySelector('#startRace').click())
 await p.setViewportSize({width:667,height:375});await p.waitForTimeout(200);assert(await p.isEnabled('#startRace'));assert(!await p.isVisible('#gas'))
 assert.match(await p.innerText('#raceStatus'),/büntetés nélkül/)
 await p.tap('#startRace')

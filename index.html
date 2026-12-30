@@ -2227,7 +2227,7 @@ function resetRace(){
  if(!mode)$('distance').value=freeDistance();
  raceMenu();$('startRace').textContent='RAJT INDÍTÁSA';
  clearTimeout(timer);cancelAnimationFrame(frame);cancelAnimationFrame(raf);staging=false;shiftTime=0;$('split').textContent='Rajtnál a gázzal tartsd a zöld sávot!';running=false;finished=false;gas=false;braking=false;nitro=false;nitroRemaining=nitroDuration;updateNitroGauge();gear=1;speed=0;rpm=900;dist=0;aiDist=0;aiSpeed=0;elapsed=0;track=+$('distance').value||402.336;if(!mode)$('raceTitle').textContent='Párharc • '+$('distance').selectedOptions[0].textContent.split(' •')[0];$('speed').textContent='0 km/h';$('rpm').textContent='900';$('elapsed').textContent='0.00 s';updateRaceDistance();resetSplitMarks();$('raceStatus').textContent='Állj készen a rajtra!';$('startRace').disabled=false;['l1','l2','l3','l4'].forEach(id=>$(id).className='light');meter();drawTrack()}
-function startRace(){if(!carOwned(activeModel().id))return;resetRace();raceMenu(true);const playerId=activeModel().id||0;const candidates=CARS.filter(c=>c.id!==playerId);rivalModel=candidates[Math.floor(Math.random()*candidates.length)]||CARS[1];aiPower=mode?cups[mode].pace+round()*.085:.78+Math.min(.42,rivalModel.hp/1000)+Math.random()*.08;$('raceStatus').textContent='Ellenfél: '+rivalModel.name+' • Felkészülés…';$('startRace').disabled=true;staging=true;
+function startRace(){if(portrait.matches||!carOwned(activeModel().id))return;resetRace();raceMenu(true);const playerId=activeModel().id||0;const candidates=CARS.filter(c=>c.id!==playerId);rivalModel=candidates[Math.floor(Math.random()*candidates.length)]||CARS[1];aiPower=mode?cups[mode].pace+round()*.085:.78+Math.min(.42,rivalModel.hp/1000)+Math.random()*.08;$('raceStatus').textContent='Ellenfél: '+rivalModel.name+' • Felkészülés…';$('startRace').disabled=true;staging=true;
  referenceRev=bestLaunchRev();
  if(referenceRev!==null){
   const marker=$('recordNeedle');
@@ -2418,8 +2418,26 @@ function renderCatalog(){nearDealer.disconnect();const q=($('carSearch').value||
  }}});document.querySelectorAll('[data-car]').forEach(b=>b.onclick=()=>{const id=+b.dataset.car,c=CARS[id];if(carOwned(id)){state.activeCarId=String(id);if(id===0)state.hasCivic=true;state.active=id===0?'civic':String(id);save();render();$('dealerMessage').textContent=c.name+' kiválasztva a garázsban.'}else if(state.money>=c.price){state.money-=c.price;if(!state.ownedCars.includes(String(id)))state.ownedCars.push(String(id));if(id!==0&&!state.carBuilds[String(id)])buildFor(String(id)).paint=factoryPaint(c);
  state.activeCarId=String(id);if(id===0)state.hasCivic=true;state.active=String(id);save();render();$('dealerMessage').textContent=c.name+' megvásárolva és a garázsba került.'}else{$('dealerMessage').textContent='Nincs elég kredit ehhez az autóhoz.'}renderCatalog()})} $('carSearch').addEventListener('input',renderCatalog);$('carFilter').addEventListener('change',renderCatalog);
 const portrait=matchMedia('(orientation:portrait) and (pointer:coarse),(orientation:portrait) and (max-width:600px)');
+// Hiding the landscape UI can clear focus before the orientation event.
+let cartFocus=null;
+document.addEventListener('focusin',event=>{
+ cartFocus=event.target.closest('.combinedCost')
+});
 portrait.addEventListener('change',()=>{
- if(!portrait.matches)return;
+ if(!portrait.matches){
+  const target=cartFocus;
+  if(target?.isConnected&&$('tune').classList.contains('active')){
+   target.scrollIntoView({block:'center',inline:'nearest'});
+   target.parentElement.scrollTop=0;
+   target.focus({preventScroll:true})
+  }
+  return
+ }
+ const tuning=$('tune').classList.contains('active');
+ $('rotate').querySelector('p').textContent=staging||running?
+  'A futam megszakadt. Büntetés nélkül újra rajtolhatsz.':
+  tuning&&document.querySelector('.undoPlan')?'Az előnézet megmaradt. Fordítsd vissza a telefont a folytatáshoz.':
+  tuning&&document.querySelector('[data-remove]')?'A kosár tartalma megmaradt.':'A játék fekvő nézetben indul.';
  if($('viewer').open)$('viewer').close();
  interruptRace()
 });
