@@ -114,7 +114,7 @@ await p.route('**/index.html',r=>r.fulfill({contentType:'text/html',body:fs.read
  }
  b.gearbox=saved;resetRace()
  return results
-},drawBody,finishFrame,render,tie(){
+},drawBody,finishFrame,finishMargin,render,tie(){
  resetRace();elapsed=10;
  const result=finishFrame(track,track-1,track+1,track-2,track+2)
  dist=result.distance;aiDist=result.rivalDistance
@@ -264,6 +264,13 @@ await click('[data-tab=race]')
 const target=p.locator('#targetTime')
 const badge=p.locator('#slip .track-record')
 assert.deepStrictEqual(await p.evaluate(()=>api.checkControls()),[[2,true,true,true],[2,false,false,false]])
+assert.deepStrictEqual(await p.evaluate(()=>[0,75,99.999,100].map(d=>api.finishMargin(100,d,100))),[
+ 'Hátrány • 100.00 m a célig • 0.0% teljesítve',
+ 'Hátrány • 25.00 m a célig • 75.0% teljesítve',
+ 'Hátrány • < 0.01 m a célig • 99.9% teljesítve',
+ 'Holtverseny • 0.00 m'
+])
+assert.equal(await p.evaluate(()=>api.finishMargin(100,100,99.999)),'Előny • < 0.01 m')
 const finish=(...args)=>p.evaluate(args=>api.finishFrame(100,...args),args)
 assert.deepStrictEqual(await finish(99,103,99,101),{won:true,tied:false,fraction:.25,distance:100,rivalDistance:99.5})
 assert.deepStrictEqual(await finish(99,101,99,103),{won:false,tied:false,fraction:.25,distance:99.5,rivalDistance:100})
@@ -348,7 +355,10 @@ assert.equal(await p.getAttribute('#modes button:nth-child(2)','aria-pressed'),'
 assert.equal(await p.evaluate(()=>api.state.cupRounds[1]),1)
 assert.equal(await target.innerText(),'1/8 mérföld • Rekord '+expected[0])
 assert.deepStrictEqual(await records(),expected)
-console.log(await run(false));assert.match(await p.innerText('#slip small'),/^Hátrány • /);assert.equal(await badge.count(),0);assert.equal(await p.locator("#slip div").count(),0);assert.equal(await p.evaluate(()=>api.state.cupRounds[1]),0)
+console.log(await run(false))
+assert.match(await p.innerText('#raceStatus'),/^VERESÉG • Ellenfél ideje /)
+assert.equal(await p.innerText('#slip small'),'Hátrány • 201.17 m a célig • 0.0% teljesítve')
+assert.equal(await badge.count(),0);assert.equal(await p.locator("#slip div").count(),0);assert.equal(await p.evaluate(()=>api.state.cupRounds[1]),0)
 assert.deepStrictEqual(await records(),expected)
 await checkShelf(1,0)
 await p.evaluate(()=>{api.activeBuild().engineSwap=4;api.activeBuild().tires=3})

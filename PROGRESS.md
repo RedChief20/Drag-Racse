@@ -205,3 +205,8 @@ A hét szín mintával és állapotjelzéssel választható. Az arany keret az e
 - A Célig műszer egész métereket mutat, az utolsó 100 méteren aranyszínű. Csak a saját célba éréskor mutat nullát.
 - Mindkét Chromium-teszt sikeres (cups és landscape). A szimuláció ellenőrizte a visszaszámlálást és a kiemelést, a fekvő nézet három méreten is elfért. 568×320-on mind a négy műszer tartalma elfért.
 - Következő lépés az ellenfél célba érésekor fennmaradó távolság megjelenítése az eredménylapon.
+
+## Célkülönbség és teljesített táv
+- Vereségnél külön felirat jelöli az ellenfél idejét. A meglévő hátrány mellett látható a teljesített százalék, és a szín jelzi az eredményt.
+- A cups és landscape Chromium-tesztek sikeresek. Álló autó, 75%, milliméteres különbség, holtverseny, tornák és három fekvő képernyőméret ellenőrizve.
+- Következő lépés a célkülönbség grafikus ábrázolása az eredménylapon.

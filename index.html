@@ -1662,6 +1662,15 @@ function recordWinningTime(){
  times[track]=seconds;
  return hasBest?'Új egyéni rekord! • '+(previous-seconds).toFixed(2)+' s javulás':'Első győztes idő ezen a távon!'
 }
+function finishMargin(line,player,rival){
+ if(player===rival)return 'Holtverseny • 0.00 m';
+ const gap=line-Math.min(player,rival);
+ const meters=(gap<0.01?'< 0.01':gap.toFixed(2))+' m';
+ if(player>rival)return 'Előny • '+meters;
+ // Never round an unfinished run up to 100%.
+ const percent=Math.min(99.9,100*player/line).toFixed(1);
+ return 'Hátrány • '+meters+' a célig • '+percent+'% teljesítve'
+}
 function raceMenu(locked=false,recordMessage=''){
  pedals.hidden=!locked;
  pedals.classList.toggle('waiting',locked);
@@ -1671,8 +1680,8 @@ function raceMenu(locked=false,recordMessage=''){
   $('slip').textContent=dist.toFixed(1)+' m • '+speed.toFixed(1)+' km/h • '+elapsed.toFixed(3)+' s';
   const margin=document.createElement('small');
   margin.style.display='block';
-  const gap=Math.abs(dist-aiDist);
-  margin.textContent=gap===0?'Holtverseny • 0.00 m':(dist>aiDist?'Előny':'Hátrány')+' • '+(gap>0&&gap<0.01?'< 0.01':gap.toFixed(2))+' m';
+  margin.textContent=finishMargin(track,dist,aiDist);
+  margin.style.color=dist<aiDist?'#ffb697':dist>aiDist?'#79edcf':'#ffda80';
   $('slip').append(margin);
   if(recordMessage){
    const badge=document.createElement('b');
@@ -1853,7 +1862,7 @@ function settleFinish({won,tied}){
   state.money+=reward+bonus;
   if(won)state.wins++;
   const result=won?'GYŐZELEM!':'VERESÉG';
-  $('raceStatus').textContent=result+' • '+elapsed.toFixed(2)+' mp • '+'+'+fmt(reward+bonus)+cup.message
+  $('raceStatus').textContent=result+(won?' • ':' • Ellenfél ideje ')+elapsed.toFixed(2)+' mp • '+'+'+fmt(reward+bonus)+cup.message
  }
  raceMenu(false,won?recordWinningTime():'');
  showPayout(reward,bonus,previousPoints);
