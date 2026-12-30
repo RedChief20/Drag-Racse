@@ -175,11 +175,14 @@ button,select{touch-action:manipulation;min-height:44px}
 #palette button[aria-pressed=true]{border-color:#ffda80;color:#ffda80}
 #palette button[data-owned=true]:not([aria-pressed=true]){color:#76e7d6}
 </style><style>
-:is(#rimPicker,#spoilerPicker,#decalPicker,#hoodPicker){display:grid;grid-template-columns:repeat(auto-fit,minmax(78px,1fr));gap:5px;margin-top:6px}
-:is(#rimPicker,#spoilerPicker,#decalPicker,#hoodPicker) button{display:grid;justify-items:center;gap:3px;padding:5px 2px;background:#132328;color:#d1deda;border:2px solid #3d5357;font:bold 11px monospace}
-:is(#rimPicker,#spoilerPicker,#decalPicker,#hoodPicker) canvas{width:48px;height:48px}
-:is(#rimPicker,#spoilerPicker,#decalPicker,#hoodPicker) small{font-size:11px;color:#76e7d6}
-:is(#rimPicker,#spoilerPicker,#decalPicker,#hoodPicker) [aria-pressed=true]{border-color:#ffda80;background:#223535}
+:is(#rimPicker,#spoilerPicker,#decalPicker,#hoodPicker,#kitPicker){display:grid;grid-template-columns:repeat(auto-fit,minmax(78px,1fr));gap:5px;margin-top:6px}
+:is(#rimPicker,#spoilerPicker,#decalPicker,#hoodPicker,#kitPicker) button{display:grid;justify-items:center;gap:3px;padding:5px 2px;background:#132328;color:#d1deda;border:2px solid #3d5357;font:bold 11px monospace}
+:is(#rimPicker,#spoilerPicker,#decalPicker,#hoodPicker,#kitPicker) canvas{width:48px;height:48px}
+:is(#rimPicker,#spoilerPicker,#decalPicker,#hoodPicker,#kitPicker) small{font-size:11px;color:#76e7d6}
+:is(#rimPicker,#spoilerPicker,#decalPicker,#hoodPicker,#kitPicker) [aria-pressed=true]{border-color:#ffda80;background:#223535}
+#kitPicker{grid-template-columns:repeat(auto-fit,minmax(min(100%,116px),1fr))}
+#kitPicker canvas{width:100%;max-width:190px;height:auto}
+#kitPicker button{min-width:0;grid-template-columns:minmax(0,1fr)}
 </style></head>
 <body>
 <div id="rotate" role="status"><b>DRAG RACSE</b><i></i><strong>Fordítsd oldalra a telefonod!</strong><p>A játék fekvő nézetben indul.</p></div>
@@ -217,7 +220,7 @@ button,select{touch-action:manipulation;min-height:44px}
 <div class="field"><label>Kuplung</label><select id="clutch"><option value="0">Gyári • ingyen</option><option value="1">Erősített • 500 ₡</option><option value="2">Kerámia • 1 100 ₡</option><option value="3">Verseny kuplung • 1 900 ₡</option></select></div></div><div id="cart" class="parts-cart" aria-live="polite"></div><div class="row" style="margin-top:12px"><strong id="tunePower">160 LE • 150 Nm</strong><div class="order"><output id="noteTune" aria-live="polite"></output><button id="undoTune">VISSZAÁLLÍTÁS</button><button class="primary" id="applyTune">FEJLESZTÉS MEGVÉTELE</button></div></div><div class="notice">ALKATRÉSZBOLT • 12 külön fejlesztési ág. Az alkatrészek autónként mentődnek, és a teljesítményre vagy a rajttapadásra is hatnak.</div><p class="muted">Az árlistán az alapárakat látod. Minden alkatrésznél csak a korábban elért legdrágább szint feletti különbözetet fizeted. Az olcsóbb szintek visszaszerelése ingyenes.</p>
 <div class="eyebrow" style="margin-top:20px">KÜLSŐ ÁTALAKÍTÁS</div><div class="carname">Karosszéria és felnik</div>
 <div class="grid2" style="margin-top:10px">
-<div class="field"><label>Karosszéria csomag</label><select id="bodykit"><option value="0">Gyári / OEM</option><option value="1">Street kit • 900 ₡</option><option value="2">Widebody • 1 800 ₡</option><option value="3">Drag spec • 2 600 ₡</option></select></div>
+<div class="field"><label for="bodykit">Karosszériacsomag</label><select id="bodykit"><option value="0">Gyári / OEM</option><option value="1">Street kit • 900 ₡</option><option value="2">Widebody • 1 800 ₡</option><option value="3">Drag spec • 2 600 ₡</option></select><div id="kitPicker" role="group" aria-label="Karosszériacsomagok"></div></div>
 <div class="field"><label for="rimStyle">Felni stílus</label><select id="rimStyle"><option value="0">Gyári</option><option value="1">Turbina / multi-spoke • 350 ₡</option><option value="2">Deep dish • 550 ₡</option><option value="3">Drag wheelie • 750 ₡</option></select><div id="rimPicker" role="group" aria-label="Felniminták"></div></div>
 <div class="field"><label for="spoilerLevel">Hátsó spoiler</label><select id="spoilerLevel"><option value="0">Gyári</option><option value="1">Ducktail • 400 ₡</option><option value="2">GT szárny • 700 ₡</option></select><div id="spoilerPicker" role="group" aria-label="Spoilerminták"></div></div>
 <div class="field"><label for="fitDecal">Matrica</label><select id="fitDecal"></select><div id="decalPicker" role="group" aria-label="Matricaminták"></div></div>
@@ -802,7 +805,7 @@ function drawCar(ctx,x,y,s,color,model){
  if(art61[model.id]&&atlas.naturalWidth)return drawDetailed(ctx,x,y,s,model.id,custom);
  const drop=(custom.stance||0)*4;
  const spriteKey=model.id===0&&!ctx.canvas.id.startsWith("preview-")?spriteFor(model):model.id===0?"civic-stock":null,baseSprite=spriteKey&&carSprites[spriteKey],sprite=baseSprite&&model&&model.id===0?paintedSprite(spriteKey,color):baseSprite;
- if(sprite&&sprite.complete!==false&&sprite.width||sprite&&sprite.naturalWidth){const sw=sprite.naturalWidth||sprite.width,sh0=sprite.naturalHeight||sprite.height;ctx.save();ctx.translate(x,y);ctx.scale(s,s);ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='medium';const sh=350*sh0/sw;ctx.save();ctx.translate(0,drop);ctx.scale(1,1-drop/sh);
+ if(sprite&&sprite.complete!==false&&(sprite.width||sprite.naturalWidth)){const sw=sprite.naturalWidth||sprite.width,sh0=sprite.naturalHeight||sprite.height;ctx.save();ctx.translate(x,y);ctx.scale(s,s);ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='medium';const sh=350*sh0/sw;ctx.save();ctx.translate(0,drop);ctx.scale(1,1-drop/sh);
  ctx.save();
  if(custom.spoilerLevel){
   ctx.beginPath();ctx.rect(0,0,350,sh);ctx.rect(0,0,37,33);ctx.clip('evenodd')
@@ -811,6 +814,16 @@ function drawCar(ctx,x,y,s,color,model){
  ctx.restore();
  drawSpoiler(ctx,custom.spoilerLevel,color,21,32,1);
  if(spriteKey.startsWith('civic-')&&spriteKey!=='civic-hatch'){
+  // The lowered stock sprite is shared with the street kit.
+  if(custom.bodykit===1||custom.bodykit===2){
+   const wide=custom.bodykit===2;
+   ctx.fillStyle='#10121c';
+   ctx.fillRect(100,sh-14,154,wide?9:7);
+   ctx.fillRect(308,sh-13,39,5);
+   ctx.fillStyle=tint(color,42);
+   ctx.fillRect(100,sh-14,154,2);
+   ctx.fillRect(308,sh-13,39,2)
+  }
   if(custom.bodykit===2){
    ctx.strokeStyle=tint(color,38);ctx.lineWidth=4;
    for(const x of [73,282]){ctx.beginPath();ctx.arc(x,sh-24,28,Math.PI,2*Math.PI);ctx.stroke()}
@@ -1092,7 +1105,8 @@ function partButtons(key,type){
  const status=document.createElement('small');
  button.type='button';
  button.dataset[type]=index;
- icon.width=icon.height=96;
+ icon.width=type==='kit'?288:96;
+ icon.height=type==='kit'?116:96;
  icon.setAttribute('aria-hidden','true');
  button.append(icon,option.textContent.split(/[•/]/)[0].trim(),status);
  button.onclick=()=>{
@@ -1103,7 +1117,7 @@ function partButtons(key,type){
  return button
  })
 }
-const pickers={hoodStyle:partButtons('hoodStyle','hood'),decal:partButtons('decal','decal'),rimStyle:partButtons('rimStyle','rim'),spoilerLevel:partButtons('spoilerLevel','spoiler')};
+const pickers={bodykit:partButtons('bodykit','kit'),hoodStyle:partButtons('hoodStyle','hood'),decal:partButtons('decal','decal'),rimStyle:partButtons('rimStyle','rim'),spoilerLevel:partButtons('spoilerLevel','spoiler')};
 function partCredit(build,key,list){
  return Math.max(build.paid?.[key]||0,list[build[key]]||0)
 }
@@ -1169,6 +1183,7 @@ function previewParts(group){
   compare.dataset.installed='false';
   compare.hidden=!owned||!changed;
   compare.textContent='Jelenlegi autó mutatása';
+  drawKitSamples(owned?draft:null);
   drawPartSamples('hoodStyle',owned?draft:null,-218,0,1);
   drawPartSamples('rimStyle',owned?draft:null,...wheelView(activeModel(),draft));
   drawPartSamples('spoilerLevel',owned?draft:null,5,5,.76);
@@ -1217,10 +1232,13 @@ function drawDraft(ctx,build,x,y,scale){
  drawingBuild=build;
  try{drawCar(ctx,x,y,scale,build.paint,activeModel())}finally{drawingBuild=previous}
 }
+function drawKitSamples(draft){
+ drawPartSamples('bodykit',draft,11,12,.76)
+}
 function drawPartSamples(key,draft,x,y,scale){
  pickers[key].forEach((button,index)=>{
   const ctx=button.firstElementChild.getContext('2d');
-  ctx.clearRect(0,0,96,96);
+  ctx.clearRect(0,0,ctx.canvas.width,ctx.canvas.height);
   if(draft)drawDraft(ctx,{...draft,[key]:index},x,y,scale)
  })
 }

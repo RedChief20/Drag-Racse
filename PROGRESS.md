@@ -119,3 +119,9 @@ A hét szín mintával és állapotjelzéssel választható. Az arany keret az e
 - A képes választó a saját autón mutatja a gyári, kiemelt és légbeömlős változatot. A rajzolás az autókép két pontján mért lejtéshez igazodik, a mérést képenként eltároljuk.
 - Chromium alatt sikeres a tests/hoods.cjs (mindegyik modellen három eltérő kép, gyári és ültetett futómű, a módosítás nem ér a kép széléhez), tests/cups.cjs (gombok, árak, visszavonás, kosár, mentés és torna), tests/wheels.cjs, tests/spoilers.cjs, tests/decals.cjs és tests/landscape.cjs. Hat modell képeit külön is ellenőriztem.
 - Következő lépés a karosszériacsomagok képes összehasonlítása.
+
+## Karosszériacsomagok összehasonlítása
+- Négy teljes oldalnézeti minta a tuningboltban. A kezdőautó Street és Widebody változata küszöböt és első toldatot kapott, így ültetve is megkülönböztethető a gyáritól.
+- A motorháztető rajzolásakor jelentkező hibát a részben betöltött képek kihagyásával javítottam. A tests/wheels.cjs szimulálja ezt, minden modellen ellenőrzi a négy különböző képet, a széleket, az ültetést és a minták törlését.
+- Chromium alatt a javítás után mind a hat csomag sikeres (wheels, cups, hoods, spoilers, decals, landscape). A kosár, fedezethiány, összehasonlítás, visszavonás és három fekvő méret is ellenőrizve.
+- Következő lépés a tuningbolt görgetésének és a teljes autó előnézete elérhetőségének ellenőrzése kis fekvő kijelzőn.

@@ -10,6 +10,14 @@ window.checkWheels=async ()=>{
  const sheet=document.createElement('canvas'),ctx=sheet.getContext('2d')
  sheet.width=384;sheet.height=576
  await atlas.decode()
+ // Dimensions can be available before the image is ready to paint.
+ state.activeCarId=0
+ const drag=carSprites['civic-drag']
+ try{
+  carSprites['civic-drag']={complete:false,naturalWidth:682,naturalHeight:230}
+  drawKitSamples({...blankBuild(),hoodStyle:2})
+ }finally{carSprites['civic-drag']=drag}
+ await drag.decode()
  const examples=[0,1,2,11,22,91]
  for(const car of CARS){
   const id=car.id
@@ -20,6 +28,17 @@ window.checkWheels=async ()=>{
   state.activeCarId=id
   for(const [stance,bodykit] of (id===0?[[0,0],[0,3],[2,2],[2,0]]:[[0,0],[2,0]])){
    const draft={...blankBuild(),stance,bodykit}
+   drawKitSamples(draft)
+   const kits=pickers.bodykit.map(btn=>btn.firstElementChild)
+   if(new Set(kits.map(icon=>icon.toDataURL())).size!==4)throw Error('Duplicate kit '+id+' stance '+stance)
+   for(const kit of kits){
+    const {width,height}=kit
+    const pixels=kit.getContext('2d').getImageData(0,0,width,height).data
+    for(let j=3;j<pixels.length;j+=4){
+     const x=(j-3)/4%width,y=Math.floor(j/(4*width))
+     if((!x||x===width-1||!y||y===height-1)&&pixels[j]>32)throw Error('Clipped kit '+id)
+    }
+   }
    drawPartSamples('rimStyle',draft,...wheelView(car,draft))
    const icons=pickers.rimStyle.map(btn=>btn.firstElementChild)
    if(new Set(icons.map(icon=>icon.toDataURL())).size!==4)throw Error('Missing wheel '+id)
@@ -42,6 +61,8 @@ window.checkWheels=async ()=>{
    })
   }
  }
+ drawKitSamples(null)
+ for(const button of pickers.bodykit)if(button.firstElementChild.getContext('2d').getImageData(0,0,288,116).data.some(Boolean))throw Error('Stale kit')
  return sheet.toDataURL()
 }
 render();resetRace();
