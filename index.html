@@ -272,6 +272,7 @@ button,select{touch-action:manipulation;min-height:44px}
 #tunePower span{color:#79edcf}
 #cart{margin:0;padding:5px 7px}
 #cart button{display:block;width:100%;margin-right:0;padding:4px}
+#cart .recordDelta span{white-space:nowrap}
 #cartTotal{background:#101b20;display:block}
 @media (orientation:landscape){
  #powerShop{grid-template-columns:minmax(0,1fr) clamp(224px,38vw,440px)}
@@ -1429,8 +1430,12 @@ function previewParts(group){
     const distance=freeDistance();
     if(recordCar(distance)){
      const label=distances.find(option=>option.value===distance).textContent.split(' •')[0];
-     const comparison=recordDelta(state.recordCars[distance],draft,label+' • Terv a rekordhoz képest: ');
-     if(comparison)$('cartTotal').after(comparison)
+     const comparison=recordDelta(state.recordCars[distance],draft,'Terv a rekordhoz képest • ');
+     if(comparison){
+      comparison.prepend(label+' • Rekord '+trackTime(distance),document.createElement('br'));
+      $('cartTotal').after(comparison);
+      $('cart').scrollTop=0
+     }
     }
    }
    drivePreview(power,b,draft)

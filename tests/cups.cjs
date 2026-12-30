@@ -583,9 +583,16 @@ await click('[data-tab=tune]')
 const comparison=p.locator('#cart .recordDelta')
 assert.equal(await comparison.count(),0)
 await p.selectOption('#engineSwap','4')
-assert.equal(await comparison.textContent(),'1/8 mérföld • Terv a rekordhoz képest: 0 LE • 0 Nm')
+await p.setViewportSize({width:568,height:320})
+assert.equal(await comparison.innerText(),'1/8 mérföld • Rekord '+fastest[0]+'\nTerv a rekordhoz képest • 0 LE • 0 Nm')
+await p.locator('#cart').evaluate(el=>{el.scrollTop=el.scrollHeight})
 await p.selectOption('#engineSwap','1')
 assert.equal(await comparison.locator('.down').count(),2)
+assert(await comparison.evaluate(el=>{
+ const cart=el.parentElement
+ return cart.scrollWidth<=cart.clientWidth && el.getBoundingClientRect().bottom<=cart.getBoundingClientRect().bottom &&
+ el.getBoundingClientRect().top>=document.querySelector('#cartTotal').getBoundingClientRect().bottom
+}))
 await click('#cart [data-remove=engineSwap]')
 assert.equal(await comparison.count(),0)
 await p.reload()

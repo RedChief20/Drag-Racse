@@ -310,3 +310,8 @@ A hét szín mintával és állapotjelzéssel választható. Az arany keret az e
 - A kosár a kiválasztott sima versenytávon ugyanazzal az autóval elért rekordhoz is mutatja a tervezett LE és Nm eltérését. Az utolsó módosítás törlésekor eltűnik. Frissült az offline gyorsítótár verziója.
 - Chromium landscape és cups sikeres. Az új tesztben javítottam az újratöltés utáni menüválasztást. Azonos és gyengébb motor, kosárból törlés és a rekord megőrzése ellenőrizve.
 - Következő lépés a rekordidő feltüntetése az összehasonlítás mellett és a kosár ellenőrzése kis fekvő kijelzőn. Valódi iPhone-os próba szükséges.
+
+## Rekordidő a tuningkosárban
+- A táv mellett látszik a rekordidő. A módosított terv összehasonlításakor a kosár visszagördül a tetejére, az értékek együtt maradnak a mértékegységgel.
+- A Chromium cups és landscape tesztek sikeresek. 568×320-as nézetben ellenőrizve a rekordidő, a görgetés utáni motorcsere, a fejléc alatti láthatóság és a vízszintes túlcsordulás.
+- Következő lépés több alkatrész együttes cseréjénél a vásárlás és a kosár kezelhetőségének vizsgálata alacsony fekvő nézetben. Valódi iPhone-os próba még szükséges.
