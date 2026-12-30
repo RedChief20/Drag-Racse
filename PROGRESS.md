@@ -335,3 +335,8 @@ A hét szín mintával és állapotjelzéssel választható. Az arany keret az e
 - Több lehetőségnél csillag és arany keret jelöli a kerethez legközelebbi megfizethető végösszeget adó törlést. Rövidebb, külön soros feliratok mindkét kosárban.
 - Chromium cups és landscape sikeres. Ellenőrizve öt külső tétel, több és egyetlen törlési lehetőség, kiemelés eltűnése, egysoros árak három fekvő méreten.
 - Következő lépés az azonos árú javaslatok és a kredithiány több tétel törlésével történő megoldásának tesztelése. Valódi iPhone-os próba szükséges.
+
+## Több tétel együttes kihagyása
+- Ha egy törlés kevés, mindkét kosár javaslatot ad a lehető legtöbb tétel megtartásával, majd a kerethez legközelebbi végösszeggel. Az ingyenes tételek maradnak. Nincs automatikus törlés.
+- Chromium cups és landscape sikeres. Azonos árú javaslatok, több tétel, újraszámítás és három fekvő nézet ellenőrizve. Külön 903 esetben teljes kombinációkereséssel is egyezett a darabszám és összeg.
+- Következő lépés a javasolt összeállítás egyérintéses előnézete visszavonással. Valódi iPhone-os próba szükséges.

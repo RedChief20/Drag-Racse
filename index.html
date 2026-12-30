@@ -231,7 +231,7 @@ button,select{touch-action:manipulation;min-height:44px}
 .parts-cart [data-remove=paint]::before{content:'';display:inline-block;width:12px;height:12px;background:var(--paint);border:1px solid #ccc;vertical-align:middle;margin-right:6px}
 .parts-cart button{margin:4px 5px 0 0}
 .parts-cart button:not(:has(.affordableWithout))::after,.affordableWithout::after{content:' ×';color:#ffb697}
-.affordableWithout{display:block;font:bold 12px/1.3 monospace;color:#ffda80}
+.budgetPlan,.affordableWithout{display:block;font:bold 12px/1.3 monospace;color:#ffda80}
 .parts-cart button.closestBudget{border-color:#ffda80;background:#363322}
 .closestBudget .affordableWithout::before{content:'★ '}
 .parts-cart button:hover,#partsList button:hover{border-color:#79edcf}
@@ -1224,6 +1224,25 @@ for(const key of groups.Tune){
  select.after(shelf)
 }
 department('Motor');
+// Keep the most parts, then choose the smallest reduction that covers the shortfall.
+function budgetPlan(changes,charges,shortfall){
+ const paid=changes.filter(key=>charges[key]>0);
+ let best=null;
+ function search(start,keys,sum){
+  if(sum>=shortfall){
+   if(keys.length<changes.length&&(!best||keys.length<best.keys.length||
+      (keys.length===best.keys.length&&sum<best.sum)))best={keys,sum};
+   return
+  }
+  if(best&&keys.length>=best.keys.length)return;
+  for(let i=start;i<paid.length;i++){
+   const key=paid[i];
+   search(i+1,[...keys,key],sum+charges[key])
+  }
+ }
+ search(0,[],0);
+ return best
+}
 function updateCart(group,b,next,price,charges){
  const overBudget=price>state.money&&carOwned(activeModel().id);
  const changes=groups[group].filter(key=>String(next[key])!==String(b[key]??0));
@@ -1279,7 +1298,18 @@ function updateCart(group,b,next,price,charges){
   const free=items.filter(item=>!charges[item.dataset.remove]).length;
   if(free)total.textContent+=' • '+free+' ingyenes'
  }
- cart.replaceChildren(total,...items)
+ cart.replaceChildren(total,...items);
+ if(overBudget&&!options.length&&changes.length>2){
+  const plan=budgetPlan(changes,charges,price-state.money);
+  if(plan){
+   const hint=document.createElement('small');
+   hint.className='budgetPlan';
+   const names=plan.keys.map(key=>partField(key).previousElementSibling.textContent.trim());
+   hint.textContent=names.join(' + ')+' nélkül • '+fmt(price-plan.sum);
+   total.after(hint);
+   cart.scrollTop=0
+  }
+ }
 }
 const paintPrice=250;
 function ownedPaints(build){
