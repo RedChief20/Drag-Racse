@@ -150,3 +150,8 @@ A hét szín mintával és állapotjelzéssel választható. Az arany keret az e
 - A bolt a három másodperces keretet és a kapcsolható gyorsítási bónuszt (+22%, +38%, +55%) mutatja. A korábbi LE-számítás megmaradt. Gázelvétel és váltási szünet alatt nem fogy nitró. Az utolsó képkockán csak a maradék időre jár a bónusz, így a nitrós futamidők változhatnak.
 - Chromium alatt a tests/cups.cjs és tests/landscape.cjs sikeres. Nitró nélküli és három felszerelt szint 25/60/120 időlépéssel másodpercenként, váltás, rajtbónusz, részleges kifogyás, kosár, fedezethiány, tornák és három fekvő méret ellenőrizve. Az 568×320-as nézetet képen is ellenőriztem.
 - Következő lépés a verseny közbeni nitrókészlet grafikus kijelzése.
+
+## Nitrószintjelző verseny közben
+- A nitrógombon tíz szegmens, hátralévő idő és tényleges fogyást jelző fény látszik. Az utolsó másodpercben sárga a sáv. A hiányzó és az üres tartály külön jelzést kap. Új futamkor azonnal frissül a kijelzés és a gomb állapota.
+- Chromium alatt a tests/cups.cjs és tests/landscape.cjs sikeres. Ellenőrizve a hiányzó, teli, fél-, negyed- és üres készlet, újratöltés, vásárlás, torna és három fekvő méret. 568×320-on két érintéssel egyszerre használtam a gázt és a nitrót kifogyásig, képen is ellenőriztem a sárga jelzést. Fizikai iPhone-on nem teszteltem.
+- Következő lépés a felhasznált nitró idejének megjelenítése a futam eredménylapján.

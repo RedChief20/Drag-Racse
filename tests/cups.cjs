@@ -5,7 +5,19 @@ try{
 let p=await b.newPage({serviceWorkers:'block'}),errors=[];
 await p.route('**/*',r=>!r.request().url().startsWith('http://127.')?r.abort():r.fulfill({path:'.'+new URL(r.request().url()).pathname}));p.setDefaultTimeout(5000)
 p.on('pageerror',e=>{errors.push(e);console.log(e.message)});
-await p.route('**/index.html',r=>r.fulfill({contentType:'text/html',body:fs.readFileSync('index.html','utf8').replace('render();resetRace();\nif(',`window.api={launchSeconds,checkNitro(){
+await p.route('**/index.html',r=>r.fulfill({contentType:'text/html',body:fs.readFileSync('index.html','utf8').replace('render();resetRace();\nif(',`window.api={gauge(){
+ const b=activeBuild(),saved=b.nitroLevel
+ const read=()=>[$('nitroLeft').textContent,$('nitro').disabled,$('nitroGauge').hidden,$('nitroFill').style.transform,$('nitro').dataset.low,$('nitro').dataset.flow]
+ b.nitroLevel=0;resetRace()
+ const result=[read()]
+ b.nitroLevel=1;resetRace();result.push(read())
+ for(const left of [1.5,.75,0]){
+  nitroRemaining=left;updateNitroGauge(true);result.push(read())
+ }
+ resetRace();result.push(read())
+ b.nitroLevel=saved;resetRace()
+ return result
+},launchSeconds,checkNitro(){
  for(const [nitroLevel,bonus] of [0,.22,.38,.55].entries()){
   const build={nitroLevel}
   for(const fps of [25,60,120]){
@@ -76,6 +88,15 @@ await p.evaluate(()=>{
   if(Math.abs(partial-(.005*multiplier+.01))>1e-9)throw Error('Shift at launch cutoff')
  }
 })
+const tank=await p.evaluate(()=>api.gauge())
+assert.deepEqual(tank.slice(0,5),[
+ ['Nincs',true,true,'scaleX(0)','false','false'],
+ ['3,0 s',false,false,'scaleX(1)','false','false'],
+ ['1,5 s',false,false,'scaleX(0.5)','false','true'],
+ ['0,8 s',false,false,'scaleX(0.25)','true','true'],
+ ['Üres',true,false,'scaleX(0)','false','false']
+])
+assert.deepEqual(tank[5],tank[1])
 await p.evaluate(()=>api.checkNitro())
 assert.deepEqual(await p.evaluate(()=>api.shiftDelays()),[350,80,80,350,350,60,60,350,350,40,40,350])
 assert.equal(await p.innerText('#partCount'),'Gyári')
