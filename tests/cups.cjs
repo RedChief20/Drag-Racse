@@ -129,8 +129,15 @@ await p.route('**/index.html',r=>r.fulfill({contentType:'text/html',body:fs.read
  return [before,after]
 },record(ms){reactionMs=ms;finishReaction();return state.bestReactionMs},run(win){
  startRace();clearTimeout(timer);cancelAnimationFrame(frame);staging=false;running=true;gas=win;launchFactor=1.32;if(!mode)aiPower=0.45; // Fixed opponent for repeatable split checks.
+ const marks=[...document.querySelectorAll('#race .splitMark')];
+ const expected=[18.288,201.168,402.336,804.672].filter(m=>m<track);
+ if(marks.length!==expected.length||marks.some((m,i)=>Math.abs(parseFloat(m.style.left)-expected[i]/track*100)>.001))throw Error('Split positions');
+ function checkMarks(){
+  if(marks.some((m,i)=>m.classList.contains('passed')!==(i<splits.length)||m.classList.contains('next')!==(i===splits.length)))throw Error('Split highlight')
+ }
+ checkMarks();
  const meters=track;let time=last;
- for(let i=0;running&&i<5000;i++){if(running&&splits.length>1&&$('liveSplit').textContent!==splits.at(-1))throw Error('Stale split');if(rpm>6100&&gear<5)$('shift').click();loop(time+=40);cancelAnimationFrame(raf)}
+ for(let i=0;running&&i<5000;i++){if(running&&splits.length>1&&$('liveSplit').textContent!==splits.at(-1))throw Error('Stale split');if(rpm>6100&&gear<5)$('shift').click();loop(time+=40);cancelAnimationFrame(raf);checkMarks()}
  if(running)throw Error('timeout');return [meters,$('raceStatus').textContent,state.money]
  }};render();resetRace();
 if(`)}))
