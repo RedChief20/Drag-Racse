@@ -109,3 +109,8 @@ A hét szín mintával és állapotjelzéssel választható. Az arany keret az e
 - A négy matricaminta az aktív autó ajtaját mutatja a próbált fényezéssel és futóművel. A jelenlegi és a tervezett külső között a kosár megtartásával lehet váltani. Új választáskor az előnézet tér vissza.
 - Chromium alatt sikeres a tests/decals.cjs (minden modellen eltérő minták gyári és ültetett futóművel, az első csíkozás széleinek vizsgálata), tests/cups.cjs (fényezés, visszavonás, összehasonlítás, vásárlás, mentés, torna), tests/spoilers.cjs és tests/landscape.cjs (három fekvő méret).
 - Következő lépés a gyári felnik megjelenítése a saját autó kerékkivágásával a jelképes ikon helyett.
+
+## Felnik az autó saját kerekén
+- A választó mind a négy mintát az autó első kerekén mutatja. A kezdőautó gyári, ültetett és drag képéhez külön kerékközéppont tartozik. Ültetéskor a tuningfelni kör alakú marad.
+- Chromium alatt sikeres a tests/wheels.cjs (minden modell gyári és ültetett futóművel, a kezdőautón további karosszériacsomagok, eltérő képek, a módosított terület középpontja és arányai), tests/decals.cjs, tests/spoilers.cjs, tests/landscape.cjs és tests/cups.cjs. Hat modell előnézeteit képen is ellenőriztem.
+- Következő lépés a motorháztető-választó képes előnézete és illeszkedésének ellenőrzése.
