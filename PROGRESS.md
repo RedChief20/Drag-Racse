@@ -140,3 +140,8 @@ A hét szín mintával és állapotjelzéssel választható. Az arany keret az e
 - A kosár a gumi és kuplung folyamatos tapadási szorzóját a gyárihoz viszonyítva jelzi, a rövid rajtbónusz nélkül. A pontos váltás gyári, rövid és versenyváltóval 80, 60 és 40 ms. Hibás váltásnál maradt 350 ms. A váltás végén csak a képkocka fennmaradó idejében gyorsul az autó, így a korábbi időeredmények kissé eltérhetnek.
 - Chromium alatt a tests/cups.cjs és tests/landscape.cjs sikeres. Három váltó, négy fordulatszám-határérték, 25/60/120 képkocka másodpercenként, három fekvő méret, kosár, visszavonás, vásárlás és torna. Az 568×320-as nézetet képen is ellenőriztem.
 - Következő lépés a kuplung külön rajtbónuszának megjelenítése.
+
+## Kuplung rajtbónusza
+- A Hajtás részben a kuplung cseréjekor külön látszik az első 1,2 s rajtszorzójához adott érték. A verseny ugyanazt a bónuszt használja. A határt átlépő képkockán csak az időablakba eső, váltással meg nem szakított rész kapja a rajtszorzót. Ez kissé módosíthatja a futamidőket.
+- Chromium alatt sikeres a tests/cups.cjs és a tests/landscape.cjs. A rajtszámítás külön tesztje négy kuplungszintet, három rajtszorzót, 24/25/60/120 időlépést másodpercenként és a határra eső váltást ellenőrizte. A vásárlás, visszavonás, torna és három fekvő méret is rendben volt.
+- Következő lépés a nitró gyorsítási bónuszának és időkeretének előnézete.

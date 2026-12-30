@@ -5,7 +5,7 @@ try{
 let p=await b.newPage({serviceWorkers:'block'}),errors=[];
 await p.route('**/*',r=>!r.request().url().startsWith('http://127.')?r.abort():r.fulfill({path:'.'+new URL(r.request().url()).pathname}));p.setDefaultTimeout(5000)
 p.on('pageerror',e=>{errors.push(e);console.log(e.message)});
-await p.route('**/index.html',r=>r.fulfill({contentType:'text/html',body:fs.readFileSync('index.html','utf8').replace('render();resetRace();\nif(',`window.api={shiftDelays(){
+await p.route('**/index.html',r=>r.fulfill({contentType:'text/html',body:fs.readFileSync('index.html','utf8').replace('render();resetRace();\nif(',`window.api={launchSeconds,shiftDelays(){
  const b=activeBuild(),saved=b.gearbox,results=[]
  for(const level of [0,1,2]){
   b.gearbox=level
@@ -46,6 +46,18 @@ if(`)}))
 await p.setViewportSize({width:844,height:390})
 await p.goto('http://127.0.0.1:8765/index.html')
 const click=s=>p.click(s),mode=i=>click('#modes button:nth-child('+(i+1)+')'),run=win=>p.evaluate(w=>api.run(w),win)
+await p.evaluate(()=>{
+ for(const clutch of [0,1,2,3])for(const factor of [.7,.8,1.32]){
+  const multiplier=factor+[0,.035,.07,.105][clutch]
+  for(const fps of [24,25,60,120]){
+   let total=0
+   for(let i=1;i<=2*fps;i++)total+=api.launchSeconds(i/fps,1/fps,factor,{clutch})
+   if(Math.abs(total-(1.2*multiplier+.8))>1e-9)throw Error('Launch duration '+fps)
+  }
+  const partial=api.launchSeconds(1.21,.015,factor,{clutch})
+  if(Math.abs(partial-(.005*multiplier+.01))>1e-9)throw Error('Shift at launch cutoff')
+ }
+})
 assert.deepEqual(await p.evaluate(()=>api.shiftDelays()),[350,80,80,350,350,60,60,350,350,40,40,350])
 assert.equal(await p.innerText('#partCount'),'Gyári')
 await click('#installed summary')
