@@ -44,3 +44,6 @@ Az első célba érés pillanatára interpoláljuk a futamidőt, a sebességet �
 
 ## Holtverseny és karriercél
 Azonos áthaladási időnél a futam beleszámít a versenyszámba, kredit és győzelem nélkül. A kupaforduló megmarad, újra lehet futni. A garázs a következő szinthez hiányzó hírnévpontokat mutatja. A tests/cups.cjs és tests/landscape.cjs Chromium alatt sikeres. Ellenőriztük a valódi és közel azonos befutást, a döntetlen utáni mentést és újratöltést, a karrierszintet, a négy távot, a három tornát és az érintésvezérlést. Következő lépés a kupák trófeáinak összesítése a garázsban.
+
+## Garázs és trófeák
+A profil a mentett trófeákat összesítve és tornánként mutatja. Egy érintéssel megnyitható a rajtképernyő az elért fordulónál. Új karakter megerősítésekor a kezdőautó, tuning, rekordok és kupák adatszerkezete is létrejön. A tests/cups.cjs és tests/landscape.cjs Chromium alatt sikeres. Három kupagyőzelmet, újratöltést, folytatást, a törlés elutasítását és jóváhagyását külön tesztmentéssel ellenőriztük. Következő lépés a kupák fődíjának és következő távjának megjelenítése a trófeák mellett.
