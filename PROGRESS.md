@@ -395,3 +395,8 @@ A hét szín mintával és állapotjelzéssel választható. Az arany keret az e
 - A nyomva tartott nitró és gáz mellett a váltás kezdetén azonnal megjelenik a VÁLTÁS felirat. A felolvasott címke is jelzi a szünetet. A gyorsítás visszatérésekor újra a felszerelt fokozat százaléka látszik.
 - Chromium cups és landscape sikeres. Mindhárom fokozatnál (+22%, +38%, +55%) ellenőrizve a kijelzés, a váltás alatt megmaradó 3 s töltet, a váltást követő 0,01 s fogyasztás és az alapállapot visszaállása.
 - Következő lépés a váltás alatt felengedett nitró és a töltet utolsó pillanatában végzett váltás vizsgálata. Fizikai iPhone-os próba szükséges.
+
+## Nitró felengedése váltáskor
+- A nitrógomb az első lenyomáskor és az utolsó érintés felengedésekor azonnal frissül. Váltás alatt felengedve a VÁLTÁS jelzés rögtön eltűnik.
+- Chromium cups és landscape sikeres. Mindhárom fokozaton 5 ms maradék töltet felengedve megmarad, nyomva tartva csak váltás után fogy el. Ellenőrizve a gyorsítás mértéke, a gáz és az üres tartály jelzése.
+- Következő lépés a nitró újbóli lenyomása ugyanazon váltáson belül, több érintéssel és megszakítással. Fizikai iPhone-os próba szükséges.

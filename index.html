@@ -2383,8 +2383,16 @@ function hold(el,on,off){
 const throttleInput=hold($('gas'),pressGas,()=>gas=false);
 const brakeInput=hold($('brake'),()=>braking=true,()=>braking=false);
 const nitroInput=hold($('nitro'),()=>{
- if(activeBuild().nitroLevel>0&&nitroRemaining>0)nitro=true
-},()=>nitro=false);
+ if(activeBuild().nitroLevel>0&&nitroRemaining>0){
+  nitro=true;
+  updateNitroGauge()
+ }
+},()=>{
+ const wasPressed=nitro;
+ nitro=false;
+ // Emptying the tank already refreshes the gauge and clears the nitro input.
+ if(wasPressed&&running&&nitroRemaining>0)updateNitroGauge()
+});
 function releasePedals(){
  throttleInput.clear();
  brakeInput.clear();

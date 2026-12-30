@@ -40,6 +40,25 @@ await p.route('**/index.html',r=>r.fulfill({contentType:'text/html',body:fs.read
  resetRace()
  rows.push(read())
  return rows
+},lastBoost(level,release){
+ const b=activeBuild(),saved=b.nitroLevel
+ b.nitroLevel=level
+ resetRace()
+ running=gas=true
+ gear=1
+ rpm=6000
+ nitroRemaining=.005
+ nitroInput.press(1)
+ $('shift').click()
+ const delay=shiftTime
+ if(release)nitroInput.release(1)
+ const title=$('nitroTitle').textContent
+ const seconds=accelerationSeconds(2,delay+.02,1,b)
+ updateNitroGauge(nitroRemaining<.005)
+ const result={title,seconds,left:nitroRemaining,gas,nitro,disabled:$('nitro').disabled,label:$('nitroLeft').textContent}
+ b.nitroLevel=saved
+ resetRace()
+ return result
 },checkNitro(){
  for(const [nitroLevel,bonus] of [0,.22,.38,.55].entries()){
   const build={nitroLevel}
@@ -282,6 +301,13 @@ assert.deepEqual(tank.slice(0,5),[
 assert.deepEqual(tank[5],tank[1])
 await p.evaluate(()=>api.checkNitro())
 for(const [level,boost] of [[1,'+22%'],[2,'+38%'],[3,'+55%']]){
+ for(const release of [true,false]){
+  const {seconds,...status}=await p.evaluate(([l,r])=>api.lastBoost(l,r),[level,release])
+  assert.deepEqual(status,{title:release?'NITRO':'VÁLTÁS',left:release ? .005 : 0,gas:true,nitro:false,
+   disabled:!release,label:release?'0,1 s':'Üres'})
+  const expected=.02+(release?0:.005*parseInt(boost)/100)
+  assert(Math.abs(seconds-expected)<1e-9)
+ }
  const rows=await p.evaluate(level=>api.shiftBoost(level),level)
  assert.deepEqual(rows,[
   [boost,'false','true',3],
