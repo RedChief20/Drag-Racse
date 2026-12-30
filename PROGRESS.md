@@ -360,3 +360,8 @@ A hét szín mintával és állapotjelzéssel választható. Az arany keret az e
 - Két nem üres kosár esetén mindkettőben látszik az együttes ár és a maradék vagy hiányzó kredit. A külön megfizethető kosár továbbra is megvásárolható.
 - Chromium cups és landscape sikeres. Ellenőrizve 400 kredit hiány, pontos fedezet, 1150 kredit maradvány, vásárlás és visszaállítás utáni eltűnés, három fekvő méretben a sorok szélessége.
 - Következő lépés a két kosár közötti gyors váltás a közös összeg megérintésével. Valódi iPhone-os próba szükséges.
+
+## Gyors váltás a kosarak között
+- A közös ár gombként a másik tuningkosárhoz görget, és oda helyezi a fókuszt. Nyíl jelzi az irányt, a felolvasott címke tartalmazza a célt és az összegeket.
+- Chromium cups és landscape sikeres. Három fekvő méretben mindkét irányban ellenőrizve a fókusz, a legalább 44 px magas gomb érinthetősége, a külső kosár összege és az egyenleg.
+- Következő lépés a kosárváltás tesztelése hosszú listával és aktív költségkeret-előnézettel. Fizikai iPhone-os próba szükséges.

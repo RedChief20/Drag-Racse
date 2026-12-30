@@ -90,6 +90,17 @@ await p.tap('[data-spoiler="1"]')
 await p.tap('#palette [data-color="#c52f3b"]')
 assert.equal(await p.innerText('#appearanceTotal'),'2 tétel • 650 ₡')
 assert(await p.locator('.combinedCost').evaluateAll(lines=>lines.length===2&&lines.every(el=>el.clientWidth>0&&el.scrollWidth<=el.clientWidth&&el.innerText.includes('1150 ₡'))))
+const moneyBeforeJump=await p.innerText('#money')
+for(const [from,to] of [['appearanceCart','cart'],['cart','appearanceCart']]){
+ await p.tap('#'+from+' .combinedCost')
+ assert(await p.locator('#'+to+' .combinedCost').evaluate(el=>{
+  const r=el.getBoundingClientRect()
+  return el===document.activeElement&&r.height>=44&&r.bottom<=innerHeight&&
+   document.elementFromPoint(r.left+r.width/2,r.top+r.height/2)===el
+ }))
+}
+assert.equal(await p.innerText('#money'),moneyBeforeJump)
+assert.equal(await p.innerText('#appearanceTotal'),'2 tétel • 650 ₡')
 await p.tap('#undoTune')
 assert.equal(await p.locator('.combinedCost').count(),0)
 assert(await p.locator('#appearanceCart').evaluate(el=>el.clientWidth>0&&el.scrollWidth<=el.clientWidth))

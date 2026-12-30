@@ -277,8 +277,11 @@ button,select{touch-action:manipulation;min-height:44px}
 #cart{margin:0;padding:5px 7px}
 #cart button{display:block;width:100%;margin-right:0;padding:4px}
 #cart .recordDelta span{white-space:nowrap}
-.combinedCost{display:block;color:#88f2da;font:bold 12px/1.35 monospace;overflow-wrap:anywhere}
-.combinedCost.shortfall{color:#ffa794}
+.parts-cart button.combinedCost{position:relative;display:block;width:100%;min-height:44px;margin-right:0;padding:4px 20px;background:#11292d;color:#88f2da;font:bold 12px/1.35 monospace;overflow-wrap:anywhere}
+.parts-cart button.combinedCost::after{content:'↓';position:absolute;right:6px;top:50%;transform:translateY(-50%);font-size:18px}
+#appearanceCart button.combinedCost::after{content:'↑'}
+.parts-cart button.combinedCost:focus{outline:2px solid #ffda80;outline-offset:-2px}
+.parts-cart button.combinedCost.shortfall{color:#ffa794}
 #appearanceTotal,#cartTotal{background:#101b20;display:block}
 @media (orientation:landscape){
  #powerShop{grid-template-columns:minmax(0,1fr) clamp(224px,38vw,440px)}
@@ -1491,11 +1494,25 @@ function updateCombinedCost(){
  const sum=totals.reduce((n,total)=>n+Number(total.dataset.price),0);
  const balance=state.money-sum;
  for(const total of totals){
-  const line=document.createElement('small');
+  const line=document.createElement('button');
+  line.type='button';
   line.className='combinedCost';
+  const toStyle=total===totals[0];
+  const target=toStyle?$('appearanceCart'):$('cart');
+  line.title=toStyle?'Ugrás a külső tuning kosarához':'Ugrás a teljesítménytuning kosarához';
+  line.setAttribute('aria-controls',target.id);
+  line.onclick=()=>{
+   const destination=target.querySelector('.combinedCost');
+   if(!destination)return;
+   if(!toStyle)$('tune').scrollTop=0;
+   target.scrollTop=0;
+   destination.scrollIntoView({block:'center',inline:'nearest'});
+   destination.focus({preventScroll:true})
+  };
   line.classList.toggle('shortfall',balance<0);
   line.append('Két kosár • '+fmt(sum),document.createElement('br'),
    balance<0?'Hiányzik '+fmt(-balance):'Marad '+fmt(balance));
+  line.setAttribute('aria-label',line.title+'. '+Array.from(line.childNodes,n=>n.textContent).filter(Boolean).join(', '));
   total.after(line)
  }
 }
