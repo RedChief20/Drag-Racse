@@ -99,3 +99,8 @@ A hét szín mintával és állapotjelzéssel választható. Az arany keret az e
 - A külső tuningban négy képes választás érhető el (matrica nélkül, Naplemente, Sarki fény, Grafit). A garázsban azonnali maradt a csere, a boltban ingyenes és visszavonható a próba. A korábbi minták azonosítói változatlanok.
 - Chromium alatt a tests/cups.cjs a felszerelt alkatrészek paneljének megnyitásával sikeres. Ellenőrizve a négy előnézet, külön kosártörlés, futómű megőrzése, mentés, díjmentesség, garázs és torna. A tests/landscape.cjs párhuzamos betöltési időtúllépés után külön futtatva mindhárom méreten sikeres. A tests/spoilers.cjs is sikeres.
 - Következő lépés a matricák elhelyezésének ellenőrzése eltérő karosszériákon.
+
+## Matricák illesztése
+- A csíkok helyét és méretét a kerékközéppontok és a keréksugár határozzák meg. Enyhe áttetszőség engedi át a karosszéria árnyalatait. Tizenkét modell képét összehasonlítottam.
+- A tests/decals.cjs az összes modellen ellenőrzi a három minta láthatóságát, eltérését és a karosszéria körvonalát gyári és ültetett futóművel, a képkockákból rajzolt modelleken a középre igazítást is. Chromium alatt sikeres, akárcsak a tests/spoilers.cjs, tests/landscape.cjs és tests/cups.cjs.
+- Következő lépés a matricaikonok megjelenítése az autó saját ajtóján a kiválasztott fényezéssel.

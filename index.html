@@ -670,7 +670,7 @@ function drawDetailed(g,x,y,s,id,b){
   g.fillStyle=tint(paint,-45);g.fillRect(851,h-10,111,19);
   g.fillStyle=b.hoodStyle===2?'#10131c':paint;g.fillRect(857,h-8,101,12)
  }
- if(b.decal){g.save();g.translate(103,a.cy-263);g.scale(3,3);stripe(g,b);g.restore()}
+ doorStripe(g,b,...a.wheels,a.cy,96)
  g.restore();
  if(b.rimStyle)for(const cx of a.wheels){
   g.save();g.translate(cx,a.cy+drop*(a.bottom-a.cy)/cv.height);g.scale(3.55,3.55);drawWheel(g,0,0,17);g.restore()
@@ -756,7 +756,7 @@ function render62(g,x,y,s,c,b,paint){
   box(f-55,h*.35,52,12,tint(paint,-32));box(f-54,h*.35,50,3,tint(paint,46));
   if(b.hoodStyle===2)box(f-16,h*.35+3,12,7,'#0b0c14')
  }
- if(b.decal){g.save();g.translate(w*.08,cy-142);g.scale(1.7,1.7);stripe(g,b);g.restore()}
+ doorStripe(g,b,a,f,cy,r)
  g.restore();
  if(b.rimStyle)for(const center of [a,f]){
   g.save();g.translate(center,cy+drop*r/h);g.scale(r/24,r/24);drawWheel(g,0,0,17);g.restore()
@@ -795,7 +795,7 @@ function drawCar(ctx,x,y,s,color,model){
    if(custom.hoodStyle===2){ctx.fillStyle='#798491';ctx.fillRect(284,36,5,4)}
   }
  }
- stripe(ctx,custom);
+ doorStripe(ctx,custom,spriteKey==="civic-drag"?67:73,282,sh-24,26);
  if(custom.rimStyle){
  const pair=({'civic-hatch':[57,280],'civic-drag':[67,282],'supra-coupe':[77,271],'evo-sedan':[74,277]})[spriteKey]||[73,282];
  for(const cx of pair)drawWheel(ctx,cx,sh-24,17)
@@ -835,6 +835,18 @@ function workshop(g){
  box(158,225,404,15,ink);
 }
 const decalColors=[null,['#ff5444','#ffaf34','#fff1ac'],['#6462ff','#24cbda','#cffff6'],['#131624','#81899b','#f5f6ff']];
+// Center the stripes between the arches and keep their bottom above the sill.
+function doorStripe(g,b,rear,front,cy,radius){
+ if(!b.decal)return;
+ const scale=Math.min((front-rear)/235,radius/32);
+ g.save();
+ g.translate((rear+front)/2,cy-radius*.49);
+ g.scale(scale,scale);
+ g.translate(-152.625,-72.5);
+ g.globalAlpha*=.93;
+ stripe(g,b);
+ g.restore()
+}
 function stripe(g,b){
  if(!b.decal)return;
  g.save();g.transform(1,0,-.55,1,0,0);
