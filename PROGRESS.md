@@ -405,3 +405,8 @@ A hét szín mintával és állapotjelzéssel választható. Az arany keret az e
 - A nitró jelzése gázfelengedéskor és váltás alatti újragyorsításkor azonnal frissül. Futam közben az N billentyű nyomva tartása is aktiválja a felszerelt nitrót.
 - Chromium cups és landscape sikeres. Mindhárom fokozaton szimulált megszakítás, ismételt lenyomás, két érintés, érintés és billentyű együttes használata, Ctrl+N mellőzése, váltás alatti töltet és utána 0,01 s fogyás ellenőrizve.
 - Következő lépés a verseny előtti irányítási súgó frissítése az új billentyűvel és érintéses tippekkel. Fizikai iPhone-os próba szükséges.
+
+## Irányítási súgó
+- A rajt melletti kérdőjel megnyitja az érintéses és billentyűzetes útmutatót. A nitró erejét és időtartamát az autó alapján mutatja, felszerelés nélkül a Hajtás részhez irányít. A pedálok billentyűparancsait a képernyőolvasó is elérheti.
+- Chromium cups és landscape sikeres. A kis nézetben rejtett bezárógomb javítása után három fekvő méreten ellenőrizve a nyitás és bezárás, nitróval a +22% és 3 s, Escape és a súgógomb elrejtése rajtkor.
+- Következő lépés az útmutató ellenőrzése elfordításkor és erősebb nitróval. Fizikai iPhone-os próba szükséges.
