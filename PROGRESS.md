@@ -215,3 +215,8 @@ A hét szín mintával és állapotjelzéssel választható. Az arany keret az e
 - Az eredménylapon két sáv mutatja a befutó pillanatát. A célkülönbség alapján nagyít, és felirattal jelzi a megjelenített szakaszt.
 - A cups és landscape Chromium-tesztek sikeresek. Győzelem, vereség, holtverseny, négy eltérő célkülönbség és három fekvő méret ellenőrizve. A grafikon 568×320 méreten is elfért.
 - Következő lépés a célfotóhoz az autók típusának feltüntetése az eredménylapon.
+
+## Fekvő vezérlés és befutó
+- Rajtindítástól mind a négy gomb látszik. Zöldig csak a gáz használható. A befutó sávjai mellett megjelennek a modellek.
+- Chromium cups és landscape sikeres. A nitróteszt elsőre korán indult, zöld jelzéshez igazítva sikeres. Gombok mérete és takarás ellenőrizve 844×320, 667×280 és 568×250 nézetben.
+- Pages még main. Következő lépés valódi iPhone-on ellenőrizni az elfordítást a javított verzióval.

@@ -54,7 +54,7 @@ button,select{touch-action:manipulation;min-height:44px}
 #stock [hidden],#cupInfo[hidden]{display:none}
 </style><style>
 #rotate,#race .pedals[hidden]{display:none}
-#race .pedals.waiting button:not(#gas){visibility:hidden}
+#race .pedals.waiting button:not(#gas){opacity:.55;pointer-events:none}
 #payout{display:grid;grid-template-columns:1fr auto;gap:2px 6px;border-top:1px solid #47615e;padding-top:4px;margin:5px 0 0;color:#d3e4e2}
 #payout dd{margin:0;text-align:right}
 #payout .highlight{color:#ffda80}
@@ -100,7 +100,7 @@ button,select{touch-action:manipulation;min-height:44px}
  .garagecols{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(0,1fr);gap:5px}
  .garagecols .panel{min-width:0}
  #tuneCanvas{max-height:34dvh;object-fit:contain}
- #race .panel{display:grid;height:100%;grid-template-columns:minmax(0,1fr) clamp(210px,32vw,420px);grid-template-rows: minmax(0,1fr) 4px 38px clamp(46px,15dvh,86px);gap:4px;padding:3px}
+ #race .panel{display:grid;height:100%;grid-template-columns:minmax(0,1fr) clamp(210px,32vw,420px);grid-template-rows:minmax(0,1fr) 7px 38px 46px;grid-template-rows:minmax(0,1fr) 7px 38px clamp(46px,15dvh,86px);gap:4px;padding:3px}
  #race .panel:has(.pedals[hidden]){grid-template-rows:minmax(0,1fr) 4px 38px 0}
  #race .panel:has(.pedals[hidden]):has(#slip[hidden]) .track{grid-row:1/4!important}
  #race .panel:has(.pedals[hidden]):has(#slip[hidden]) .racehud,#race .panel:has(.pedals[hidden]):has(#slip[hidden]) .progress{display:none}
@@ -1685,7 +1685,10 @@ function finishChart(line,player,rival){
   bar.max=range;
   bar.value=range-(line-distance);
   bar.setAttribute('aria-valuetext',distance===line?'Célban':(line-distance).toFixed(3)+' m a célig');
-  label.append(name,bar);
+  const model=document.createElement('b');
+  model.textContent=(name==='Te'?activeModel():rivalModel||CARS[1]).name;
+  model.style.gridColumn='1/-1';
+  label.append(model,name,bar);
   chart.append(label)
  }
  return chart
