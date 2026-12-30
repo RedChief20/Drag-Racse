@@ -58,6 +58,7 @@ button,select{touch-action:manipulation;min-height:44px}
 #payout{display:grid;grid-template-columns:1fr auto;gap:2px 6px;border-top:1px solid #47615e;padding-top:4px;margin:5px 0 0;color:#d3e4e2}
 #payout dd{margin:0;text-align:right}
 #payout .highlight{color:#ffda80}
+#nitroReport{display:block;color:#8de8ff;font-variant-numeric:tabular-nums}
 #slip .track-record{display:block;color:#ffda80}
 #slip{font: bold 12px/1.5 monospace;padding:6px;color:#75efce;background:#101b20;border-left:3px solid #75efce}
 #expand{min-width:42px;font:22px monospace;padding:3px;color:#75efce}
@@ -1228,6 +1229,10 @@ function launchSeconds(end,powered,factor,build){
  const overlap=Math.min(powered,Math.max(0,launchDuration-(end-powered)));
  return powered+overlap*(factor+clutchBonus(build)-1)
 }
+// A shift occupies the start of the frame. Only count powered time before the finish.
+function tankAtFinish(before,after,shiftAtStart,finishDt){
+ return Math.max(after,before-Math.max(0,finishDt-shiftAtStart))
+}
 function accelerationSeconds(end,dt,factor,build){
  const powered=poweredSeconds(dt);
  const base=launchSeconds(end,powered,factor,build);
@@ -1524,6 +1529,13 @@ function raceMenu(locked=false,recordMessage=''){
   launch.style.display='block';
   launch.textContent=reaction||'Nem volt gázadás';
   $('slip').append(launch);
+  if(activeBuild().nitroLevel){
+   const report=document.createElement('output');
+   report.id='nitroReport';
+   const seconds=value=>value.toFixed(2).replace('.',',')+' s';
+   report.textContent='Nitró • '+seconds(nitroDuration-nitroRemaining)+' használt • '+seconds(nitroRemaining)+' maradt';
+   $('slip').append(report)
+  }
   if(bestReaction()!==null){
    const record=document.createElement('strong');
    record.style.display='block';
@@ -1663,12 +1675,13 @@ function settleFinish({won,tied}){
 }
 function loop(now){if(!running)return;
 const previousSpeed=speed,previousAISpeed=aiSpeed;
-let dt=Math.max(0,Math.min(.04,(now-last)/1000));last=now;elapsed+=dt;const power=Math.max(.65,hp()/160),grip=gripFactor(activeBuild());let accel=gas&&gear>0?(7.5+gear*1.1)*power*grip*Math.max(.22,1-Math.max(0,rpm-6800)/1700):0;const tankBefore=nitroRemaining;speed+=accel*accelerationSeconds(elapsed,dt,launchFactor,activeBuild());if(!gas)speed-=speed*.22*dt;if(braking)speed-=42*dt;const max=[0,78,132,188,238,285][gear]||285;speed=Math.max(0,Math.min(max,speed));let target=gear===0?900:900+speed*[0,3.25,2.15,1.58,1.22,.98][gear]*25;rpm+=(target-rpm)*Math.min(1,dt*5);rpm=Math.min(7800,rpm);meter();const prev=dist,prevAI=aiDist;dist+=speed/3.6*dt;const aiTarget= Math.min(245, 112*aiPower*(1+activeBuild().ecu*.035+activeBuild().turbo*.055));aiSpeed+=(aiTarget-aiSpeed)*Math.min(1,dt*1.7);aiDist+=aiSpeed/3.6*dt;
+let dt=Math.max(0,Math.min(.04,(now-last)/1000));last=now;elapsed+=dt;const power=Math.max(.65,hp()/160),grip=gripFactor(activeBuild());let accel=gas&&gear>0?(7.5+gear*1.1)*power*grip*Math.max(.22,1-Math.max(0,rpm-6800)/1700):0;const tankBefore=nitroRemaining,shiftAtStart=shiftTime;speed+=accel*accelerationSeconds(elapsed,dt,launchFactor,activeBuild());if(!gas)speed-=speed*.22*dt;if(braking)speed-=42*dt;const max=[0,78,132,188,238,285][gear]||285;speed=Math.max(0,Math.min(max,speed));let target=gear===0?900:900+speed*[0,3.25,2.15,1.58,1.22,.98][gear]*25;rpm+=(target-rpm)*Math.min(1,dt*5);rpm=Math.min(7800,rpm);meter();const prev=dist,prevAI=aiDist;dist+=speed/3.6*dt;const aiTarget= Math.min(245, 112*aiPower*(1+activeBuild().ecu*.035+activeBuild().turbo*.055));aiSpeed+=(aiTarget-aiSpeed)*Math.min(1,dt*1.7);aiDist+=aiSpeed/3.6*dt;
 const crossed=dist>=track||aiDist>=track;
 if(crossed){
  const finish=finishFrame(track,prev,dist,prevAI,aiDist);
  elapsed-=dt*(1-finish.fraction);
  dt*=finish.fraction;
+ nitroRemaining=tankAtFinish(tankBefore,nitroRemaining,shiftAtStart,dt);
  dist=finish.distance;
  aiDist=finish.rivalDistance;
  speed=previousSpeed+(speed-previousSpeed)*finish.fraction;

@@ -155,3 +155,8 @@ A hét szín mintával és állapotjelzéssel választható. Az arany keret az e
 - A nitrógombon tíz szegmens, hátralévő idő és tényleges fogyást jelző fény látszik. Az utolsó másodpercben sárga a sáv. A hiányzó és az üres tartály külön jelzést kap. Új futamkor azonnal frissül a kijelzés és a gomb állapota.
 - Chromium alatt a tests/cups.cjs és tests/landscape.cjs sikeres. Ellenőrizve a hiányzó, teli, fél-, negyed- és üres készlet, újratöltés, vásárlás, torna és három fekvő méret. 568×320-on két érintéssel egyszerre használtam a gázt és a nitrót kifogyásig, képen is ellenőriztem a sárga jelzést. Fizikai iPhone-on nem teszteltem.
 - Következő lépés a felhasznált nitró idejének megjelenítése a futam eredménylapján.
+
+## Nitró a futam eredménylapján
+- Felszerelt nitrónál az eredménylap századmásodpercben jelzi a felhasznált és a megmaradt időt. A célba érés képkockájában a váltással töltött és a futam lezárása utáni idő nem fogyaszt nitrót.
+- Chromium alatt sikeres a tests/landscape.cjs és tests/cups.cjs. Nitró nélküli és teljesen kiürített futam, újratöltés, részleges képkocka, váltás és kifogyás, torna és három fekvő méret ellenőrizve. Az eredménylapot 568×320 képen is ellenőriztem.
+- Következő lépés a pontos és elhibázott váltások összesítése az eredménylapon.

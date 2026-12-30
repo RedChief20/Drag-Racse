@@ -5,7 +5,7 @@ try{
 let p=await b.newPage({serviceWorkers:'block'}),errors=[];
 await p.route('**/*',r=>!r.request().url().startsWith('http://127.')?r.abort():r.fulfill({path:'.'+new URL(r.request().url()).pathname}));p.setDefaultTimeout(5000)
 p.on('pageerror',e=>{errors.push(e);console.log(e.message)});
-await p.route('**/index.html',r=>r.fulfill({contentType:'text/html',body:fs.readFileSync('index.html','utf8').replace('render();resetRace();\nif(',`window.api={gauge(){
+await p.route('**/index.html',r=>r.fulfill({contentType:'text/html',body:fs.readFileSync('index.html','utf8').replace('render();resetRace();\nif(',`window.api={tankAtFinish,gauge(){
  const b=activeBuild(),saved=b.nitroLevel
  const read=()=>[$('nitroLeft').textContent,$('nitro').disabled,$('nitroGauge').hidden,$('nitroFill').style.transform,$('nitro').dataset.low,$('nitro').dataset.flow]
  b.nitroLevel=0;resetRace()
@@ -98,6 +98,13 @@ assert.deepEqual(tank.slice(0,5),[
 ])
 assert.deepEqual(tank[5],tank[1])
 await p.evaluate(()=>api.checkNitro())
+assert.deepEqual(await p.evaluate(()=>[
+ api.tankAtFinish(3,2.96,0,.015),
+ api.tankAtFinish(3,2.98,.02,.01),
+ api.tankAtFinish(3,2.98,.02,.035),
+ api.tankAtFinish(.01,0,0,.02),
+ api.tankAtFinish(2,2,0,.02)
+]),[2.985,3,2.985,0,2])
 assert.deepEqual(await p.evaluate(()=>api.shiftDelays()),[350,80,80,350,350,60,60,350,350,40,40,350])
 assert.equal(await p.innerText('#partCount'),'Gyári')
 await click('#installed summary')
