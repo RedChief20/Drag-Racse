@@ -11,11 +11,17 @@ window.models=async ids=>{
  await Promise.all([atlas,...sheets.values()].map(img=>img.decode()))
  return ids.map(id=>{
   state.activeCarId=id
-  return [0,1,2].map(spoilerLevel=>{
+  let lowerBody
+  return [0,1,2,0].map(spoilerLevel=>{
    const cv=document.createElement('canvas')
    cv.width=110;cv.height=85
    drawingBuild={...blankBuild(),spoilerLevel}
    try{drawCar(cv.getContext('2d'),5,5,1,'#8d55d9',activeModel())}finally{drawingBuild=null}
+   if(id===2||mounts[id]?.[0]<0){
+    const pixels=cv.getContext('2d').getImageData(0,48,110,37).data
+    if(!lowerBody)lowerBody=pixels
+    else if(pixels.some((v,i)=>v!==lowerBody[i]))throw Error('Roof edit changed lower body '+id)
+   }
    if(id===80){
     const alpha=(x,y)=>cv.getContext("2d").getImageData(x,y,1,1).data[3]
     for(const a of [alpha(16,40),alpha(17,25)])if(spoilerLevel?a>10:a<200)throw Error("Factory wing or support mismatch")
@@ -28,9 +34,10 @@ window.models=async ids=>{
 render();resetRace();
 if(`)}))
 await p.goto('http://127.0.0.1:8765/index.html')
-const ids=[0,1,2,3,4,5,11,22,80,91]
+const ids=[0,3,4,5,11,22,80,91,1,2,19,35,38,49,50,52,53,55,68,70,71,72,73,74,75,76,77,79,81,82]
 const rows=await p.evaluate(ids=>models(ids),ids)
 for(const [i,row] of rows.entries()){
+ assert.equal(row.pop(),row[0],'stock restoration '+ids[i])
  if(process.env.SHEET)row.forEach((url,j)=>fs.writeFileSync(process.env.SHEET+i+j+'.png',Buffer.from(url.split(',')[1],'base64')))
  assert.equal(new Set(row).size,3,'model '+ids[i])
 }

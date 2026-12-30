@@ -561,15 +561,28 @@ function drawSpoiler(g,level,paint,x,y,unit,roof=false){
  }
  g.restore()
 }
+const glassEdges=new WeakMap();
 function drawBody(g,cv,level,paint,x,y,unit,cut,roof=false,modelId=null){
  if(level&&roof){
   // Replace the projecting roof lip while keeping the rear glass below it.
-  const edge=x+4*unit, base=y+12*unit;
+  const edge=x+4*unit, base=y+(modelId===68?17:12)*unit;
+  // Follow each rear window's slope using the first solid pixel below the cut.
+  let glass=glassEdges.get(cv);
+  if(glass===undefined){
+   const row=cv.getContext('2d').getImageData(0,base,edge,1).data;
+   glass=0;
+   while(glass<edge && row[glass*4+3]<160)glass++;
+   if(glass>=edge)glass=x-16*unit;
+   glassEdges.set(cv,glass)
+  }
+  // Back the replacement trim with glass where the stock window curves inward.
+  g.save();g.fillStyle='#242735';g.beginPath();g.moveTo(glass,base);
+  g.lineTo(edge,y-3*unit);g.lineTo(edge,base);g.fill();g.restore()
   g.save();g.beginPath();g.moveTo(edge,0);
-  g.lineTo(cv.width,0);g.lineTo(cv.width,cv.height);g.lineTo(0,cv.height);
-  g.lineTo(0,base);g.lineTo(x-15*unit,base);g.lineTo(edge,y-4*unit);
+  g.lineTo(cv.width+unit,0);g.lineTo(cv.width+unit,cv.height+unit);g.lineTo(-unit,cv.height+unit);
+  g.lineTo(-unit,base);g.lineTo(glass,base);g.lineTo(edge,y-4*unit);
   g.closePath();g.clip();g.drawImage(cv,0,0);g.restore()
-  g.save();g.beginPath();g.moveTo(x-16*unit,base);g.lineTo(edge,y-3*unit);
+  g.save();g.beginPath();g.moveTo(glass,base);g.lineTo(edge,y-3*unit);
   g.strokeStyle="#141423";g.lineWidth=3*unit;g.stroke();
   g.strokeStyle="#525565";g.lineWidth=unit;g.stroke();g.restore()
  }else if(level&&cut){

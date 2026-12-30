@@ -84,3 +84,8 @@ A hét szín mintával és állapotjelzéssel választható. Az arany keret az e
 - Tíz modell három változatát hasonlítottam össze. A 80-as gyári szárnyának maradványát eltávolítottam, a 4-es, 11-es és 91-es hátsó vonalán a lépcsős kivágást ferdére igazítottam.
 - Chromium alatt a tests/spoilers.cjs, tests/cups.cjs és tests/landscape.cjs sikeres. Az új teszt 30 képet rajzol, a 80-asnál a szárny, tartó és lámpa képpontjait is ellenőrzi. A vásárlás, mentés, torna és három fekvő méret tesztje is lefutott.
 - Következő lépés a tetőspoileres modellek ellenőrzésének bővítése.
+
+## Tetőspoiler és hátsó üveg
+- A kivágás az autókép ablakvonalához igazodik. Az üveg kitölti a réseket, a mért pontot képenként eltároljuk. A 68-as mélyebb kivágást kapott. A 38-asnál talált egyképpontos peremeltérést a vágóhatár bővítése javította.
+- A tests/spoilers.cjs 30 modell három változatát és a gyári kép pontos visszaállítását ellenőrzi. A 22 tetőspoileres modellen a képkivágás alsó 37 sora változatlan. Chromium alatt ez és a tests/cups.cjs, tests/landscape.cjs is sikeres.
+- Következő lépés a spoiler-előnézet ellenőrzése ültetett autókon és eltérő fényezésekkel.
