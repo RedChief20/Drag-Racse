@@ -35,3 +35,6 @@ Az első győztes idő külön jelzést kap. A további győzelmeknél az eredm�
 
 ## Rekord a rajt előtt
 A pálya jobb felső sarkában a kiválasztott táv és legjobb győztes idő látszik. A kupában a következő forduló távját követi, rajtkor eltűnik. A mentési formátum változatlan. Chromium alatt sikerült a tests/cups.cjs és tests/landscape.cjs, beleértve az üres rekordot, távváltást, újratöltést, kupafordulót és rajtot. Az 568×320-as nézetet képen is ellenőriztük. Következő lépés a rekordtól való lemaradás kijelzése lassabb győzelemnél.
+
+## Lemaradás és vezérlés
+Lassabb győzelemnél az eredménylap századmásodpercben mutatja a rekordtól mért különbséget, a rekord változatlan. Fókuszvesztéskor és háttérbe lépéskor a játék felengedi a pedálokat. A billentyűismétlés nem vált több fokozatot. A tests/cups.cjs és tests/landscape.cjs sikeres Chromium alatt. Ellenőriztük a lassabb győzelmet, a rekord megőrzését, a szimulált fókuszvesztést, a váltást, a kupákat és három mobilméretet. Következő lépés a célsebesség és a futamidő pontosítása a célvonal átlépésekor.

@@ -5,7 +5,15 @@ try{
 let p=await b.newPage({serviceWorkers:'block'}),errors=[];
 await p.route('**/*',r=>!r.request().url().startsWith('http://127.')?r.abort():r.fulfill({path:'.'+new URL(r.request().url()).pathname}));p.setDefaultTimeout(5000)
 p.on('pageerror',e=>{errors.push(e);console.log(e.message)});
-await p.route('**/index.html',r=>r.fulfill({contentType:'text/html',body:fs.readFileSync('index.html','utf8').replace('render();resetRace();\nif(',`window.api={state,activeBuild,record(ms){reactionMs=ms;finishReaction();return state.bestReactionMs},run(win){
+await p.route('**/index.html',r=>r.fulfill({contentType:'text/html',body:fs.readFileSync('index.html','utf8').replace('render();resetRace();\nif(',`window.api={state,activeBuild,checkControls(){
+ startRace();clearTimeout(timer);cancelAnimationFrame(frame);staging=false;running=true;
+ const key=(code,repeat=false)=>window.dispatchEvent(new KeyboardEvent('keydown',{code,repeat,cancelable:true}));
+ key('ArrowUp');key('ArrowUp',true);key('Space');key('ArrowDown');nitro=true;
+ const before=[gear,gas,braking,nitro];
+ window.dispatchEvent(new Event('blur'));key('Space',true);
+ const after=[gear,gas,braking,nitro];resetRace();
+ return [before,after]
+},record(ms){reactionMs=ms;finishReaction();return state.bestReactionMs},run(win){
  startRace();clearTimeout(timer);cancelAnimationFrame(frame);staging=false;running=true;gas=win;launchFactor=1.32;if(!mode)aiPower=0.45; // Fixed opponent for repeatable split checks.
  const meters=track;let time=last;
  for(let i=0;running&&i<5000;i++){if(rpm>6100&&gear<5)$('shift').click();loop(time+=40);cancelAnimationFrame(raf)}
@@ -22,6 +30,7 @@ assert.deepEqual(await p.evaluate(()=>[250,320,null,185].map(api.record)),[250,2
 await click('[data-tab=race]')
 const target=p.locator('#targetTime')
 const badge=p.locator('#slip .track-record')
+assert.deepStrictEqual(await p.evaluate(()=>api.checkControls()),[[2,true,true,true],[2,false,false,false]])
 const records=()=>p.locator('#trackRecords dd').allTextContents()
 const expected=Array(4).fill('—')
 assert.deepStrictEqual(await records(),expected)
@@ -65,6 +74,15 @@ for(let i of [1,2,3]){
  assert.equal(await p.evaluate(i=>api.state.trophies[i],i),1)
 }
 await mode(0);assert(!await p.isDisabled('#distance'));assert(!errors.length)
+await p.selectOption('#distance','201.168')
+const fastest=await records()
+await p.evaluate(()=>{api.activeBuild().engineSwap=0;api.activeBuild().tires=0})
+const [,slower]=await run(true)
+assert(slower.startsWith('GYŐZELEM'))
+const gap=parseFloat(slower.split(' • ')[1])-parseFloat(fastest[0])
+assert(gap>0)
+assert.equal(await badge.innerText(),'Lemaradás a rekordtól • '+gap.toFixed(2)+' s')
+assert.deepStrictEqual(await records(),fastest)
 assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth),844)
 }finally{await b.close()}
 })()
