@@ -240,3 +240,8 @@ A hét szín mintával és állapotjelzéssel választható. Az arany keret az e
 - Hat fény 4400 RPM-től, zöld 5900–6800 között, utána narancs. Nagyobb váltási utasítás, külön felirat váltáskor és ötödikben.
 - Chromium cups és landscape sikeres. Határértékek, visszaeső fordulat, váltás, ötödik fokozat, befutó és három csökkentett magasságú fekvő nézet ellenőrizve.
 - Következő lépés a váltás pontosságának rövid visszajelzése a futam közben. Valódi iPhone-os ellenőrzés még szükséges. Pages forrása main.
+
+## Azonnali váltásértékelés
+- Fokozatpár, színes minősítés és a megfelelő sávhoz mért eltérés jelenik meg. Pontos váltásnál a tényleges fordulat látszik. 1,5 másodperc után a pontos váltások aránya következik.
+- Chromium cups és landscape sikeres. Határértékek, dupla érintés, ötödik fokozat, összesítés, reakcióidő és három fekvő méret ellenőrizve.
+- Következő lépés a váltásonkénti eltérések hozzáadása a részletes eredménylaphoz. Pages forrása main, valódi iPhone-on még nincs tesztelve.

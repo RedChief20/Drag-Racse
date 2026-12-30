@@ -100,11 +100,15 @@ await p.route('**/index.html',r=>r.fulfill({contentType:'text/html',body:fs.read
 },shiftSummary(){
  resetRace();$('shift').click()
  running=true
+ const feedback=[]
  for(const rev of [5899,5900,6800,6801,6100]){
   rpm=rev;$('shift').click();$('shift').click();poweredSeconds(.4)
+  feedback.push($('split').textContent)
  }
+ elapsed=1.49;meter();feedback.push($('split').textContent)
+ elapsed=1.5;meter();feedback.push($('split').textContent)
  running=false;finished=true;raceMenu()
- const result=[$('shiftReport').querySelector('summary').textContent,
+ const result=[...feedback,$('shiftReport').querySelector('summary').textContent,
   ...Array.from($('shiftReport').querySelectorAll('li'),el=>el.textContent)]
  resetRace()
  return [...result,shiftReport().textContent]
@@ -231,6 +235,8 @@ assert.match(starts[5][2],/3200 RPM-mel kevesebb/)
 assert.deepEqual(await p.evaluate(()=>api.pedalCues()),[
  ['low','ready','ready','late'],['idle','ready','ready','ready','late','busy','top'],'VÁLTÁS','GÁZ'])
 assert.deepEqual(await p.evaluate(()=>api.shiftSummary()),[
+ '1→2 korai • -1 RPM','2→3 pontos • 5900 RPM','3→4 pontos • 6800 RPM',
+ '4→5 késői • +1 RPM','4→5 késői • +1 RPM','4→5 késői • +1 RPM','Pontos váltások • 2/4',
  '2 pontos • 1 korai • 1 késői','1→2 5899 RPM • korai • 350 ms',
  '2→3 5900 RPM • pontos • 80 ms','3→4 6800 RPM • pontos • 80 ms',
  '4→5 6801 RPM • késői • 350 ms','Nem volt váltás'])

@@ -66,6 +66,10 @@ button,select{touch-action:manipulation;min-height:44px}
 #launchReadout b{font-size:16px;font-variant-numeric:tabular-nums}
 #launchReadout[data-cue=ready]{color:#79edcf}
 #launchReadout[data-cue=late]{color:#ffb697}
+#split[data-shift]{font-weight:bold;font-variant-numeric:tabular-nums}
+#split[data-shift=pontos]{color:#79edcf!important}
+#split[data-shift=korai]{color:#ffda80!important}
+#split[data-shift=késői]{color:#ffb697!important}
 #shiftLights:not([hidden]){display:flex;gap:3px;margin:4px 0}
 #shiftLights i{flex:1;height:7px;border-radius:2px;background:#35384c}
 #shiftLights i.on{background:#ffda80}
@@ -1438,6 +1442,19 @@ function show(tab){if(tab!=='race'&&(staging||running))resetRace();document.quer
 $('sellCar').onclick=()=>{const c=activeModel();if(!carOwned(c.id))return;const value=Math.round((c.price||3500)*.62);if(!confirm('Eladod a(z) '+c.name+' modellt '+fmt(value)+' összegért?'))return;state.money+=value;state.ownedCars=state.ownedCars.filter(x=>x!==String(c.id));if(c.id===0){state.hasCivic=false;state.ownedCars=state.ownedCars.filter(x=>x!=='civic')}const nextOwned=state.ownedCars[0]||(state.hasCivic?'civic':null);state.activeCarId=nextOwned||'civic';state.active=state.activeCarId;save();renderCatalog()};$('buyCivic').onclick=()=>{if(state.hasCivic||state.money<3500)return;state.money-=3500;state.hasCivic=true;state.active='civic';state.activeCarId='civic';if(!state.ownedCars.includes('civic'))state.ownedCars.push('civic');save();$('dealerMessage').textContent='A Hikari E4 újra a garázsodban van!'};
 let staging=false,timer,frame,launchFactor=1,shiftTime=0;
 const shifts=[],shiftMin=5900,shiftMax=6800;
+let shiftFeedbackUntil=0;
+function showShiftFeedback({gear,rev,quality}){
+ const line=$('split');
+ const offset=rev-Math.max(shiftMin,Math.min(shiftMax,rev));
+ const value=offset===0?rev:(offset>0?'+':'')+offset;
+ line.dataset.shift=quality;
+ line.textContent=gear+'→'+(gear+1)+' '+quality+' • '+value+' RPM';
+ shiftFeedbackUntil=elapsed+1.5
+}
+function clearShiftFeedback(){
+ shiftFeedbackUntil=0;
+ delete $('split').dataset.shift
+}
 function shiftReport(){
  const report=document.createElement(shifts.length?'details':'output');
  report.id='shiftReport';
@@ -1480,6 +1497,10 @@ function pedalCue(id,cue,labels){
 const shiftLabels={idle:'VÁLTÁS',ready:'↑ MOST!',late:'↑ VÁLTS!',busy:'VÁLT…',top:'5 / 5'};
 const gasLabels={idle:'GÁZ',low:'GÁZ ↑',ready:'TARTSD!',late:'ENGEDD!'};
 function meter(){
+ if(shiftFeedbackUntil&&elapsed>=shiftFeedbackUntil){
+  clearShiftFeedback();
+  $('split').textContent='Pontos váltások • '+shifts.filter(s=>s.quality==='pontos').length+'/'+shifts.length
+ }
  const rev=Math.round(rpm),quality=shiftQuality(rev);
  const cue=!running?'idle':shiftTime>0?'busy':gear===5?'top':
   quality==='pontos'?'ready':quality==='késői'?'late':'idle';
@@ -1857,6 +1878,7 @@ function resetRace(){
  releasePedals();
  $('recordNeedle').hidden=true;
  launchRev=null;referenceRev=null;launchFactor=1;
+ clearShiftFeedback();
  shifts.length=0;
  sixtyMs=null;sixtyMessage='';
  splits.length=0;greenAt=null;reactionMs=null;reaction='';
@@ -1914,6 +1936,7 @@ function settleFinish({won,tied}){
  let reward=0,bonus=0;
  running=false;
  finished=true;
+ clearShiftFeedback();
  $('shiftLights').hidden=true;
  finishReaction();
  finishSixty();
@@ -1963,7 +1986,7 @@ $('shift').onclick=()=>{
  const delay=shiftDelayMs(activeBuild(),bad);
  shifts.push({gear,rev,quality,delay});
  shiftTime=delay/1000;
- $('split').textContent=bad?(quality==='korai'?'Túl korai váltás':'Késői váltás'):'Pontos váltás!';
+ showShiftFeedback(shifts[shifts.length-1]);
  gear++;
  rpm=Math.max(2400,rpm*(bad?.43:.61));
  meter()
