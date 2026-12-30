@@ -180,3 +180,8 @@ A hét szín mintával és állapotjelzéssel választható. Az arany keret az e
 - A garázs az aktív modell legjobb részidejét mutatja. Az eredménylap ezredmásodperces összehasonlítást ad. Bármely lezárt futam számít, ha az autó elérte a 18,288 méteres pontot. Megszakításkor nincs rekordmentés.
 - A tests/cups.cjs és tests/landscape.cjs sikeres Chromium alatt. Ellenőrizve két modell, a kezdőautó két azonosítója, interpoláció, javítás, azonos és lassabb idő, hiányzó részidő, újratöltés, négy táv, tornák és három fekvő méret.
 - Következő lépés a 60 lábas rekordhoz tartozó rajtfordulat megőrzése és megjelenítése.
+
+## A 60 lábas rekord rajtfordulata
+- Az első és a javított rekordhoz modellenként mentjük a zöld lámpánál mért fordulatot. A garázs és az eredménylap kiírja, a rajt előtt arany háromszög jelzi. Azonos vagy lassabb idő nem írja felül. Régi mentésnél az idő megmarad, mért fordulat nélkül nincs jelölő.
+- Chromium alatt a tests/cups.cjs és tests/landscape.cjs sikeres. Két modell, eltérő és azonos idők, régi és nem egyező adatok, újratöltés, jelölő megjelenése és eltűnése, tornák, nitró és három fekvő képernyőméret ellenőrizve.
+- Következő lépés az aktuális és rekordrajt fordulatszám-különbségének kijelzése az eredménylapon.

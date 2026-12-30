@@ -53,11 +53,18 @@ await p.route('**/index.html',r=>r.fulfill({contentType:'text/html',body:fs.read
  const results=[]
  for(const [car,ms] of [['civic',2200],[1,2700],[0,2100],[0,2100],[0,2300]]){
   state.activeCarId=car;resetRace()
+  launchRev=[3300,4100,4200,3900,3700][results.length]
   elapsed=ms/1000+.02;dist=19.288;recordSplits(17.288,.04)
   const before=bestSixty()
   finishSixty()
-  results.push([before,bestSixty(),sixtyMessage])
+  results.push([before,bestSixty(),sixtyMessage,bestLaunchRev()])
  }
+ state.activeCarId=1
+ if(bestLaunchRev()!==4100)throw Error('Car record overwritten')
+ state.sixtyLaunch[1].ms=3000
+ if(bestLaunchRev()!==null)throw Error('Mismatched time')
+ delete state.sixtyLaunch
+ if(bestLaunchRev()!==null||bestSixty()!==2700)throw Error('Legacy save')
  state.activeCarId=id;delete state.sixtyByCar;resetRace()
  return results
 },pedalCues(){
@@ -155,6 +162,8 @@ assert.deepEqual(await p.evaluate(()=>[
 assert.equal(await p.textContent('#sixtyBest'),'—')
 const times60=await p.evaluate(()=>api.sixtyTest())
 assert.deepEqual(times60.map(r=>r.slice(0,2)),[[null,2200],[null,2700],[2200,2100],[2100,2100],[2100,2100]])
+assert.deepEqual(times60.map(r=>r[3]),[3300,4100,4200,4200,4200])
+assert.match(times60[4][2],/4200 RPM/)
 assert.match(times60[2][2],/0.100 s javulás/)
 assert.match(times60[3][2],/Rekordbeállítás/)
 assert.match(times60[4][2],/\+0.200 s/)
