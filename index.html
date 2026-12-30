@@ -1315,7 +1315,6 @@ function updateCart(group,b,next,price,charges){
    previewParts(group)
   };
   total.after(undo);
-  return
  }
  if(overBudget&&!options.length&&changes.length>2){
   const plan=budgetPlan(changes,charges,price-state.money);
@@ -1324,10 +1323,13 @@ function updateCart(group,b,next,price,charges){
    hint.type='button';
    hint.className='planAction budgetPlan';
    const names=plan.keys.map(key=>partField(key).previousElementSibling.textContent.trim());
-   hint.textContent='Előnézet • '+names.join(' + ')+' nélkül • '+fmt(price-plan.sum);
+   hint.textContent=(planUndo[group]?'Új keret • ':'Előnézet • ')+names.join(' + ')+' nélkül • '+fmt(price-plan.sum);
    hint.onclick=()=>{
     for(const key of plan.keys)partField(key).value=b[key]??0;
-    planUndo[group]={car:activeModel().id,draft:quote(group).next,original:next,price};
+    // A purchase in the other cart may require a second reduction.
+    const original=planUndo[group];
+    planUndo[group]={car:activeModel().id,draft:quote(group).next,
+     original:original?.original??next,price:original?.price??price};
     previewParts(group);
     cart.scrollTop=0
    };
