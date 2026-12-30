@@ -38,3 +38,6 @@ A pálya jobb felső sarkában a kiválasztott táv és legjobb győztes idő l�
 
 ## Lemaradás és vezérlés
 Lassabb győzelemnél az eredménylap századmásodpercben mutatja a rekordtól mért különbséget, a rekord változatlan. Fókuszvesztéskor és háttérbe lépéskor a játék felengedi a pedálokat. A billentyűismétlés nem vált több fokozatot. A tests/cups.cjs és tests/landscape.cjs sikeres Chromium alatt. Ellenőriztük a lassabb győzelmet, a rekord megőrzését, a szimulált fókuszvesztést, a váltást, a kupákat és három mobilméretet. Következő lépés a célsebesség és a futamidő pontosítása a célvonal átlépésekor.
+
+## Célfotó és befutási különbség
+Az első célba érés pillanatára interpoláljuk a futamidőt, a sebességet és mindkét autó helyét. Az eredménylap ezredmásodpercet, tized km/h-t és méterben mért különbséget mutat. A mentett rekordok továbbra is századmásodpercesek. Chromium alatt a tests/cups.cjs és tests/landscape.cjs sikeres, azonos képkockán belüli mindkét befutási sorrenddel, álló játékossal, négy távval, három tornával és mobilos kezeléssel. Következő lépés a pontos holtverseny önálló kezelése, mert az eddigi szabály ilyenkor az ellenfélnek adja a győzelmet.
