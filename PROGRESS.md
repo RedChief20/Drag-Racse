@@ -385,3 +385,8 @@ A hét szín mintával és állapotjelzéssel választható. Az arany keret az e
 - Gáz nélkül nyomott nitrónál a gomb sárga kerettel és GÁZT! felirattal jelez. Kifogyáskor a nitró bemenete törlődik, a gáz aktív marad.
 - Chromium cups és landscape sikeres. Ellenőrizve a teljes 3,0 másodperces töltet gáz nélkül, a második ujjal indított gyorsítás, az alacsony szint, a kifogyás, a lenyomott gáz és a futam utáni jelentés.
 - Következő lépés a nitró szakaszos használatának ellenőrzése gázfelengedés és újragyorsítás közben. Fizikai iPhone-os próba szükséges.
+
+## Szakaszos nitróhasználat
+- Aktív nitrónál a gomb a felszerelt rendszer százalékos többletét jelzi. Az utolsó másodpercben a hátralévő idő is sárga. A felolvasott címke követi az állapotot.
+- Chromium cups és landscape sikeres. Nyomva tartott nitró mellett billentyűs gázfelengedés után 250 ms alatt változatlan maradt a töltet, érintéses újragyorsításkor folytatódott a fogyasztás. Kifogyás és futamjelentés ellenőrizve. 568×320-as képen a +22% és 0,9 s olvasható.
+- Következő lépés a magasabb nitrófokozatok és a váltás közbeni kijelzés vizsgálata. Fizikai iPhone-os próba szükséges.

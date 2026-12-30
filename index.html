@@ -305,6 +305,7 @@ button,select{touch-action:manipulation;min-height:44px}
 #nitro[data-ready="true"]{outline:2px solid #ffda80;outline-offset:-4px}
 #nitro[data-ready="true"] #nitroTitle{color:#ffda80}
 #nitro[data-flow="true"]{border-color:#fff;box-shadow:inset 0 0 12px #49dfff}
+#nitro[data-low="true"] #nitroLeft{color:#ffda80}
 #nitro[data-low="true"] #nitroFill{background:#ffbd51}
 #nitroGauge[hidden]{display:none}
 #race .pedals button[data-cue="ready"]{background:#49ffab;color:#062519;border-color:#eafff6;box-shadow:inset 0 0 10px #fff,0 0 7px #49ffab}
@@ -2208,7 +2209,7 @@ function settleCup(won){
  return {message,bonus}
 }
 function updateNitroGauge(flow=false){
- const button=$('nitro'),installed=!!activeBuild().nitroLevel;
+ const button=$('nitro'),boost=nitroPercent[activeBuild().nitroLevel]||0,installed=boost>0;
  const left=installed?nitroRemaining:0;
  const label=!installed?'Nincs':left<=0?'Üres':(Math.ceil(left*10-1e-9)/10).toFixed(1).replace('.',',')+' s';
  if($('nitroLeft').textContent!==label)$('nitroLeft').textContent=label;
@@ -2219,7 +2220,11 @@ function updateNitroGauge(flow=false){
  if(left<=0&&nitro)nitroInput.clear();
  const waiting=running&&nitro&&!gas&&left>0;
  button.dataset.ready=waiting;
- const title=waiting?'GÁZT!':'NITRO';
+ const active=flow&&left>0;
+ const title=waiting?'GÁZT!':active?'+'+boost+'%':'NITRO';
+ const description=waiting?'Nitró, adj gázt':active?'Nitró, gyorsítás +'+boost+'%':'Nitró';
+ const accessible=description+', '+label;
+ if(button.getAttribute('aria-label')!==accessible)button.setAttribute('aria-label',accessible);
  if($('nitroTitle').textContent!==title)$('nitroTitle').textContent=title;
  button.disabled=left<=0
 }
