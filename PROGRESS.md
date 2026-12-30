@@ -62,3 +62,6 @@ A lenyitható lista autónként mutatja az aktív módosításokat és a gyárih
 
 ## Alkatrészek és kosár
 A garázs alkatrészlistája közvetlenül a megfelelő beállításhoz vezet. A teljesítménytuning kosarából egyenként kivehetők a tételek, a korábban felszerelt alkatrész visszaáll az előnézetben. Chromium alatt a tests/cups.cjs és tests/landscape.cjs sikeres. Ellenőriztük a turbó, ECU, futómű és spoiler elérését, a kosár megőrzését navigációkor, az ár és a vásárlási gomb frissítését, a mentést, versenyeket és mobilnézetet. Következő lépés a külső tuning tételes kosara.
+
+## Külső tuning kosara
+A külső módosítások külön kosárban egyenként törölhetők. Mindkét kosár a beszámítás utáni tételárat jelzi, a fényezés színmintát kapott. A mentési formátum változatlan. A tests/cups.cjs és tests/landscape.cjs Chromium alatt sikeres. Ellenőriztük az öt külső tételt, a két kosár függetlenségét, az ingyenes színcserét jelző árat, a spoiler beszámítását, a fedezethiányt, az előnézet visszaállítását, az újratöltést és a kupákat. Következő lépés a már megvett színek jelölése a fényezés kiválasztásakor.

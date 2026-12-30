@@ -44,7 +44,7 @@ button,select{touch-action:manipulation;min-height:44px}
 .strip{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
 .strip button,.shelf button{flex:1;background:#19262b;border:2px solid #405155;color:#d9ebe7;border-radius:0;font:700 12px monospace;padding:10px 6px}
 .strip button[aria-pressed=true],.shelf button[aria-pressed=true]{background:#164942;border-color:#65e8d8;color:white;box-shadow:inset 0 -4px #0e302e}
-#cupInfo,#cart{font: bold 13px/1.6 monospace;color:#ffda80;background:#101b20;border-left:4px solid #ffbc54;padding:8px 12px;margin:8px 0}
+#cupInfo,.parts-cart{font: bold 13px/1.6 monospace;color:#ffda80;background:#101b20;border-left:4px solid #ffbc54;padding:8px 12px;margin:8px 0}
 #stock{grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
 #stock .field{background:#121c20;padding:12px;border:1px solid #3e5153;min-width:0}
 #stock select{width:100%;min-width:0}
@@ -156,12 +156,15 @@ button,select{touch-action:manipulation;min-height:44px}
 #partsList{display:grid;grid-template-columns:1fr 1fr;margin:8px 10px}
 #partsList>*{padding:6px 0;border-top:1px solid #33484c;overflow-wrap:anywhere}
 #partsList dt{color:#b5ceca;display:flex;align-items:center}
-#partsList button,#cart button{min-height:42px;font:700 12px monospace;color:#79edcf;background:#193430;border:1px solid #427870;padding:6px 8px}
+#partsList button,.parts-cart button{min-height:42px;font:700 12px monospace;color:#79edcf;background:#193430;border:1px solid #427870;padding:6px 8px}
 #partsList button{width:100%;text-align:right}
 #partsList button::after{content:' ›'}
-#cart button{margin:4px 5px 0 0}
-#cart button::after{content:' ×';color:#ffb697}
-#cart button:hover,#partsList button:hover{border-color:#79edcf}
+.parts-cart{width:100%;min-width:0}
+.parts-cart button{max-width:100%;white-space:normal;overflow-wrap:anywhere}
+.parts-cart [data-remove=paint]::before{content:'';display:inline-block;width:12px;height:12px;background:var(--paint);border:1px solid #ccc;vertical-align:middle;margin-right:6px}
+.parts-cart button{margin:4px 5px 0 0}
+.parts-cart button::after{content:' ×';color:#ffb697}
+.parts-cart button:hover,#partsList button:hover{border-color:#79edcf}
 #garage select:focus,#tune select:focus{outline:2px solid #ffda80;outline-offset:2px}
 #partsList dd{margin:0;text-align:right}
 #openShop{margin:0 10px 10px}
@@ -199,14 +202,14 @@ button,select{touch-action:manipulation;min-height:44px}
 <div class="field"><label>Vezérműtengely</label><select id="camshaft"><option value="0">Gyári • ingyen</option><option value="1">Street cam • 700 ₡</option><option value="2">Sport cam • 1 500 ₡</option><option value="3">Race cam • 2 600 ₡</option></select></div>
 <div class="field"><label>Intercooler</label><select id="intercooler"><option value="0">Nincs / gyári • ingyen</option><option value="1">Kis intercooler • 350 ₡</option><option value="2">Front mount • 900 ₡</option><option value="3">Verseny intercooler • 1 600 ₡</option></select></div>
 <div class="field"><label>Üzemanyagrendszer</label><select id="fuelSystem"><option value="0">Gyári • ingyen</option><option value="1">Nagyobb pumpa • 400 ₡</option><option value="2">Nagy injektorok • 950 ₡</option><option value="3">Verseny üzemanyag-rendszer • 1 700 ₡</option></select></div>
-<div class="field"><label>Kuplung</label><select id="clutch"><option value="0">Gyári • ingyen</option><option value="1">Erősített • 500 ₡</option><option value="2">Kerámia • 1 100 ₡</option><option value="3">Verseny kuplung • 1 900 ₡</option></select></div></div><div id="cart" aria-live="polite"></div><div class="row" style="margin-top:12px"><strong id="tunePower">160 LE • 150 Nm</strong><div class="order"><output id="noteTune" aria-live="polite"></output><button id="undoTune">VISSZAÁLLÍTÁS</button><button class="primary" id="applyTune">FEJLESZTÉS MEGVÉTELE</button></div></div><div class="notice">ALKATRÉSZBOLT • 12 külön fejlesztési ág. Az alkatrészek autónként mentődnek, és a teljesítményre vagy a rajttapadásra is hatnak.</div><p class="muted">Az árlistán az alapárakat látod. Minden alkatrésznél csak a korábban elért legdrágább szint feletti különbözetet fizeted. Az olcsóbb szintek visszaszerelése ingyenes.</p>
+<div class="field"><label>Kuplung</label><select id="clutch"><option value="0">Gyári • ingyen</option><option value="1">Erősített • 500 ₡</option><option value="2">Kerámia • 1 100 ₡</option><option value="3">Verseny kuplung • 1 900 ₡</option></select></div></div><div id="cart" class="parts-cart" aria-live="polite"></div><div class="row" style="margin-top:12px"><strong id="tunePower">160 LE • 150 Nm</strong><div class="order"><output id="noteTune" aria-live="polite"></output><button id="undoTune">VISSZAÁLLÍTÁS</button><button class="primary" id="applyTune">FEJLESZTÉS MEGVÉTELE</button></div></div><div class="notice">ALKATRÉSZBOLT • 12 külön fejlesztési ág. Az alkatrészek autónként mentődnek, és a teljesítményre vagy a rajttapadásra is hatnak.</div><p class="muted">Az árlistán az alapárakat látod. Minden alkatrésznél csak a korábban elért legdrágább szint feletti különbözetet fizeted. Az olcsóbb szintek visszaszerelése ingyenes.</p>
 <div class="eyebrow" style="margin-top:20px">KÜLSŐ ÁTALAKÍTÁS</div><div class="carname">Karosszéria és felnik</div>
 <div class="grid2" style="margin-top:10px">
 <div class="field"><label>Karosszéria csomag</label><select id="bodykit"><option value="0">Gyári / OEM</option><option value="1">Street kit • 900 ₡</option><option value="2">Widebody • 1 800 ₡</option><option value="3">Drag spec • 2 600 ₡</option></select></div>
 <div class="field"><label>Felni stílus</label><select id="rimStyle"><option value="0">Gyári 5 küllős</option><option value="1">Turbina / multi-spoke • 350 ₡</option><option value="2">Deep dish • 550 ₡</option><option value="3">Drag wheelie • 750 ₡</option></select></div>
 <div class="field"><label>Hátsó spoiler</label><select id="spoilerLevel"><option value="0">Gyári</option><option value="1">Ducktail • 400 ₡</option><option value="2">GT szárny • 700 ₡</option></select></div>
 <div class="field"><label>Motorháztető</label><select id="hoodStyle"><option value="0">Gyári</option><option value="1">Power bulge • 300 ₡</option><option value="2">Szellőző / scoop • 500 ₡</option></select></div><div class="field"><label>Fényezés</label><select id="paint"><option value="#8d55d9">RP-25P lila</option><option value="#e9e9e9">Gyöngyház fehér</option><option value="#c52f3b">Verseny piros</option><option value="#15191e">Fekete metál</option><option value="#246a9e">Kék metál</option><option value="#c6a84b">Arany</option><option value="#4c8b62">Zöld</option></select></div>
-</div><div class="row" style="margin-top:12px"><span class="muted">A fényezés színenként 250 ₡. A saját színeidre ingyen visszaválthatsz.</span><div class="order"><canvas class="art" id="fitCanvas" width="420" height="155" aria-label="Külső előnézete"></canvas><output id="noteAppearance" aria-live="polite"></output><button id="undoAppearance">VISSZAÁLLÍTÁS</button><button class="primary" id="applyAppearance">KÜLSŐ ELEMEK MEGVÉTELE</button></div></div>
+</div><div class="row" style="margin-top:12px"><span class="muted">A fényezés színenként 250 ₡. A saját színeidre ingyen visszaválthatsz.</span><div class="parts-cart" id="appearanceCart" aria-live="polite"></div><div class="order"><canvas class="art" id="fitCanvas" width="420" height="155" aria-label="Külső előnézete"></canvas><output id="noteAppearance" aria-live="polite"></output><button id="undoAppearance">VISSZAÁLLÍTÁS</button><button class="primary" id="applyAppearance">KÜLSŐ ELEMEK MEGVÉTELE</button></div></div>
 </div></section>
 <section id="dealer" class="screen"><div class="panel"><div class="eyebrow">100 modellből álló kínálat</div><div class="carname">Autókereskedés</div><p class="muted">A 20 márka 100 modelljének teljesítményét és árát a játékhoz igazítottuk. A Hikari E4 ingyenes, a többi autó megvásárolható.</p><div class="catalog-tools"><input id="carSearch" placeholder="Keresés márka vagy modell szerint" style="min-width:0;width:100%;background:#10121c;color:white;border:1px solid #49465b;border-radius:9px;padding:10px"><select id="carFilter"><option value="all">Minden kategória</option><option value="detail">Új modellek (96)</option><option value="owned">Saját autók</option><option value="available">Megvásárolható</option><option value="FWD">Elsőkerék-hajtás</option><option value="RWD">Hátsókerék-hajtás</option><option value="AWD">Összkerékhajtás</option></select></div><div class="catalog-count" id="catalogCount">100 modell</div><div class="catalog" id="catalog"></div><div class="notice" id="dealerMessage">A Hikari E4 a garázsodban vár.</div></div></section>
 <div class="footer">DRAG RACSE 6.3 • PIXEL DRAG PROJECT • MOBILE WEB</div>
@@ -951,52 +954,57 @@ for(const key of groups.Tune){
  select.after(shelf)
 }
 department('Motor');
-function updateCart(b,next,price){
+function updateCart(group,b,next,price,charges){
  const items=[];
- for(const key of groups.Tune){
-  const select=$(key),list=costs[key],credit=Math.max(b.paid?.[key]||0,list[b[key]]||0);
-  if(next[key]!==Number(b[key]||0)){
+ for(const key of groups[group]){
+  const select=$(key);
+  if(String(next[key])!==String(b[key]??0)){
    const remove=document.createElement('button');
    remove.dataset.remove=key;
    remove.textContent=select.previousElementSibling.textContent+' · '+select.selectedOptions[0].textContent.split('•')[0].trim();
+   remove.textContent+=' • '+(charges[key]?fmt(charges[key]):'Ingyenes');
+   if(key==='paint')remove.style.setProperty('--paint',next[key]);
    remove.setAttribute('aria-label',remove.textContent+' eltávolítása a kosárból');
    remove.onclick=()=>{
     select.value=activeBuild()[key]??0;
-    previewParts('Tune')
+    previewParts(group)
    };
    items.push(remove)
   }
+  if(group!=='Tune')continue;
+  const list=costs[key],credit=Math.max(b.paid?.[key]||0,list[b[key]]||0);
   Array.from(select.nextElementSibling.children).forEach((btn,i)=>{
    const due=Math.max(0,list[i]-credit);
    btn.setAttribute('aria-pressed',i===next[key]);
    btn.innerHTML=(i?btn.title.split('•')[0].trim():'Gyári')+'<small>'+(i===Number(b[key]||0)?'Fent':due?fmt(due):'Saját')+'</small>'
   })
  }
- const cart=$('cart');
+ const cart=$(group==='Tune'?'cart':'appearanceCart');
  cart.textContent=items.length?'Kosár • '+fmt(price):'Üres kosár • A korábbi vásárlásaidat beszámítjuk.';
  if(items.length)cart.append(document.createElement('br'),...items)
 }
 function quote(group){
  const b=activeBuild(),next={},paid={...b.paid},paints=new Set(['#8d55d9',b.paint,...(b.paints||[])]);
- let price=0,changed=false;
+ const charges={};
+ let changed=false;
  for(const key of groups[group]){
   const value=key==='paint'?$(key).value:Number($(key).value);
   next[key]=value;
   if(String(value)!==String(b[key]??0))changed=true;
   if(key==='paint'){
-   if(!paints.has(value))price+=250;
+   charges[key]=paints.has(value)?0:250;
    paints.add(value);
   }else{
    const list=costs[key]||appearanceCosts[key];
    const credit=Math.max(paid[key]||0,list[b[key]]||0);
-   price+=Math.max(0,list[value]-credit);
+   charges[key]=Math.max(0,list[value]-credit);
    paid[key]=Math.max(credit,list[value]);
   }
  }
- return {price,changed,next,paid,paints:[...paints]};
+ return {price:Object.values(charges).reduce((sum,n)=>sum+n,0),charges,changed,next,paid,paints:[...paints]};
 }
 function previewParts(group){
- const {price,changed,next}=quote(group),left=state.money-price;
+ const {price,charges,changed,next}=quote(group),left=state.money-price;
  const owned=carOwned(activeModel().id),apply=$('apply'+group);
  apply.disabled=!owned||!changed||left<0;
  apply.textContent=price?'MEGVESZEM • '+fmt(price):'FELSZERELÉS';
@@ -1005,8 +1013,9 @@ function previewParts(group){
  note.style.color=left<0?'#ffa794':'#88f2da';
  note.textContent=!owned?'Előbb válassz saját autót.':!changed?'Felszerelve • Egyenleg '+fmt(state.money):left<0?'Még '+fmt(-left)+' szükséges':(price?'Marad '+fmt(left):'Már a tiéd • Ingyenes csere');
  const b=activeBuild();
+ updateCart(group,b,next,price,charges);
  if(group==='Tune'){
-  updateCart(b,next,price);const draft={...b,...next};
+  const draft={...b,...next};
   $('tunePower').textContent=hp()+' LE / '+tq()+' Nm'+(changed?' → '+hp(draft)+' LE / '+tq(draft)+' Nm':'');
  }else{
   const ctx=$('fitCanvas').getContext('2d');
