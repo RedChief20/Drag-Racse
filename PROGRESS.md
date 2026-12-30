@@ -32,3 +32,6 @@ A garázs a meglévő bestTimes adataiból megjeleníti mind a négy táv legjob
 
 ## Rekordjelzés az eredménylapon
 Az első győztes idő külön jelzést kap. A további győzelmeknél az eredménylap századmásodpercre mutatja a javulást. Azonos időnél és vereségnél nincs rekordjelzés. A bestTimes formátuma változatlan. A tests/cups.cjs és tests/landscape.cjs sikeres volt Chromium alatt, beleértve a négy távot, három kupát, újratöltést és érintésvezérlést. Következő lépés az adott táv rekordjának kijelzése a rajt előtt.
+
+## Rekord a rajt előtt
+A pálya jobb felső sarkában a kiválasztott táv és legjobb győztes idő látszik. A kupában a következő forduló távját követi, rajtkor eltűnik. A mentési formátum változatlan. Chromium alatt sikerült a tests/cups.cjs és tests/landscape.cjs, beleértve az üres rekordot, távváltást, újratöltést, kupafordulót és rajtot. Az 568×320-as nézetet képen is ellenőriztük. Következő lépés a rekordtól való lemaradás kijelzése lassabb győzelemnél.
