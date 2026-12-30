@@ -165,3 +165,8 @@ A hét szín mintával és állapotjelzéssel választható. Az arany keret az e
 - A pontos, korai és késői váltások darabszáma alatt lenyitható a fokozat, a fordulatszám és a váltási idő. A játék a kijelzett egész fordulatszám alapján értékel. Váltás közben a második érintést figyelmen kívül hagyja. Az adatok futamonként nullázódnak.
 - Chromium alatt sikeres a tests/cups.cjs és tests/landscape.cjs. Ellenőrizve 5899, 5900, 6800 és 6801 RPM, dupla váltás, ötödik fokozat, új futam, váltás nélküli eredmény, érintéses lenyitás, nitró, tornák és három fekvő méret.
 - Következő lépés a váltási tartományba érkezés jól látható jelzése a váltógombon.
+
+## Váltó- és rajtjelzés a pedálokon
+- 5900–6800 RPM között zöld MOST jelzés, fölötte narancssárga figyelmeztetés, váltáskor és ötödikben külön felirat. A rajtnál a gázpedál jelzi a 3200–4600-as tartományt. A rajt értékelése is a kijelzett egész fordulatszámot használja.
+- Chromium alatt sikeres a tests/cups.cjs és tests/landscape.cjs. Ellenőrizve a határok, kerekítés, váltási szünet, ötödik fokozat, nullázás, tornák, nitró és három fekvő képernyőméret. Fizikai telefonon nem teszteltem.
+- Következő lépés a rajtfordulat és a rajt minőségének megjelenítése az eredménylapon.

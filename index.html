@@ -229,6 +229,9 @@ button,select{touch-action:manipulation;min-height:44px}
 #nitro[data-flow="true"]{border-color:#fff;box-shadow:inset 0 0 12px #49dfff}
 #nitro[data-low="true"] #nitroFill{background:#ffbd51}
 #nitroGauge[hidden]{display:none}
+#race .pedals button[data-cue="ready"]{background:#49ffab;color:#062519;border-color:#eafff6;box-shadow:inset 0 0 10px #fff,0 0 7px #49ffab}
+#race .pedals button[data-cue="late"]{background:#ffb04d;color:#301407;border-color:#fff0be}
+#race #shift:is([data-cue="busy"],[data-cue="top"]){background:#263344;color:#c0ccde;border-color:#52647e}
 </style></head>
 <body>
 <div id="rotate" role="status"><b>DRAG RACSE</b><i></i><strong>Fordítsd oldalra a telefonod!</strong><p>A játék fekvő nézetben indul.</p></div>
@@ -1417,7 +1420,26 @@ function shiftReport(){
  report.append(summary,list);
  return report
 }
+function shiftQuality(rev){
+ return rev<shiftMin?'korai':rev>shiftMax?'késői':'pontos'
+}
+function launchQuality(rev){
+ return rev<3200?'low':rev>4600?'late':'ready'
+}
+function pedalCue(id,cue,labels){
+ const button=$(id);
+ if(button.dataset.cue===cue)return;
+ button.dataset.cue=cue;
+ button.textContent=labels[cue]
+}
+const shiftLabels={idle:'VÁLTÁS',ready:'↑ MOST!',late:'↑ VÁLTS!',busy:'VÁLT…',top:'5 / 5'};
+const gasLabels={idle:'GÁZ',low:'GÁZ ↑',ready:'TARTSD!',late:'ENGEDD!'};
 function meter(){
+ const rev=Math.round(rpm),quality=shiftQuality(rev);
+ const cue=!running?'idle':shiftTime>0?'busy':gear===5?'top':
+  quality==='pontos'?'ready':quality==='késői'?'late':'idle';
+ pedalCue('shift',cue,shiftLabels);
+ pedalCue('gas',staging?launchQuality(rev):'idle',gasLabels);
  const low=staging||(!running&&!finished)?3200:shiftMin,high=low===3200?4600:shiftMax;
  $('zone').style.left=low/78+'%';$('zone').style.width=(high-low)/78+'%';
  $('needle').style.left=Math.min(99,rpm/78)+'%';
@@ -1635,7 +1657,7 @@ function resetRace(){
  if(!mode)$('distance').value=freeDistance;
  raceMenu();$('startRace').textContent='RAJT INDÍTÁSA';
  clearTimeout(timer);cancelAnimationFrame(frame);cancelAnimationFrame(raf);staging=false;shiftTime=0;$('split').textContent='Rajtnál a gázzal tartsd a zöld sávot!';running=false;finished=false;gas=false;braking=false;nitro=false;nitroRemaining=nitroDuration;updateNitroGauge();gear=1;speed=0;rpm=900;dist=0;aiDist=0;aiSpeed=0;elapsed=0;track=+$('distance').value||402.336;if(!mode)$('raceTitle').textContent='Párharc • '+$('distance').selectedOptions[0].textContent.split(' •')[0];$('speed').textContent='0 km/h';$('rpm').textContent='900';$('elapsed').textContent='0.00 s';$('raceProgress').style.width='0%';$('raceStatus').textContent='Állj készen a rajtra!';$('startRace').disabled=false;['l1','l2','l3','l4'].forEach(id=>$(id).className='light');meter();drawTrack()}
-function startRace(){if(!carOwned(activeModel().id))return;resetRace();raceMenu(true);const playerId=activeModel().id||0;const candidates=CARS.filter(c=>c.id!==playerId);rivalModel=candidates[Math.floor(Math.random()*candidates.length)]||CARS[1];aiPower=mode?cups[mode].pace+round()*.085:.78+Math.min(.42,rivalModel.hp/1000)+Math.random()*.08;$('raceStatus').textContent='Ellenfél: '+rivalModel.name+' • Felkészülés…';$('startRace').disabled=true;staging=true;last=performance.now();frame=requestAnimationFrame(rev);let n=0;const lights=()=>{if(n<3){$('l'+(++n)).classList.add('on');timer=setTimeout(lights,620)}else{$('l4').classList.add('go');markGreen();staging=false;pedals.classList.remove('waiting');launchFactor=rpm<3200?.8:rpm>4600?.7:1.32;$('split').textContent=launchFactor>1?'Tökéletes rajt!':rpm<3200?'Alacsony rajtfordulat':'Kipörögtek a kerekek!';running=true;last=performance.now();raf=requestAnimationFrame(loop)}};timer=setTimeout(lights,350)}
+function startRace(){if(!carOwned(activeModel().id))return;resetRace();raceMenu(true);const playerId=activeModel().id||0;const candidates=CARS.filter(c=>c.id!==playerId);rivalModel=candidates[Math.floor(Math.random()*candidates.length)]||CARS[1];aiPower=mode?cups[mode].pace+round()*.085:.78+Math.min(.42,rivalModel.hp/1000)+Math.random()*.08;$('raceStatus').textContent='Ellenfél: '+rivalModel.name+' • Felkészülés…';$('startRace').disabled=true;staging=true;last=performance.now();frame=requestAnimationFrame(rev);let n=0;const lights=()=>{if(n<3){$('l'+(++n)).classList.add('on');timer=setTimeout(lights,620)}else{$('l4').classList.add('go');markGreen();staging=false;pedals.classList.remove('waiting');const launchCue=launchQuality(Math.round(rpm));launchFactor=launchCue==='low'?.8:launchCue==='late'?.7:1.32;$('split').textContent=launchFactor>1?'Tökéletes rajt!':launchCue==='low'?'Alacsony rajtfordulat':'Kipörögtek a kerekek!';running=true;meter();last=performance.now();raf=requestAnimationFrame(loop)}};timer=setTimeout(lights,350)}
 // Stop both lanes at the first crossing, even when both cars finish in one frame.
 function finishFrame(line,from,to,rivalFrom,rivalTo){
  const player=to>=line?(line-from)/(to-from):Infinity;
@@ -1719,7 +1741,7 @@ $('distance').addEventListener('change',()=>{freeDistance=$('distance').value;re
 $('shift').onclick=()=>{
  if(!running||gear>=5||shiftTime>0)return;
  const rev=Math.round(rpm);
- const quality=rev<shiftMin?'korai':rev>shiftMax?'késői':'pontos';
+ const quality=shiftQuality(rev);
  const bad=quality!=='pontos';
  const delay=shiftDelayMs(activeBuild(),bad);
  shifts.push({gear,rev,quality,delay});

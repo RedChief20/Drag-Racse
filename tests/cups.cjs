@@ -35,6 +35,17 @@ await p.route('**/index.html',r=>r.fulfill({contentType:'text/html',body:fs.read
  const result=accelerationSeconds(1.21,.04,1.32,{nitroLevel:3})
  if(Math.abs(result-(.02*1.32+.01+.01*1.32*.55))>1e-9)throw Error('Partial boost')
  resetRace()
+},pedalCues(){
+ resetRace();staging=true
+ const sample=(id,rev)=>{rpm=rev;meter();return $(id).dataset.cue}
+ const gasCues=[3199,3200,4600,4601].map(rev=>sample('gas',rev))
+ staging=false;running=true
+ const cues=[5899,5899.6,5900,6800,6800.6].map(rev=>sample('shift',rev))
+ gear=4;rpm=6100;$('shift').click()
+ cues.push($('shift').dataset.cue)
+ poweredSeconds(.4);cues.push(sample('shift',6100))
+ resetRace()
+ return [gasCues,cues,$('shift').textContent,$('gas').textContent]
 },shiftSummary(){
  resetRace();$('shift').click()
  running=true
@@ -116,6 +127,8 @@ assert.deepEqual(await p.evaluate(()=>[
  api.tankAtFinish(.01,0,0,.02),
  api.tankAtFinish(2,2,0,.02)
 ]),[2.985,3,2.985,0,2])
+assert.deepEqual(await p.evaluate(()=>api.pedalCues()),[
+ ['low','ready','ready','late'],['idle','ready','ready','ready','late','busy','top'],'VÁLTÁS','GÁZ'])
 assert.deepEqual(await p.evaluate(()=>api.shiftSummary()),[
  '2 pontos • 1 korai • 1 késői','1→2 5899 RPM • korai • 350 ms',
  '2→3 5900 RPM • pontos • 80 ms','3→4 6800 RPM • pontos • 80 ms',
