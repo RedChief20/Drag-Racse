@@ -175,3 +175,8 @@ A hét szín mintával és állapotjelzéssel választható. Az arany keret az e
 - A zöld lámpánál rögzített fordulatszám és a rajt minősítése a reakcióidő mellett látható. A 3200–4600 RPM tartományon kívül a legközelebbi határig szükséges korrekció is megjelenik. Új futamnál a mérés nullázódik.
 - Chromium alatt sikeres a tests/cups.cjs és tests/landscape.cjs. Ellenőrizve a kerekítés, a két határérték, a rajtszorzók, az előző mérés törlése, a tornák, váltások, nitró és három fekvő méret. Fizikai iPhone-on nem teszteltem.
 - Következő lépés a 60 lábas részidő összehasonlítása a korábbi legjobb rajttal autónként.
+
+## Autónkénti 60 lábas rekord
+- A garázs az aktív modell legjobb részidejét mutatja. Az eredménylap ezredmásodperces összehasonlítást ad. Bármely lezárt futam számít, ha az autó elérte a 18,288 méteres pontot. Megszakításkor nincs rekordmentés.
+- A tests/cups.cjs és tests/landscape.cjs sikeres Chromium alatt. Ellenőrizve két modell, a kezdőautó két azonosítója, interpoláció, javítás, azonos és lassabb idő, hiányzó részidő, újratöltés, négy táv, tornák és három fekvő méret.
+- Következő lépés a 60 lábas rekordhoz tartozó rajtfordulat megőrzése és megjelenítése.

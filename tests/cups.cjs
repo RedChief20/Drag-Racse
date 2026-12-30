@@ -48,6 +48,18 @@ await p.route('**/index.html',r=>r.fulfill({contentType:'text/html',body:fs.read
  if($('launchReport'))throw Error('Stale launch')
  resetRace()
  return rows
+},sixtyTest(){
+ const id=state.activeCarId
+ const results=[]
+ for(const [car,ms] of [['civic',2200],[1,2700],[0,2100],[0,2100],[0,2300]]){
+  state.activeCarId=car;resetRace()
+  elapsed=ms/1000+.02;dist=19.288;recordSplits(17.288,.04)
+  const before=bestSixty()
+  finishSixty()
+  results.push([before,bestSixty(),sixtyMessage])
+ }
+ state.activeCarId=id;delete state.sixtyByCar;resetRace()
+ return results
 },pedalCues(){
  resetRace();staging=true
  const sample=(id,rev)=>{rpm=rev;meter();return $(id).dataset.cue}
@@ -140,6 +152,12 @@ assert.deepEqual(await p.evaluate(()=>[
  api.tankAtFinish(.01,0,0,.02),
  api.tankAtFinish(2,2,0,.02)
 ]),[2.985,3,2.985,0,2])
+assert.equal(await p.textContent('#sixtyBest'),'—')
+const times60=await p.evaluate(()=>api.sixtyTest())
+assert.deepEqual(times60.map(r=>r.slice(0,2)),[[null,2200],[null,2700],[2200,2100],[2100,2100],[2100,2100]])
+assert.match(times60[2][2],/0.100 s javulás/)
+assert.match(times60[3][2],/Rekordbeállítás/)
+assert.match(times60[4][2],/\+0.200 s/)
 const starts=await p.evaluate(()=>api.launchResults())
 assert.deepEqual(starts.map(r=>r.slice(0,2)),[['low',.8],['ready',1.32],['ready',1.32],['ready',1.32],['late',.7],['late',.7]])
 assert.match(starts[0][2],/3199 RPM.*1 RPM-mel több/)
@@ -262,12 +280,17 @@ for(let d of [201.168,402.336,804.672,1609.344]){
  assert((await target.innerText()).endsWith('Rekord '+status.split(' • ')[1].replace(' mp',' s')))
  const rows=await p.locator('#slip div').allTextContents()
  const times=rows.map(row=>parseFloat(row.split(' · ')[1]))
+ assert.equal(await p.textContent('#sixtyBest'),times[0].toFixed(3)+' s')
+ assert((await p.innerText('#sixtyReport')).includes(times[0].toFixed(3)+' s'))
  assert(times.every((t,i)=>t>(times[i-1]||0)))
  assert.equal(rows.length,1+[201.168,402.336,804.672].filter(m=>m<d).length)
 }
+const savedSixty=await p.textContent('#sixtyBest')
 await mode(1);console.log(await run(true));assert.equal(await badge.count(),0);await p.reload();await click('[data-tab=race]');await mode(1)
 await checkTie()
+assert.equal(await p.locator('#sixtyReport').count(),0)
 await p.reload()
+assert.equal(await p.textContent('#sixtyBest'),savedSixty)
 await checkCareer()
 const routes=[['1/8','1/8','1/4'],['1/4','1/2','1/2'],['1/8','1/4','1/2','1']]
 async function checkShelf(i,completed){
