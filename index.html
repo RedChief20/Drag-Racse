@@ -1222,16 +1222,26 @@ for(const key of groups.Tune){
 }
 department('Motor');
 function updateCart(group,b,next,price,charges){
+ const overBudget=price>state.money&&carOwned(activeModel().id);
+ const changes=groups[group].filter(key=>String(next[key])!==String(b[key]??0));
  const items=[];
  for(const key of groups[group]){
   const select=partField(key);
-  if(String(next[key])!==String(b[key]??0)){
+  if(changes.includes(key)){
    const remove=document.createElement('button');
    remove.dataset.remove=key;
    remove.textContent=select.previousElementSibling.textContent+' · '+select.selectedOptions[0].textContent.split('•')[0].trim();
    remove.textContent+=' • '+(charges[key]?fmt(charges[key]):'Ingyenes');
    if(key==='paint')remove.style.setProperty('--paint',next[key]);
    remove.setAttribute('aria-label',remove.textContent+' eltávolítása a kosárból');
+   const remaining=price-charges[key];
+   if(overBudget&&remaining<=state.money&&changes.length>1){
+    const hint=document.createElement('span');
+    hint.className='affordableWithout';
+    hint.textContent='Nélküle belefér • '+fmt(remaining);
+    remove.append(hint);
+    remove.setAttribute('aria-label',remove.getAttribute('aria-label')+'. '+hint.textContent)
+   }
    remove.onclick=()=>{
     const offset=cart.scrollTop;
     select.value=activeBuild()[key]??0;

@@ -325,3 +325,8 @@ A hét szín mintával és állapotjelzéssel választható. Az arany keret az e
 - A kosár fejlécében megjelenik a tételszám, a végösszeg és az esetleges ingyenes cserék száma.
 - Chromium cups és landscape sikeres. Festés és spoiler együtt 650 ₡, festés törlése után 400 ₡ három fekvő méretben. Ellenőrizve a közös vásárlás, egyenleg, ingyenes csere és a későbbi spoilerfrissítés utáni újratöltés.
 - Következő lépés a külső tuning fedezethiányának és az olcsóbb csomagra váltásnak a tesztelése. Valódi iPhone-os próba szükséges.
+
+## Segítség kevés kreditnél
+- Mindkét tuningkosárban megjelenik az új végösszeg azoknál a tételeknél, amelyek egyenkénti elhagyásával már megvehető a többi alkatrész. A játék nem töröl automatikusan.
+- Chromium cups és landscape sikeres. Tesztelve a turbó kivétele, a külső tuning 600 kredites hiánya, az olcsóbb csomag és a pontosan elegendő egyenleg.
+- Következő lépés több lehetséges tétel elhagyásakor a legkevesebb kiadást feladó választás kiemelése és a mobilos olvashatóság vizsgálata. Valódi iPhone-os próba szükséges.
