@@ -55,9 +55,12 @@ await p.route('**/index.html',r=>r.fulfill({contentType:'text/html',body:fs.read
   state.activeCarId=car;resetRace()
   launchRev=[3300,4100,4200,3900,3700][results.length]
   elapsed=ms/1000+.02;dist=19.288;recordSplits(17.288,.04)
+  const live=$('liveSplit')
+  if(live.hidden)throw Error('Missing live split')
+  const snapshot=[live.textContent,live.dataset.pace]
   const before=bestSixty()
   finishSixty()
-  results.push([before,bestSixty(),sixtyMessage,bestLaunchRev()])
+  results.push([before,bestSixty(),sixtyMessage,bestLaunchRev(),...snapshot])
  }
  launchRev=4200;finishSixty()
  if(!sixtyMessage.includes('Eltérés: 0 RPM'))throw Error('Equal launch RPM')
@@ -127,7 +130,7 @@ await p.route('**/index.html',r=>r.fulfill({contentType:'text/html',body:fs.read
 },record(ms){reactionMs=ms;finishReaction();return state.bestReactionMs},run(win){
  startRace();clearTimeout(timer);cancelAnimationFrame(frame);staging=false;running=true;gas=win;launchFactor=1.32;if(!mode)aiPower=0.45; // Fixed opponent for repeatable split checks.
  const meters=track;let time=last;
- for(let i=0;running&&i<5000;i++){if(rpm>6100&&gear<5)$('shift').click();loop(time+=40);cancelAnimationFrame(raf)}
+ for(let i=0;running&&i<5000;i++){if(running&&splits.length>1&&$('liveSplit').textContent!==splits.at(-1))throw Error('Stale split');if(rpm>6100&&gear<5)$('shift').click();loop(time+=40);cancelAnimationFrame(raf)}
  if(running)throw Error('timeout');return [meters,$('raceStatus').textContent,state.money]
  }};render();resetRace();
 if(`)}))
@@ -166,6 +169,10 @@ assert.deepEqual(await p.evaluate(()=>[
 assert.equal(await p.textContent('#sixtyBest'),'—')
 const times60=await p.evaluate(()=>api.sixtyTest())
 assert.deepEqual(times60.map(r=>r.slice(0,2)),[[null,2200],[null,2700],[2200,2100],[2100,2100],[2100,2100]])
+assert.deepEqual(times60.map(r=>r.slice(4)),[
+ ['60 ft · 2.200 s','neutral'],['60 ft · 2.700 s','neutral'],
+ ['60 ft · 2.100 s • −0.100 s','ahead'],['60 ft · 2.100 s • Rekordbeállítás','equal'],
+ ['60 ft · 2.300 s • +0.200 s','behind']])
 assert.deepEqual(times60.map(r=>r[3]),[3300,4100,4200,4200,4200])
 assert.match(times60[4][2],/4200 RPM/)
 assert(!times60[0][2].includes('Eltérés'))

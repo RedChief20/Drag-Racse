@@ -190,3 +190,8 @@ A hét szín mintával és állapotjelzéssel választható. Az arany keret az e
 - Visszaszámlálás alatt az autó 60 lábas rekordjához mért előjeles RPM-eltérés látszik. A célban rekordjavításkor is a korábbi rekordhoz viszonyítunk. Hiányzó rajtfordulat esetén nincs összehasonlítás.
 - Chromium alatt a tests/cups.cjs és tests/landscape.cjs sikeres. Pozitív, negatív és nulla eltérés, rekordjavítás, azonos idő, régi mentés, autóváltás, újratöltés, gázadás és zöld lámpa ellenőrizve. Az 568×320-as képen a 900-as rekordhoz 1080 RPM mellett +180 RPM jelent meg.
 - Következő lépés a 60 lábas részidő élő visszajelzése a mérési pont átlépésekor.
+
+## Élő részidő
+- A 60 lábas mérési pontnál futam közben megjelenik az idő és az autó korábbi saját rekordjához mért előny vagy hátrány. Hosszabb távokon a következő mérési pont ideje váltja. A célban és új rajtnál eltűnik.
+- Chromium alatt a tests/cups.cjs és tests/landscape.cjs sikeres. Első, gyorsabb, azonos és lassabb részidő, autóváltás, négy táv, tornák és három fekvő méret ellenőrizve. Az 568×320-as tesztben az élő idő megegyezett az eredménylappal.
+- Következő lépés a mérési pontok jelölése a verseny folyamatjelzőjén.
