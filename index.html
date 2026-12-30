@@ -1233,8 +1233,10 @@ function updateCart(group,b,next,price,charges){
    if(key==='paint')remove.style.setProperty('--paint',next[key]);
    remove.setAttribute('aria-label',remove.textContent+' eltávolítása a kosárból');
    remove.onclick=()=>{
+    const offset=cart.scrollTop;
     select.value=activeBuild()[key]??0;
-    previewParts(group)
+    previewParts(group);
+    if(group==='Tune')cart.scrollTop=offset
    };
    items.push(remove)
   }
@@ -1251,7 +1253,7 @@ function updateCart(group,b,next,price,charges){
  if(items.length&&group==='Tune'){
   const total=document.createElement('strong');
   total.id='cartTotal';
-  total.textContent=cart.textContent;
+  total.textContent=items.length+' tétel • '+fmt(price);
   cart.replaceChildren(total,...items)
  }else if(items.length)cart.append(document.createElement('br'),...items)
 }

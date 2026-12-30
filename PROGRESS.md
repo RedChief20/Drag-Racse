@@ -315,3 +315,8 @@ A hét szín mintával és állapotjelzéssel választható. Az arany keret az e
 - A táv mellett látszik a rekordidő. A módosított terv összehasonlításakor a kosár visszagördül a tetejére, az értékek együtt maradnak a mértékegységgel.
 - A Chromium cups és landscape tesztek sikeresek. 568×320-as nézetben ellenőrizve a rekordidő, a görgetés utáni motorcsere, a fejléc alatti láthatóság és a vízszintes túlcsordulás.
 - Következő lépés több alkatrész együttes cseréjénél a vásárlás és a kosár kezelhetőségének vizsgálata alacsony fekvő nézetben. Valódi iPhone-os próba még szükséges.
+
+## Több alkatrész a tuningkosárban
+- A fejléc jelzi a tételszámot és az árat. Törléskor a lista megőrzi a görgetési helyet a rövidebb lista határáig.
+- Chromium cups és landscape sikeres. Három fekvő méretben ellenőrizve az 1–4 tétel, a fedezethiány, a lista végéről törlés, a vízszintes túlcsordulás és a visszaállítás. Az 568×320-as képen a vásárlási gomb is látszik.
+- Következő lépés a külső tuning kosarában is jelezni a tételszámot és tesztelni a festés és spoiler együttes vásárlását. Valódi iPhone-os próba szükséges.
