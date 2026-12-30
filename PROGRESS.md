@@ -26,3 +26,6 @@ A zöld jelzéstől az első gázadásig eltelt idő azonnal és a célban is l�
 
 ## Egyéni reakciórekord
 A befejezett futamok legjobb mért reakciója ezredmásodpercben mentődik, a garázsban és az eredménylapon látható. Az előre nyomott gáz nem számít rekordnak. A tests/landscape.cjs és tests/cups.cjs Chromium alatt sikeres, az újratöltést és a lassabb eredmény kizárását is ellenőriztük. A részidőteszt állandó ellenfélerőt használ. Az iPhone tanúsítványhibája ezen a hálózaton nem reprodukálható. Következő lépés a távonkénti meglévő időrekordok megjelenítése.
+
+## Győztes időrekordok
+A garázs a meglévő bestTimes adataiból megjeleníti mind a négy táv legjobb győztes idejét. A mentési szabály változatlan. A tests/cups.cjs ellenőrizte az üres és kitöltött táblát, az újratöltést, vereséget és a kupákat. A győzelmekhez csak a tesztben csökkent az ellenfél ereje. A tests/landscape.cjs három mobilméretben sikeres. Következő lépés az új rekord jelzése a futam eredménylapján.

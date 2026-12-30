@@ -6,7 +6,7 @@ let p=await b.newPage({serviceWorkers:'block'}),errors=[];
 await p.route('**/*',r=>!r.request().url().startsWith('http://127.')?r.abort():r.fulfill({path:'.'+new URL(r.request().url()).pathname}));p.setDefaultTimeout(5000)
 p.on('pageerror',e=>{errors.push(e);console.log(e.message)});
 await p.route('**/index.html',r=>r.fulfill({contentType:'text/html',body:fs.readFileSync('index.html','utf8').replace('render();resetRace();\nif(',`window.api={state,activeBuild,record(ms){reactionMs=ms;finishReaction();return state.bestReactionMs},run(win){
- startRace();clearTimeout(timer);cancelAnimationFrame(frame);staging=false;running=true;gas=win;launchFactor=1.32;if(!mode)aiPower=0.6; // Fixed opponent for repeatable split checks.
+ startRace();clearTimeout(timer);cancelAnimationFrame(frame);staging=false;running=true;gas=win;launchFactor=1.32;if(!mode)aiPower=0.45; // Fixed opponent for repeatable split checks.
  const meters=track;let time=last;
  for(let i=0;running&&i<5000;i++){if(rpm>6100&&gear<5)$('shift').click();loop(time+=40);cancelAnimationFrame(raf)}
  if(running)throw Error('timeout');return [meters,$('raceStatus').textContent,state.money]
@@ -20,8 +20,15 @@ await click('#applyTune');assert.equal(await p.evaluate(()=>api.state.money),800
 await p.reload();assert.equal(await p.evaluate(()=>api.activeBuild().turbo),1)
 assert.deepEqual(await p.evaluate(()=>[250,320,null,185].map(api.record)),[250,250,250,185])
 await click('[data-tab=race]')
+const records=()=>p.locator('#trackRecords dd').allTextContents()
+const expected=Array(4).fill('—')
+assert.deepStrictEqual(await records(),expected)
 for(let d of [201.168,402.336,804.672,1609.344]){
- await p.selectOption('#distance',String(d));assert.equal((await run(true))[0],d)
+ await p.selectOption('#distance',String(d));const [meters,status]=await run(true)
+ assert.equal(meters,d)
+ assert(status.startsWith('GYŐZELEM'),status)
+ expected[await p.locator('#distance').evaluate(el=>el.selectedIndex)]=status.split(' • ')[1].replace(' mp',' s')
+ assert.deepStrictEqual(await records(),expected)
  const rows=await p.locator('#slip div').allTextContents()
  const times=rows.map(row=>parseFloat(row.split(' · ')[1]))
  assert(times.every((t,i)=>t>(times[i-1]||0)))
@@ -29,7 +36,9 @@ for(let d of [201.168,402.336,804.672,1609.344]){
 }
 await mode(1);console.log(await run(true));await p.reload();await click('[data-tab=race]');await mode(1)
 assert.equal(await p.evaluate(()=>api.state.cupRounds[1]),1)
+assert.deepStrictEqual(await records(),expected)
 console.log(await run(false));assert.equal(await p.locator("#slip div").count(),0);assert.equal(await p.evaluate(()=>api.state.cupRounds[1]),0)
+assert.deepStrictEqual(await records(),expected)
 await p.evaluate(()=>{api.activeBuild().engineSwap=4;api.activeBuild().tires=3})
 for(let i of [1,2,3]){
  await mode(i)
