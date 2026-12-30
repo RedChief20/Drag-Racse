@@ -1639,10 +1639,13 @@ function bestSixty(){
  const ms=state.sixtyByCar?.[activeModel().id];
  return Number.isSafeInteger(ms)&&ms>0?ms:null
 }
+function validLaunchRev(value){
+ return Number.isInteger(value)&&value>=900&&value<=7800
+}
 function bestLaunchRev(){
  const record=state.sixtyLaunch?.[activeModel().id];
  if(!record||record.ms!==bestSixty()||!Number.isSafeInteger(record.ms))return null;
- return Number.isInteger(record.rpm)&&record.rpm>=900&&record.rpm<=7800?record.rpm:null
+ return validLaunchRev(record.rpm)?record.rpm:null
 }
 // Commit the split only when a race ends, regardless of who crossed first.
 function finishSixty(){
@@ -1673,13 +1676,22 @@ function startDelta(current,previous){
  if(!difference)return 'azonos idő';
  return reactionTime(Math.abs(difference))+(difference<0?' javulás':' lemaradás')
 }
+function launchComparison(before,now){
+ if(!validLaunchRev(before)||!validLaunchRev(now))return '';
+ const zones={low:'alacsony',ready:'ideális',late:'magas'};
+ const from=launchQuality(before),to=launchQuality(now);
+ const change=from===to?'Mindkét rajt '+zones[to]:zones[from]+' → '+zones[to];
+ return 'Előző rajt • '+before+' RPM\nEltérés • '+rpmDifference(now,before)+'\n'+change
+}
 function recordStart(){
  if(sixtyMs===null)return '';
  const key=activeModel().id+'@'+track;
  const previous=state.lastStarts?.[key];
- state.lastStarts={...state.lastStarts,[key]:{ms:sixtyMs,reaction:reactionMs}};
+ state.lastStarts={...state.lastStarts,[key]:{ms:sixtyMs,reaction:reactionMs,rpm:launchRev}};
  if(!Number.isSafeInteger(previous?.ms)||previous.ms<=0)return '';
  const lines=['Előző 60 ft • '+reactionTime(previous.ms),startDelta(sixtyMs,previous.ms)];
+ const comparison=launchComparison(previous.rpm,launchRev);
+ if(comparison)lines.push(comparison);
  if(reactionMs!==null&&Number.isSafeInteger(previous.reaction)&&previous.reaction>=0){
   lines.push('Reakció • '+startDelta(reactionMs,previous.reaction))
  }

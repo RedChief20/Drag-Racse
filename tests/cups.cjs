@@ -48,16 +48,17 @@ await p.route('**/index.html',r=>r.fulfill({contentType:'text/html',body:fs.read
  if($('launchReport'))throw Error('Stale launch')
  resetRace()
  return rows
-},previousStarts(){
+},launchComparison,previousStarts(){
  const id=state.activeCarId,saved=state.lastStarts;
  state.lastStarts={};
- const attempt=(car,line,ms,rt)=>{
+ const attempt=(car,line,ms,rt,rev=null)=>{
+  launchRev=rev;
   state.activeCarId=car;track=line;sixtyMs=ms;reactionMs=rt;
   return recordStart()
  }
  const results=[attempt(0,201.168,2200,350),attempt(1,201.168,3000,400),attempt(0,402.336,2500,350)];
  state.lastStarts=JSON.parse(JSON.stringify(state.lastStarts));
- results.push(attempt(0,201.168,null,50),attempt(0,201.168,2300,300),attempt(0,201.168,2250,300),attempt(0,201.168,2250,null));
+ results.push(attempt(0,201.168,null,50),attempt(0,201.168,2300,300,3100),attempt(0,201.168,2250,300,3200),attempt(0,201.168,2250,null,3200));
  state.activeCarId=id;
  if(saved===undefined)delete state.lastStarts;else state.lastStarts=saved;
  resetRace();return results
@@ -236,8 +237,11 @@ assert.deepEqual(await p.evaluate(()=>[
 assert.equal(await p.textContent('#sixtyBest'),'—')
 assert.deepEqual(await p.evaluate(()=>api.previousStarts()),[
  '','','','','Előző 60 ft • 2.200 s\n0.100 s lemaradás\nReakció • 0.050 s javulás',
- 'Előző 60 ft • 2.300 s\n0.050 s javulás\nReakció • azonos idő',
- 'Előző 60 ft • 2.250 s\nazonos idő'])
+ 'Előző 60 ft • 2.300 s\n0.050 s javulás\nElőző rajt • 3100 RPM\nEltérés • +100 RPM\nalacsony → ideális\nReakció • azonos idő',
+ 'Előző 60 ft • 2.250 s\nazonos idő\nElőző rajt • 3200 RPM\nEltérés • 0 RPM\nMindkét rajt ideális'])
+assert.deepEqual(await p.evaluate(()=>[undefined,null,899,7801,3100.5,'4200'].map(r=>api.launchComparison(r,4200))),Array(6).fill(''))
+assert.equal(await p.evaluate(()=>api.launchComparison(7800,4600)),'Előző rajt • 7800 RPM\nEltérés • -3200 RPM\nmagas → ideális')
+assert.match(await p.evaluate(()=>api.launchComparison(900,4601)),/alacsony → magas/)
 const times60=await p.evaluate(()=>api.sixtyTest())
 assert.deepEqual(times60.map(r=>r.slice(0,2)),[[null,2200],[null,2700],[2200,2100],[2100,2100],[2100,2100]])
 assert.deepEqual(times60.map(r=>r.slice(4)),[

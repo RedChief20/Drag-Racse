@@ -260,3 +260,8 @@ A hét szín mintával és állapotjelzéssel választható. Az arany keret az e
 - Autó és táv szerint mentjük a legutóbbi befejezett futam 60 lábas részidejét és a reakciót, ha mérhető volt. Az eredménylap mindkét változást külön mutatja. A rekordok változatlanul külön maradnak.
 - Chromium cups és landscape sikeres. Újratöltés, kupa, autó- és távváltás, javulás, lemaradás, egyezés, hiányzó mérés és három fekvő méret ellenőrizve.
 - Következő lépés az előző rajt fordulatszámának feltüntetése az összehasonlítás mellett. Pages továbbra is main. Valódi iPhone-os próba még szükséges.
+
+## Rajtfordulat összehasonlítása
+- Az előző mért rajt fordulatszáma, az előjeles eltérés és a két rajt tartománya is megjelenik azonos autón és távon. Hiányzó vagy hibás fordulatnál az időadatok továbbra is összevethetők.
+- Chromium cups és landscape sikeres. Pozitív, negatív és nulla eltérés, határértékek, érvénytelen adatok, régi mentés, autó- és távváltás, három fekvő méret ellenőrizve.
+- Következő lépés az előző rajt adatainak megjelenítése a távválasztásnál. Pages továbbra is main. Valódi iPhone-os próba még szükséges.
