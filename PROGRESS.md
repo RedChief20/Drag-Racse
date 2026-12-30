@@ -365,3 +365,8 @@ A hét szín mintával és állapotjelzéssel választható. Az arany keret az e
 - A közös ár gombként a másik tuningkosárhoz görget, és oda helyezi a fókuszt. Nyíl jelzi az irányt, a felolvasott címke tartalmazza a célt és az összegeket.
 - Chromium cups és landscape sikeres. Három fekvő méretben mindkét irányban ellenőrizve a fókusz, a legalább 44 px magas gomb érinthetősége, a külső kosár összege és az egyenleg.
 - Következő lépés a kosárváltás tesztelése hosszú listával és aktív költségkeret-előnézettel. Fizikai iPhone-os próba szükséges.
+
+## Hosszú kosarak közötti váltás
+- A váltógomb mutatja a célkosár tételszámát, a felolvasott címke az aktív előnézetet is jelzi. Váltás után a belső lista az elejére áll, hogy a rögzített összeg alatt látható maradjon a gomb.
+- Chromium cups és landscape sikeres. Három fekvő méretben öt külső tétel, aktív teljesítmény-előnézet, görgetés utáni oda-vissza váltás, gombszélek, fókusz, egyenleg és visszavonás ellenőrizve.
+- Következő lépés a kosárváltás és az előnézet ellenőrzése képernyőfordítás után. Fizikai iPhone-os próba szükséges.
