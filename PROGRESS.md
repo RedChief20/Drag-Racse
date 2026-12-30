@@ -290,3 +290,8 @@ A hét szín mintával és állapotjelzéssel választható. Az arany keret az e
 - A rekordlista sorai érintéssel és billentyűzettel megnyitják a kiválasztott sima versenyt. A táv mentődik, a rajt külön indítható. A kupák és a sima versenyek közös megnyitási logikát használnak.
 - Chromium cups és landscape sikeres. Mind a négy táv, változatlan rekordok és kupafordulók, három fekvő méreten érintés és legalább 44 px magas gomb ellenőrizve.
 - Következő lépés a garázsban a rekordhoz tartozó autó megjelenítése új győztes rekordoknál. Pages továbbra is main. Valódi iPhone-os próba szükséges.
+
+## Rekordtartó autók
+- A garázs az új győztes rekordokhoz elmenti és kiírja a modell nevét az azonosító alapján. Azonos időnél megmarad a korábbi autó. Régi vagy hibás adatból nem következtetünk a modellre.
+- Chromium cups és landscape sikeres. Négy táv, modellváltás, azonos, jobb és rosszabb idő, hibás azonosító, újratöltés, új játék és három fekvő méret ellenőrizve.
+- Következő lépés az új rekordhoz tartozó teljesítmény megőrzése a garázsban. Pages továbbra is main, valódi iPhone-os ellenőrzés szükséges.

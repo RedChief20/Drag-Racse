@@ -48,6 +48,20 @@ await p.route('**/index.html',r=>r.fulfill({contentType:'text/html',body:fs.read
  if($('launchReport'))throw Error('Stale launch')
  resetRace()
  return rows
+},recordOwners(){
+ const saved={bestTimes:state.bestTimes,recordCars:state.recordCars,activeCarId:state.activeCarId}
+ state.bestTimes={[track]:12};state.recordCars={}
+ const owners=[]
+ for(const [id,time] of [[0,12],[0,11],[1,11],[1,12],[1,10]]){
+  state.activeCarId=id;elapsed=time;recordWinningTime()
+  owners.push(recordCar(track)?.id??null)
+ }
+ state.recordCars[track].seconds=11
+ owners.push(recordCar(track))
+ state.recordCars[track]={seconds:10,carId:-1}
+ owners.push(recordCar(track))
+ Object.assign(state,saved);resetRace()
+ return owners
 },historyPreview(){
  const {lastStarts,sixtyByCar,bestReactionMs}=state;
  const distance=201.168,key=startKey(distance),id=activeModel().id;
@@ -246,6 +260,7 @@ assert.deepEqual(await p.evaluate(()=>[
  api.tankAtFinish(2,2,0,.02)
 ]),[2.985,3,2.985,0,2])
 assert.equal(await p.textContent('#sixtyBest'),'—')
+assert.deepEqual(await p.evaluate(()=>api.recordOwners()),[null,0,0,0,1,null,null])
 const previews=await p.evaluate(()=>api.historyPreview())
 assert.match(previews[0],/60 ft rekordtól \+0.100 s/)
 assert(previews[0].includes('Reakció • 0.350 s (+0.005 s)'))
@@ -429,7 +444,9 @@ for(let d of [201.168,402.336,804.672,1609.344]){
  assert.equal(rows.length,1+[201.168,402.336,804.672].filter(m=>m<d).length)
 }
 const savedSixty=await p.textContent('#sixtyBest')
-assert.equal(await p.innerText('#trackRecords dt[aria-current=true]'),'1 mérföld')
+assert((await p.innerText('#trackRecords dt[aria-current=true]')).startsWith('1 mérföld'))
+const recordNames=await p.locator('#trackRecords .recordCar').allTextContents()
+assert.deepEqual(recordNames,Array(4).fill(await p.textContent('#activeName')))
 await p.reload()
 await click('[data-tab=race]')
 assert.equal(await p.inputValue('#distance'),'1609.344')
@@ -456,6 +473,7 @@ async function checkShelf(i,completed){
  assert.equal(await card.locator('.stages i').count(),route.length)
 }
 await checkShelf(1,1)
+assert.deepEqual(await p.locator('#trackRecords .recordCar').allTextContents(),recordNames)
 const roundsBefore=await p.evaluate(()=>JSON.stringify(api.state.cupRounds))
 for(const [i,d] of ['201.168','402.336','804.672','1609.344'].entries()){
  await p.locator('#trackRecords button').nth(i).press('Enter')
@@ -557,6 +575,7 @@ await p.reload()
 await checkCareer()
 assert.equal(await p.innerText('#trophyTotal'),'0')
 assert.deepStrictEqual(await records(),Array(4).fill('—'))
+assert.equal(await p.locator('#trackRecords .recordCar').count(),0)
 await click('[data-tab=tune]')
 const exterior=p.locator('#appearanceCart')
 const preview=()=>p.locator('#fitCanvas').evaluate(el=>el.toDataURL())

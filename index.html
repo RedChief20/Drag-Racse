@@ -187,7 +187,8 @@ button,select{touch-action:manipulation;min-height:44px}
 #trackRecords button::after{content:'';position:absolute;inset:0;z-index:1}
 #trackRecords button:focus-visible::after{outline:2px solid #ffda80}
 #trackRecords>div:hover{background:#22373b}
-#trackRecords dt{color:#99b8b9}
+#trackRecords dt{color:#99b8b9;min-width:0}
+#trackRecords .recordCar{display:block;font:11px/1.3 monospace;color:#e4ecf1;overflow-wrap:anywhere}
 #trackRecords dd::after{content:' ›';color:#ffda80}
 #trackRecords dd{margin:0;color:#75efce;text-align:right}
 </style><style>
@@ -1042,6 +1043,11 @@ function trackTime(distance){
  const seconds=state.bestTimes?.[distance];
  return Number.isFinite(seconds)&&seconds>0?seconds.toFixed(2)+' s':'—'
 }
+function recordCar(distance){
+ const entry=state.recordCars?.[distance];
+ if(!entry||entry.seconds!==state.bestTimes?.[distance]||trackTime(distance)==='—')return null;
+ return CARS.find(car=>car.id===entry.carId)||null
+}
 function renderTrackRecords(){
  const list=$('trackRecords');
  list.replaceChildren();
@@ -1050,7 +1056,15 @@ function renderTrackRecords(){
   const row=document.createElement('div'),button=document.createElement('button');
   button.type='button';
   button.textContent=option.textContent.split(' •')[0];
-  button.setAttribute('aria-label',button.textContent+' • Sima verseny megnyitása');
+  const car=recordCar(option.value);
+  const title=button.textContent+' • Sima verseny megnyitása';
+  if(car){
+   const model=document.createElement('small');
+   model.className='recordCar';
+   model.textContent=car.name;
+   button.append(model)
+  }
+  button.setAttribute('aria-label',car?title+' • Rekord '+trackTime(option.value)+' • '+car.name:title);
   button.disabled=!carOwned(activeModel().id);
   button.onclick=()=>{
    state.freeDistance=option.value;
@@ -1857,6 +1871,7 @@ function recordWinningTime(){
  if(hasBest&&seconds>previous)return 'Lemaradás a rekordtól • '+(seconds-previous).toFixed(2)+' s';
  if(seconds===previous)return '';
  times[track]=seconds;
+ state.recordCars={...state.recordCars,[track]:{seconds,carId:activeModel().id}};
  return hasBest?'Új egyéni rekord! • '+(previous-seconds).toFixed(2)+' s javulás':'Első győztes idő ezen a távon!'
 }
 function finishChart(line,player,rival){
