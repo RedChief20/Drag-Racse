@@ -79,3 +79,8 @@ A hét szín mintával és állapotjelzéssel választható. Az arany keret az e
 - A gyári, Ducktail és GT gomb a kiválasztott autó hátulját mutatja a próbált színnel. A felnivel közös gombkezelés követi az árakat, a választást és a visszavonást.
 - Chromium alatt a tests/landscape.cjs és a tesztbe kötött drawBody javítása után a tests/cups.cjs is sikeres. Három eltérő minta és előnézet, vásárlás, újratöltés, ingyenes cserelehetőség, visszavonás, tornák és három fekvő méret ellenőrizve. Szintetikus képen mindkét rögzítésnél eltűnt a felső gyári rész és megmaradt az alsó karosszéria.
 - Következő lépés a spoilerkivágások képi ellenőrzése további valódi autómodelleken.
+
+## Spoilerek ellenőrzése a játék autóképein
+- Tíz modell három változatát hasonlítottam össze. A 80-as gyári szárnyának maradványát eltávolítottam, a 4-es, 11-es és 91-es hátsó vonalán a lépcsős kivágást ferdére igazítottam.
+- Chromium alatt a tests/spoilers.cjs, tests/cups.cjs és tests/landscape.cjs sikeres. Az új teszt 30 képet rajzol, a 80-asnál a szárny, tartó és lámpa képpontjait is ellenőrzi. A vásárlás, mentés, torna és három fekvő méret tesztje is lefutott.
+- Következő lépés a tetőspoileres modellek ellenőrzésének bővítése.

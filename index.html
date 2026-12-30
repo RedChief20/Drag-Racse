@@ -521,7 +521,7 @@ function spriteFor(model){if(model?.id===0){const b=activeBuild();return Number(
 // Rear mounting points measured at half sprite resolution, indexed by car ID.
 // Optional third coordinate trims a baked-in wing up to this x. Negative x marks roof mounts.
 const mounts=[
- null,[-49,7],null,[24,33,51],[23,33,45],[22,31],[22,32,49],[24,31,44],[22,26],[20,33,38],
+ null,[-49,7],null,[24,33,51],[23,33,36],[22,31],[22,32,49],[24,31,44],[22,26],[20,33,38],
  [25,33],null,[26,30,39],[25,32,54],[24,32,52],[25,34,44],[24,33,32],[22,32,35],[24,30],[-55,12],
  [22,32,45],[25,30,59],null,[26,34,36],[23,31,55],[23,31,51],[24,31,48],[29,30], [28,33,49],[24,31,50],
  [23,32,43],[25,33,48],[22,37],[23,35],[26,37],[-59,6], [24,30],[23,30,37],[-51,8],[30,42],
@@ -530,7 +530,7 @@ const mounts=[
  [22,36],[23,34],[24,34],[22,33],[24,32],[22,35,51],[21,35],[23,32],[-50,9],[24,34],
  [-56,11],[-49,6],[-52,8],[-59,9],[-58,11],[-57,6],[-49,9],[-45,11],[22,34,36],[-52,11],
  [22,34,43],[-60,14],[-55,13],[24,34,55],[23,32,35],[23,33,52],[22,30,39],[20,24],[19,24],[20,29,30],
- [22,33,34],[31,41,61],[24,39,51],[24,40,55],[24,32],[23,26],[23,23],[21,23],[22,27],[21,30]
+ [22,33,34],[31,41,50],[24,39,51],[24,40,55],[24,32],[23,26],[23,23],[21,23],[22,27],[21,30]
 ];
 function drawSpoiler(g,level,paint,x,y,unit,roof=false){
  if(!level)return;
@@ -561,7 +561,7 @@ function drawSpoiler(g,level,paint,x,y,unit,roof=false){
  }
  g.restore()
 }
-function drawBody(g,cv,level,paint,x,y,unit,cut,roof=false,overhang=false){
+function drawBody(g,cv,level,paint,x,y,unit,cut,roof=false,modelId=null){
  if(level&&roof){
   // Replace the projecting roof lip while keeping the rear glass below it.
   const edge=x+4*unit, base=y+12*unit;
@@ -575,13 +575,16 @@ function drawBody(g,cv,level,paint,x,y,unit,cut,roof=false,overhang=false){
  }else if(level&&cut){
   g.save();g.beginPath();g.rect(0,0,cv.width,cv.height);
   g.moveTo(0,0);g.lineTo(cut,0);
-  if(overhang){g.lineTo(140,0);g.lineTo(140,16);g.lineTo(86,49)}
+  if(modelId===80){g.lineTo(176,0);g.lineTo(86,59)}
+  if([4,11,91].includes(modelId)){g.lineTo(cut+42*unit,0);g.lineTo(cut+42*unit,y-(modelId===11?22:18)*unit)}
   g.lineTo(cut,y-3*unit);
-  g.lineTo(cut-9*unit,y);g.lineTo(0,y);g.closePath();g.clip('evenodd');g.drawImage(cv,0,0);g.restore()
+  g.lineTo(cut-9*unit,y);
+  if(modelId===80){g.lineTo(42,y);g.lineTo(38,y+8);g.lineTo(0,y+8)}else g.lineTo(0,y);
+  g.closePath();g.clip('evenodd');g.drawImage(cv,0,0);g.restore()
   // Continue the deck outline across the area formerly under the factory wing.
-  const start=x-6*unit, end=cut+unit;
+  const start=modelId===80?26:x-6*unit, end=cut+unit;
   g.beginPath();g.moveTo(start,y);g.lineTo(cut-10*unit,y);
-  g.lineTo(end,y-3*unit);g.lineTo(end,y+unit);g.lineTo(start,y+unit);
+  g.lineTo(end,y-3*unit);g.lineTo(end,y+unit);g.lineTo(start,y+(modelId===80?10:unit));
   g.fillStyle=paint;g.fill();
   g.beginPath();g.moveTo(start,y);g.lineTo(cut-10*unit,y);g.lineTo(end,y-3*unit);
   g.lineWidth=1.5*unit;g.strokeStyle='#141423';g.stroke()
@@ -633,7 +636,7 @@ function drawDetailed(g,x,y,s,id,b){
  g.save();g.translate(0,a.bottom);g.scale(1,1-drop/cv.height);g.translate(0,-a.bottom);
  g.save();g.translate(a.left,a.top);
  if(id===2)drawBody(g,cv,b.spoilerLevel,paint,210,30,3,0,true);
- else drawBody(g,cv,b.spoilerLevel,paint,82,a.deck-a.top,3,id===11?184:a.cut-a.left);
+ else drawBody(g,cv,b.spoilerLevel,paint,82,a.deck-a.top,3,id===11?146:a.cut-a.left,false,id);
  g.restore();
  const base=a.bottom-34;
  if(b.bodykit){
@@ -721,7 +724,7 @@ function render62(g,x,y,s,c,b,paint){
  g.imageSmoothingEnabled=true;
  g.save();g.translate(0,drop);g.scale(1,1-drop/h);
  const [mx,my,cut]=mounts[c.id];
- drawBody(g,cv,b.spoilerLevel,paint,2*Math.abs(mx),2*my,2,2*(cut||0),mx<0,c.id===80);
+ drawBody(g,cv,b.spoilerLevel,paint,2*Math.abs(mx),2*my,2,2*(cut||0),mx<0,c.id);
  const box=(x,y,w,h,color)=>{g.fillStyle=color;g.fillRect(x,y,w,h)};
  if(b.bodykit){
   box(a+r,h-24,f-a-2*r,12,tint(paint,-50));
