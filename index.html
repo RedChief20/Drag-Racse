@@ -60,6 +60,10 @@ button,select{touch-action:manipulation;min-height:44px}
 #payout .highlight{color:#ffda80}
 #shiftReport{color:#ffda80;margin:4px 0}
 #shiftReport summary{cursor:pointer;padding:6px 3px;background:#202d34}
+#shiftReport li{padding:3px 0;border-bottom:1px solid #35474c;font-variant-numeric:tabular-nums}
+#shiftReport li[data-quality=pontos]{color:#79edcf}
+#shiftReport li[data-quality=késői]{color:#ffb697}
+#shiftReport li[data-quality=korai]{color:#ffda80}
 #shiftReport ol{padding:0;margin:4px 0;list-style:none;color:#d5e5ee}
 #sixtyRev{color:#ffda80;font:bold 12px monospace}
 #launchReadout:not([hidden]){display:flex;justify-content:space-between;align-items:center;gap:3px;font:bold 12px monospace;color:#ffda80}
@@ -1443,12 +1447,15 @@ $('sellCar').onclick=()=>{const c=activeModel();if(!carOwned(c.id))return;const 
 let staging=false,timer,frame,launchFactor=1,shiftTime=0;
 const shifts=[],shiftMin=5900,shiftMax=6800;
 let shiftFeedbackUntil=0;
+function shiftOffset(rev){
+ const offset=rev-Math.max(shiftMin,Math.min(shiftMax,rev));
+ return offset===0?'':(offset>0?'+':'')+offset+' RPM'
+}
 function showShiftFeedback({gear,rev,quality}){
  const line=$('split');
- const offset=rev-Math.max(shiftMin,Math.min(shiftMax,rev));
- const value=offset===0?rev:(offset>0?'+':'')+offset;
+ const value=shiftOffset(rev)||rev+' RPM';
  line.dataset.shift=quality;
- line.textContent=gear+'→'+(gear+1)+' '+quality+' • '+value+' RPM';
+ line.textContent=gear+'→'+(gear+1)+' '+quality+' • '+value;
  shiftFeedbackUntil=elapsed+1.5
 }
 function clearShiftFeedback(){
@@ -1469,10 +1476,15 @@ function shiftReport(){
  summary.setAttribute('aria-label','Váltások: '+summary.textContent);
  for(const {gear,rev,quality,delay} of shifts){
   const row=document.createElement('li');
-  row.textContent=gear+'→'+(gear+1)+' '+rev+' RPM • '+quality+' • '+delay+' ms';
+  const offset=shiftOffset(rev);
+  row.dataset.quality=quality;
+  row.textContent=gear+'→'+(gear+1)+' '+rev+' RPM • '+quality+(offset?' ('+offset+')':'')+' • '+delay+' ms';
   list.append(row)
  }
- report.append(summary,list);
+ const advice=document.createElement('footer');
+ const extra=shifts.reduce((total,s)=>total+s.extraMs,0);
+ advice.textContent=extra?'Váltási többletidő • '+extra+' ms':'Minden váltás pontos!';
+ report.append(summary,list,advice);
  return report
 }
 function shiftQuality(rev){
@@ -1984,7 +1996,7 @@ $('shift').onclick=()=>{
  const quality=shiftQuality(rev);
  const bad=quality!=='pontos';
  const delay=shiftDelayMs(activeBuild(),bad);
- shifts.push({gear,rev,quality,delay});
+ shifts.push({gear,rev,quality,delay,extraMs:delay-shiftDelayMs(activeBuild())});
  shiftTime=delay/1000;
  showShiftFeedback(shifts[shifts.length-1]);
  gear++;

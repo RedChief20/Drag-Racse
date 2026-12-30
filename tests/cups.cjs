@@ -108,7 +108,7 @@ await p.route('**/index.html',r=>r.fulfill({contentType:'text/html',body:fs.read
  elapsed=1.49;meter();feedback.push($('split').textContent)
  elapsed=1.5;meter();feedback.push($('split').textContent)
  running=false;finished=true;raceMenu()
- const result=[...feedback,$('shiftReport').querySelector('summary').textContent,
+ const result=[...feedback,$('shiftReport').querySelector('footer').textContent,$('shiftReport').querySelector('summary').textContent,
   ...Array.from($('shiftReport').querySelectorAll('li'),el=>el.textContent)]
  resetRace()
  return [...result,shiftReport().textContent]
@@ -117,8 +117,12 @@ await p.route('**/index.html',r=>r.fulfill({contentType:'text/html',body:fs.read
  for(const level of [0,1,2]){
   b.gearbox=level
   for(const rev of [5899,5900,6800,6801]){
+   shifts.length=0
    running=true;gear=1;rpm=rev;$('shift').click()
    const delay=shiftTime
+   const lastShift=shifts.at(-1)
+   if(lastShift.extraMs!==(rev<5900||rev>6800?270+20*level:0))throw Error('Gearbox penalty')
+   if(lastShift.quality==='pontos'&&shiftReport().querySelector('footer').textContent!=='Minden váltás pontos!')throw Error('Perfect run')
    results.push(delay*1000)
    for(const frames of [25,60,120]){
     shiftTime=delay
@@ -237,9 +241,9 @@ assert.deepEqual(await p.evaluate(()=>api.pedalCues()),[
 assert.deepEqual(await p.evaluate(()=>api.shiftSummary()),[
  '1→2 korai • -1 RPM','2→3 pontos • 5900 RPM','3→4 pontos • 6800 RPM',
  '4→5 késői • +1 RPM','4→5 késői • +1 RPM','4→5 késői • +1 RPM','Pontos váltások • 2/4',
- '2 pontos • 1 korai • 1 késői','1→2 5899 RPM • korai • 350 ms',
+ 'Váltási többletidő • 540 ms','2 pontos • 1 korai • 1 késői','1→2 5899 RPM • korai (-1 RPM) • 350 ms',
  '2→3 5900 RPM • pontos • 80 ms','3→4 6800 RPM • pontos • 80 ms',
- '4→5 6801 RPM • késői • 350 ms','Nem volt váltás'])
+ '4→5 6801 RPM • késői (+1 RPM) • 350 ms','Nem volt váltás'])
 assert.deepEqual(await p.evaluate(()=>api.shiftDelays()),[350,80,80,350,350,60,60,350,350,40,40,350])
 assert.equal(await p.innerText('#partCount'),'Gyári')
 await click('#installed summary')

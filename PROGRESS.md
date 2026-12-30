@@ -245,3 +245,8 @@ A hét szín mintával és állapotjelzéssel választható. Az arany keret az e
 - Fokozatpár, színes minősítés és a megfelelő sávhoz mért eltérés jelenik meg. Pontos váltásnál a tényleges fordulat látszik. 1,5 másodperc után a pontos váltások aránya következik.
 - Chromium cups és landscape sikeres. Határértékek, dupla érintés, ötödik fokozat, összesítés, reakcióidő és három fekvő méret ellenőrizve.
 - Következő lépés a váltásonkénti eltérések hozzáadása a részletes eredménylaphoz. Pages forrása main, valódi iPhone-on még nincs tesztelve.
+
+## Részletes váltási statisztikák
+- A színezett sorok az élő kijelzővel azonos módon mutatják a fordulatszám-eltérést. A váltóhoz képest beállított többletkésleltetések összege is látható, hibátlan váltásoknál külön üzenet jelenik meg.
+- Chromium cups és landscape sikeres. Mindhárom váltószint, ideális tartomány szélei, ±1 RPM, 540 ms összesített többlet, váltás nélküli futam és mobilos elrendezés ellenőrizve.
+- Következő lépés a legnagyobb fordulatszám-eltéréshez célzott gyakorlási tipp. Pages továbbra is main, valódi iPhone-os próba még szükséges.
