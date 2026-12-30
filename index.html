@@ -230,8 +230,9 @@ button,select{touch-action:manipulation;min-height:44px}
 .parts-cart button{max-width:100%;white-space:normal;overflow-wrap:anywhere}
 .parts-cart [data-remove=paint]::before{content:'';display:inline-block;width:12px;height:12px;background:var(--paint);border:1px solid #ccc;vertical-align:middle;margin-right:6px}
 .parts-cart button{margin:4px 5px 0 0}
-.parts-cart button:not(:has(.affordableWithout))::after,.affordableWithout::after{content:' ×';color:#ffb697}
-.budgetPlan,.affordableWithout{display:block;font:bold 12px/1.3 monospace;color:#ffda80}
+.parts-cart button[data-remove]:not(:has(.affordableWithout))::after,.affordableWithout::after{content:' ×';color:#ffb697}
+.parts-cart button.planAction{width:100%;margin-right:0;border-color:#ffda80;color:#ffda80;font-size:12px}
+.affordableWithout{display:block;font:bold 12px/1.3 monospace;color:#ffda80}
 .parts-cart button.closestBudget{border-color:#ffda80;background:#363322}
 .closestBudget .affordableWithout::before{content:'★ '}
 .parts-cart button:hover,#partsList button:hover{border-color:#79edcf}
@@ -1302,10 +1303,26 @@ function updateCart(group,b,next,price,charges){
  if(overBudget&&!options.length&&changes.length>2){
   const plan=budgetPlan(changes,charges,price-state.money);
   if(plan){
-   const hint=document.createElement('small');
-   hint.className='budgetPlan';
+   const hint=document.createElement('button');
+   hint.type='button';
+   hint.className='planAction budgetPlan';
    const names=plan.keys.map(key=>partField(key).previousElementSibling.textContent.trim());
-   hint.textContent=names.join(' + ')+' nélkül • '+fmt(price-plan.sum);
+   hint.textContent='Előnézet • '+names.join(' + ')+' nélkül • '+fmt(price-plan.sum);
+   hint.onclick=()=>{
+    for(const key of plan.keys)partField(key).value=b[key]??0;
+    previewParts(group);
+    // A fresh cart replaces this undo button on edits, purchases or car changes.
+    const undo=document.createElement('button');
+    undo.type='button';
+    undo.className='planAction undoPlan';
+    undo.textContent='↶ Eredeti kosár • '+fmt(price);
+    undo.onclick=()=>{
+     for(const key of plan.keys)partField(key).value=next[key];
+     previewParts(group)
+    };
+    cart.firstElementChild.after(undo);
+    cart.scrollTop=0
+   };
    total.after(hint);
    cart.scrollTop=0
   }

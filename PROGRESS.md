@@ -340,3 +340,8 @@ A hét szín mintával és állapotjelzéssel választható. Az arany keret az e
 - Ha egy törlés kevés, mindkét kosár javaslatot ad a lehető legtöbb tétel megtartásával, majd a kerethez legközelebbi végösszeggel. Az ingyenes tételek maradnak. Nincs automatikus törlés.
 - Chromium cups és landscape sikeres. Azonos árú javaslatok, több tétel, újraszámítás és három fekvő nézet ellenőrizve. Külön 903 esetben teljes kombinációkereséssel is egyezett a darabszám és összeg.
 - Következő lépés a javasolt összeállítás egyérintéses előnézete visszavonással. Valódi iPhone-os próba szükséges.
+
+## Visszavonható kosárelőnézet
+- Mindkét kosárban megérinthető a több tétel kihagyására vonatkozó javaslat. Az Eredeti kosár gomb a következő kosármódosításig visszaállítja a tervet. A vásárlás külön művelet.
+- A Chromium cups és landscape sikeres. Három fekvő méreten 5600-ról 2000 kreditre váltás és visszavonás, külső tuningnál pontosan 1050 kredites keret, változatlan egyenleg és a festés visszaállítása ellenőrizve.
+- Következő lépés az előnézetből indított vásárlás, újratöltés és autóváltás tesztelése. Fizikai iPhone-os próba szükséges.
