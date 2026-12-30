@@ -132,7 +132,12 @@ await p.route('**/index.html',r=>r.fulfill({contentType:'text/html',body:fs.read
  const marks=[...document.querySelectorAll('#race .splitMark')];
  const expected=[18.288,201.168,402.336,804.672].filter(m=>m<track);
  if(marks.length!==expected.length||marks.some((m,i)=>Math.abs(parseFloat(m.style.left)-expected[i]/track*100)>.001))throw Error('Split positions');
+ let previousMeters=Infinity;
  function checkMarks(){
+  const counter=$('remaining'),meters=parseInt(counter.textContent);
+  if(meters>previousMeters||Math.abs(meters-(track-dist))>1||(meters===0)!==(dist>=track))throw Error('Distance countdown');
+  if(counter.classList.contains('finalStretch')!==(dist<track&&dist>=track-100))throw Error('Final stretch');
+  previousMeters=meters;
   if(marks.some((m,i)=>m.classList.contains('passed')!==(i<splits.length)||m.classList.contains('next')!==(i===splits.length)))throw Error('Split highlight')
  }
  checkMarks();

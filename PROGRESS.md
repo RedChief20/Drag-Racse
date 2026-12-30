@@ -200,3 +200,8 @@ A hét szín mintával és állapotjelzéssel választható. Az arany keret az e
 - Távval arányos jelek mutatják a köztes méréseket. A következő aranyszínű, az elhagyott sötét. A sáv legfeljebb 100%-ig telik.
 - A tests/cups.cjs ellenőrzi a pozíciókat és a kiemelést rajtkor és futam közben. Mindkét Chromium-teszt (cups és landscape) sikeres, három fekvő méretben sem volt túlcsordulás.
 - Következő lépés a célig hátralévő méterek kijelzése.
+
+## Hátralévő táv
+- A Célig műszer egész métereket mutat, az utolsó 100 méteren aranyszínű. Csak a saját célba éréskor mutat nullát.
+- Mindkét Chromium-teszt sikeres (cups és landscape). A szimuláció ellenőrizte a visszaszámlálást és a kiemelést, a fekvő nézet három méreten is elfért. 568×320-on mind a négy műszer tartalma elfért.
+- Következő lépés az ellenfél célba érésekor fennmaradó távolság megjelenítése az eredménylapon.
