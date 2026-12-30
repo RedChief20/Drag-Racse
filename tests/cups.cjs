@@ -5,7 +5,7 @@ try{
 let p=await b.newPage({serviceWorkers:'block'}),errors=[];
 await p.route('**/*',r=>!r.request().url().startsWith('http://127.')?r.abort():r.fulfill({path:'.'+new URL(r.request().url()).pathname}));p.setDefaultTimeout(5000)
 p.on('pageerror',e=>{errors.push(e);console.log(e.message)});
-await p.route('**/index.html',r=>r.fulfill({contentType:'text/html',body:fs.readFileSync('index.html','utf8').replace('render();resetRace();\nif(',`window.api={tankAtFinish,gauge(){
+await p.route('**/index.html',r=>r.fulfill({contentType:'text/html',body:fs.readFileSync('index.html','utf8').replace('render();resetRace();\nif(',`window.api={previewParts,tankAtFinish,gauge(){
  const b=activeBuild(),saved=b.nitroLevel
  const read=()=>[$('nitroLeft').textContent,$('nitro').disabled,$('nitroGauge').hidden,$('nitroFill').style.transform,$('nitro').dataset.low,$('nitro').dataset.flow]
  b.nitroLevel=0;resetRace()
@@ -665,6 +665,7 @@ await click('#appearanceCart .budgetPlan')
 assert.equal(await p.innerText('#appearanceTotal'),'3 tétel • 1050 ₡')
 assert.equal(await p.evaluate(()=>api.state.money),1050)
 assert(await p.isEnabled('#applyAppearance'))
+await p.evaluate(()=>api.previewParts('Appearance'))
 await click('#appearanceCart .undoPlan')
 assert.equal(await p.inputValue('#bodykit'),'2')
 assert.equal(await p.inputValue('#paint'),'#c52f3b')
@@ -857,6 +858,39 @@ assert.equal(await p.inputValue('#fitDecal'),'0')
 await click('[data-tab=garage]')
 await click('#trophyShelf button:last-child')
 assert.equal(await p.getAttribute('#modes button:last-child','aria-pressed'),'true')
+p.once('dialog',dialog=>dialog.accept())
+await click('[data-tab=garage]')
+await click('#resetSave')
+await p.reload()
+await click('[data-tab=tune]')
+await click('#categories button:last-child')
+for(const [key,value] of Object.entries({tires:2,gearbox:2,clutch:1,nitroLevel:2}))await p.selectOption('#'+key,String(value))
+await click('#cart .budgetPlan')
+await click('#applyTune')
+assert.equal(await p.locator('.undoPlan').count(),0)
+assert(await p.isDisabled('#applyTune'))
+const purchased=()=>p.evaluate(()=>{
+ const {gearbox,clutch,tires,nitroLevel}=api.activeBuild()
+ return [api.state.money,gearbox,clutch,tires,nitroLevel||0]
+})
+assert.deepEqual(await purchased(),[500,2,1,0,0])
+await p.reload()
+assert.deepEqual(await purchased(),[500,2,1,0,0])
+await click('[data-tab=tune]')
+await click('#categories button:last-child')
+await p.selectOption('#tires','2')
+await p.selectOption('#nitroLevel','2')
+await p.selectOption('#gearbox','0')
+await click('#cart .budgetPlan')
+await p.evaluate(()=>{
+ api.state.ownedCars.push('1')
+ api.state.activeCarId='1'
+ api.render()
+})
+assert.equal(await p.locator('.undoPlan').count(),0)
+assert(await p.isDisabled('#applyTune'))
+await p.reload()
+assert.deepEqual(await purchased(),[500,2,1,0,0])
 assert(!errors.length)
 }finally{await b.close()}
 })()

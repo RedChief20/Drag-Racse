@@ -345,3 +345,8 @@ A hét szín mintával és állapotjelzéssel választható. Az arany keret az e
 - Mindkét kosárban megérinthető a több tétel kihagyására vonatkozó javaslat. Az Eredeti kosár gomb a következő kosármódosításig visszaállítja a tervet. A vásárlás külön művelet.
 - A Chromium cups és landscape sikeres. Három fekvő méreten 5600-ról 2000 kreditre váltás és visszavonás, külső tuningnál pontosan 1050 kredites keret, változatlan egyenleg és a festés visszaállítása ellenőrizve.
 - Következő lépés az előnézetből indított vásárlás, újratöltés és autóváltás tesztelése. Fizikai iPhone-os próba szükséges.
+
+## Kosárelőnézet és mentés
+- A visszavonás megmarad az azonos előnézet újrarajzolásakor. A két kosár külön kezeli az eredeti összeállítást, amely csak memóriában él. Vásárlás és autóváltás után a korábbi terv nem állítható vissza az adott kosárban.
+- Chromium cups és landscape sikeres. Külső előnézet újrarajzolása, 2000 kredites váltó és kuplung vásárlása, 500 kredit maradvány, újratöltés és autóváltás ellenőrizve. A teszt új karakter után újratölti az oldalt a friss állapothoz.
+- Következő lépés két párhuzamos kosár előnézetének és vásárlás utáni fedezetének ellenőrzése. Fizikai iPhone-os próba szükséges.

@@ -1244,7 +1244,11 @@ function budgetPlan(changes,charges,shortfall){
  search(0,[],0);
  return best
 }
+// Keep undo available across redraws of the same preview, outside the saved build.
+const planUndo={};
 function updateCart(group,b,next,price,charges){
+ const previous=planUndo[group];
+ if(previous&&(previous.car!==activeModel().id||groups[group].some(key=>previous.draft[key]!==next[key])))delete planUndo[group];
  const overBudget=price>state.money&&carOwned(activeModel().id);
  const changes=groups[group].filter(key=>String(next[key])!==String(b[key]??0));
  const options=overBudget&&changes.length>1?changes.filter(key=>price-charges[key]<=state.money):[];
@@ -1300,6 +1304,19 @@ function updateCart(group,b,next,price,charges){
   if(free)total.textContent+=' • '+free+' ingyenes'
  }
  cart.replaceChildren(total,...items);
+ if(planUndo[group]){
+  const undo=document.createElement('button');
+  undo.type='button';
+  undo.className='planAction undoPlan';
+  undo.textContent='↶ Eredeti kosár • '+fmt(previous.price);
+  undo.onclick=()=>{
+   delete planUndo[group];
+   for(const key of groups[group])partField(key).value=previous.original[key];
+   previewParts(group)
+  };
+  total.after(undo);
+  return
+ }
  if(overBudget&&!options.length&&changes.length>2){
   const plan=budgetPlan(changes,charges,price-state.money);
   if(plan){
@@ -1310,17 +1327,8 @@ function updateCart(group,b,next,price,charges){
    hint.textContent='Előnézet • '+names.join(' + ')+' nélkül • '+fmt(price-plan.sum);
    hint.onclick=()=>{
     for(const key of plan.keys)partField(key).value=b[key]??0;
+    planUndo[group]={car:activeModel().id,draft:quote(group).next,original:next,price};
     previewParts(group);
-    // A fresh cart replaces this undo button on edits, purchases or car changes.
-    const undo=document.createElement('button');
-    undo.type='button';
-    undo.className='planAction undoPlan';
-    undo.textContent='↶ Eredeti kosár • '+fmt(price);
-    undo.onclick=()=>{
-     for(const key of plan.keys)partField(key).value=next[key];
-     previewParts(group)
-    };
-    cart.firstElementChild.after(undo);
     cart.scrollTop=0
    };
    total.after(hint);
@@ -1598,7 +1606,10 @@ function installParts(group){
  const other=group==='Tune'?'Appearance':'Tune',pending=quote(other).next;
  Object.assign(activeBuild(),q.next,{paid:q.paid,paints:q.paints});
  state.money-=q.price;
+ delete planUndo[group];
+ const otherUndo=planUndo[other];
  save();
+ if(otherUndo)planUndo[other]=otherUndo;
  for(const key of groups[other])partField(key).value=pending[key];
  previewParts(other);
  $('note'+group).textContent='Felszerelve • '+fmt(q.price)+' • Maradt '+fmt(state.money);
