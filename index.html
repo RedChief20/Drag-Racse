@@ -273,7 +273,7 @@ button,select{touch-action:manipulation;min-height:44px}
 #cart{margin:0;padding:5px 7px}
 #cart button{display:block;width:100%;margin-right:0;padding:4px}
 #cart .recordDelta span{white-space:nowrap}
-#cartTotal{background:#101b20;display:block}
+#appearanceTotal,#cartTotal{background:#101b20;display:block}
 @media (orientation:landscape){
  #powerShop{grid-template-columns:minmax(0,1fr) clamp(224px,38vw,440px)}
  #powerSummary{position:sticky;top:3px}
@@ -1249,13 +1249,18 @@ function updateCart(group,b,next,price,charges){
   })
  }
  const cart=$(group==='Tune'?'cart':'appearanceCart');
- cart.textContent=items.length?'Kosár • '+fmt(price):'Üres kosár • A korábbi vásárlásaidat beszámítjuk.';
- if(items.length&&group==='Tune'){
-  const total=document.createElement('strong');
-  total.id='cartTotal';
-  total.textContent=items.length+' tétel • '+fmt(price);
-  cart.replaceChildren(total,...items)
- }else if(items.length)cart.append(document.createElement('br'),...items)
+ if(!items.length){
+  cart.textContent='Üres kosár • A korábbi vásárlásaidat beszámítjuk.';
+  return
+ }
+ const total=document.createElement('strong');
+ total.id=group==='Tune'?'cartTotal':'appearanceTotal';
+ total.textContent=items.length+' tétel • '+fmt(price);
+ if(group==='Appearance'){
+  const free=items.filter(item=>!charges[item.dataset.remove]).length;
+  if(free)total.textContent+=' • '+free+' ingyenes'
+ }
+ cart.replaceChildren(total,...items)
 }
 const paintPrice=250;
 function ownedPaints(build){

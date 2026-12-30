@@ -320,3 +320,8 @@ A hét szín mintával és állapotjelzéssel választható. Az arany keret az e
 - A fejléc jelzi a tételszámot és az árat. Törléskor a lista megőrzi a görgetési helyet a rövidebb lista határáig.
 - Chromium cups és landscape sikeres. Három fekvő méretben ellenőrizve az 1–4 tétel, a fedezethiány, a lista végéről törlés, a vízszintes túlcsordulás és a visszaállítás. Az 568×320-as képen a vásárlási gomb is látszik.
 - Következő lépés a külső tuning kosarában is jelezni a tételszámot és tesztelni a festés és spoiler együttes vásárlását. Valódi iPhone-os próba szükséges.
+
+## Külső tuning kosara
+- A kosár fejlécében megjelenik a tételszám, a végösszeg és az esetleges ingyenes cserék száma.
+- Chromium cups és landscape sikeres. Festés és spoiler együtt 650 ₡, festés törlése után 400 ₡ három fekvő méretben. Ellenőrizve a közös vásárlás, egyenleg, ingyenes csere és a későbbi spoilerfrissítés utáni újratöltés.
+- Következő lépés a külső tuning fedezethiányának és az olcsóbb csomagra váltásnak a tesztelése. Valódi iPhone-os próba szükséges.
