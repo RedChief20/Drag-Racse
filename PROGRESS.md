@@ -130,3 +130,8 @@ A hét szín mintával és állapotjelzéssel választható. Az arany keret az e
 - A görgethető alkatrészek mellett látható marad a teljes autó, az összehasonlítás, az egyenleg és a vásárlás. Gyorsugrás a motor és a külső tuning között, kiegyensúlyozott ártördelés.
 - Chromium érintésemulációval a tests/landscape.cjs sikeres 568×320, 667×375 és 844×390 méreten. A legkisebb méreten képen is ellenőriztem az elrendezést, a 300 ₡ vásárlást és az ingyenes visszaállítást érintéssel teszteltem. A tests/cups.cjs is sikeres. Fizikai iPhone-on nem teszteltem.
 - Következő lépés a teljesítménytuning kosarának és teljesítményadatainak elérhetővé tétele görgetés közben.
+
+## Motortuning kis fekvő kijelzőn
+- A motoralkatrészek mellett görgetéskor látható marad a teljesítmény, a nyomaték, a kosár és a vásárlás. A tervezett változás külön sorban jelenik meg LE és Nm egységben. A hosszú tétellista külön görgethető.
+- A tests/landscape.cjs Chromium érintésemulációval 568×320, 667×375 és 844×390 méreten sikeres. Kategóriaváltás, két tétel, összeg, törlés, visszavonás, külső tuning és verseny ellenőrizve. A tests/cups.cjs is sikeres. Az 568×320-as elrendezést képen ellenőriztem, fizikai iPhone-on nem.
+- Következő lépés a tapadást és váltási időt módosító alkatrészek hatásának megjelenítése.
