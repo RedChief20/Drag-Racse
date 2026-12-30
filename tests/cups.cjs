@@ -78,8 +78,13 @@ await p.route('**/index.html',r=>r.fulfill({contentType:'text/html',body:fs.read
  resetRace();staging=true
  const sample=(id,rev)=>{rpm=rev;meter();return $(id).dataset.cue}
  const gasCues=[3199,3200,4600,4601].map(rev=>sample('gas',rev))
+ for(const [rev,hint] of [[900,'↑ 2300 RPM'],[3199,'↑ 1 RPM'],[3200,'TARTSD!'],[4600,'TARTSD!'],[4601,'↓ 1 RPM'],[7800,'↓ 3200 RPM']]){
+  sample('gas',rev)
+  if($('launchReadout').hidden||$('launchValue').textContent!==rev+' RPM'||$('launchHint').textContent!==hint)throw Error('Launch cue '+rev)
+ }
  staging=false;running=true
  const cues=[5899,5899.6,5900,6800,6800.6].map(rev=>sample('shift',rev))
+ if(!$('launchReadout').hidden)throw Error('Launch cue after green')
  gear=4;rpm=6100;$('shift').click()
  cues.push($('shift').dataset.cue)
  poweredSeconds(.4);cues.push(sample('shift',6100))

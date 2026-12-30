@@ -230,3 +230,8 @@ A hét szín mintával és állapotjelzéssel választható. Az arany keret az e
 - Háttérbe kerüléskor és álló helyzetre váltáskor a visszaszámlálás vagy futam leáll. Új rajt indítható büntetés nélkül. A befejezett eredménylap megmarad.
 - Chromium cups és landscape sikeres. Szimulált lapelrejtés kupában, ismételt pagehide, megszakítás menet közben, újraindítás, eredménymegőrzés és elfordítás ellenőrizve.
 - Következő lépés a rajt előtti fordulatszám-visszajelzés javítása kis kijelzőn. Valódi iPhone-os próba még szükséges, Pages továbbra is main.
+
+## Rajtfordulat kis kijelzőn
+- A visszaszámlálás alatt nagyobb számokkal látható a fordulat. Szín és nyíl mutatja az irányt, a szám a zöld sávig hátralévő eltérést. Zöld lámpánál eltűnik.
+- Chromium cups és landscape sikeres. Hat fordulatszám 900 és 7800 között, a határok, a zöld jelzés és az 568×320-as elrendezés ellenőrizve.
+- Következő lépés a váltásjelző olvashatósága kis képernyőn. Valódi iPhone-os próba még szükséges. Pages forrása main.
