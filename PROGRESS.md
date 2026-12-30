@@ -65,3 +65,6 @@ A garázs alkatrészlistája közvetlenül a megfelelő beállításhoz vezet. A
 
 ## Külső tuning kosara
 A külső módosítások külön kosárban egyenként törölhetők. Mindkét kosár a beszámítás utáni tételárat jelzi, a fényezés színmintát kapott. A mentési formátum változatlan. A tests/cups.cjs és tests/landscape.cjs Chromium alatt sikeres. Ellenőriztük az öt külső tételt, a két kosár függetlenségét, az ingyenes színcserét jelző árat, a spoiler beszámítását, a fedezethiányt, az előnézet visszaállítását, az újratöltést és a kupákat. Következő lépés a már megvett színek jelölése a fényezés kiválasztásakor.
+
+## Fényezési paletta
+A hét szín mintával és állapotjelzéssel választható. Az arany keret az előnézetet jelöli. A gyári szín autónként ingyen visszaállítható, a korábbi színek és a mentési formátum megmaradtak. Chromium alatt a tests/cups.cjs és tests/landscape.cjs sikeres. Ellenőriztük a színválasztást, visszavonást, másik modell gyári színét, a megvett szín újratöltés utáni díjmentes felszerelését, kupákat és mobilos vezérlést. Következő lépés a saját és megvásárolható felnik vizuális választója.
