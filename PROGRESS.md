@@ -94,3 +94,8 @@ A hét szín mintával és állapotjelzéssel választható. Az arany keret az e
 - Gyári, sport és ültetett futómű próbálható a fényezéssel és spoilerrel együtt. A kosárból külön kivehető, csak felszereléskor mentődik, továbbra is ingyenes. A garázs közvetlen beállítása megmaradt.
 - Chromium alatt sikeres a tests/spoilers.cjs (30 modellen 270 kép és a gyári spoiler visszaállítása), tests/cups.cjs (előnézet, fedezethiány, visszavonás, díjmentes mentés, újratöltés és torna), tests/landscape.cjs (három fekvő méret). Fizikai iPhone-on nem teszteltük.
 - Következő lépés a matricák kipróbálása a tuningmenüben, a meglévő garázsbeállítás megtartásával.
+
+## Matricapróba és Grafit minta
+- A külső tuningban négy képes választás érhető el (matrica nélkül, Naplemente, Sarki fény, Grafit). A garázsban azonnali maradt a csere, a boltban ingyenes és visszavonható a próba. A korábbi minták azonosítói változatlanok.
+- Chromium alatt a tests/cups.cjs a felszerelt alkatrészek paneljének megnyitásával sikeres. Ellenőrizve a négy előnézet, külön kosártörlés, futómű megőrzése, mentés, díjmentesség, garázs és torna. A tests/landscape.cjs párhuzamos betöltési időtúllépés után külön futtatva mindhárom méreten sikeres. A tests/spoilers.cjs is sikeres.
+- Következő lépés a matricák elhelyezésének ellenőrzése eltérő karosszériákon.
