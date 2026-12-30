@@ -330,3 +330,8 @@ A hét szín mintával és állapotjelzéssel választható. Az arany keret az e
 - Mindkét tuningkosárban megjelenik az új végösszeg azoknál a tételeknél, amelyek egyenkénti elhagyásával már megvehető a többi alkatrész. A játék nem töröl automatikusan.
 - Chromium cups és landscape sikeres. Tesztelve a turbó kivétele, a külső tuning 600 kredites hiánya, az olcsóbb csomag és a pontosan elegendő egyenleg.
 - Következő lépés több lehetséges tétel elhagyásakor a legkevesebb kiadást feladó választás kiemelése és a mobilos olvashatóság vizsgálata. Valódi iPhone-os próba szükséges.
+
+## Kosárjavaslatok összehasonlítása
+- Több lehetőségnél csillag és arany keret jelöli a kerethez legközelebbi megfizethető végösszeget adó törlést. Rövidebb, külön soros feliratok mindkét kosárban.
+- Chromium cups és landscape sikeres. Ellenőrizve öt külső tétel, több és egyetlen törlési lehetőség, kiemelés eltűnése, egysoros árak három fekvő méreten.
+- Következő lépés az azonos árú javaslatok és a kredithiány több tétel törlésével történő megoldásának tesztelése. Valódi iPhone-os próba szükséges.

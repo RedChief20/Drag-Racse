@@ -45,6 +45,12 @@ await p.tap('#nitroLevel + div button:nth-child(2)')
 assert((await p.innerText('#tunePower')).includes('Nitró (3 s) 0% → +22%'))
 assert(await p.isDisabled('#applyTune'))
 assert.match(await p.innerText('#cartTotal'),/^4 tétel/)
+// The 568px run purchases a hood, leaving only the gearbox as an option.
+if(width===667){
+ assert.equal(await p.locator('#cart .closestBudget').count(),0)
+ assert.equal(await p.locator('#cart .affordableWithout').locator('..').getAttribute('data-remove'),'gearbox')
+}else assert.equal(await p.locator('#cart .closestBudget').getAttribute('data-remove'),'nitroLevel')
+assert(await p.locator('#cart .affordableWithout').evaluateAll(rows=>rows.length>0&&rows.every(el=>el.scrollWidth<=el.clientWidth&&el.offsetHeight<20)))
 assert.match(await p.innerText('#noteTune'),/szükséges/)
 await p.screenshot({path:'/tmp/drive'+width+'.png'})
 assert(await p.locator('#applyTune').evaluate(el=>el.getBoundingClientRect().bottom<=innerHeight))

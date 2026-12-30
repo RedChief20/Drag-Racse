@@ -230,7 +230,10 @@ button,select{touch-action:manipulation;min-height:44px}
 .parts-cart button{max-width:100%;white-space:normal;overflow-wrap:anywhere}
 .parts-cart [data-remove=paint]::before{content:'';display:inline-block;width:12px;height:12px;background:var(--paint);border:1px solid #ccc;vertical-align:middle;margin-right:6px}
 .parts-cart button{margin:4px 5px 0 0}
-.parts-cart button::after{content:' ×';color:#ffb697}
+.parts-cart button:not(:has(.affordableWithout))::after,.affordableWithout::after{content:' ×';color:#ffb697}
+.affordableWithout{display:block;font:bold 12px/1.3 monospace;color:#ffda80}
+.parts-cart button.closestBudget{border-color:#ffda80;background:#363322}
+.closestBudget .affordableWithout::before{content:'★ '}
 .parts-cart button:hover,#partsList button:hover{border-color:#79edcf}
 #garage select:focus,#tune select:focus{outline:2px solid #ffda80;outline-offset:2px}
 #partsList dd{margin:0;text-align:right}
@@ -1224,6 +1227,8 @@ department('Motor');
 function updateCart(group,b,next,price,charges){
  const overBudget=price>state.money&&carOwned(activeModel().id);
  const changes=groups[group].filter(key=>String(next[key])!==String(b[key]??0));
+ const options=overBudget&&changes.length>1?changes.filter(key=>price-charges[key]<=state.money):[];
+ const smallest=Math.min(...options.map(key=>charges[key]));
  const items=[];
  for(const key of groups[group]){
   const select=partField(key);
@@ -1235,10 +1240,14 @@ function updateCart(group,b,next,price,charges){
    if(key==='paint')remove.style.setProperty('--paint',next[key]);
    remove.setAttribute('aria-label',remove.textContent+' eltávolítása a kosárból');
    const remaining=price-charges[key];
-   if(overBudget&&remaining<=state.money&&changes.length>1){
+   if(options.includes(key)){
     const hint=document.createElement('span');
     hint.className='affordableWithout';
-    hint.textContent='Nélküle belefér • '+fmt(remaining);
+    hint.textContent='Nélküle '+fmt(remaining);
+    if(options.length>1&&charges[key]===smallest){
+     remove.classList.add('closestBudget');
+     remove.setAttribute('aria-label',remove.getAttribute('aria-label')+'. A kerethez legközelebbi összeg')
+    }
     remove.append(hint);
     remove.setAttribute('aria-label',remove.getAttribute('aria-label')+'. '+hint.textContent)
    }
