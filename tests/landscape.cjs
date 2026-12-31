@@ -199,13 +199,18 @@ console.log(width,await p.evaluate(()=>['.wrap','#race','#raceOptions','.tabs','
 }
 await p.tap('#startRace');assert(!await p.isVisible('#targetTime'));assert(await p.isVisible('#gas'));assert(await p.isVisible('#shift'));assert(await p.locator('#shift').evaluate(e=>getComputedStyle(e).pointerEvents==='none'));const gas=await p.locator('#gas').boundingBox();const cdp=await p.context().newCDPSession(p);await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:gas.x+gas.width/2,y:gas.y+gas.height/2}]});await p.waitForTimeout(3300);assert(parseInt(await p.innerText('#speed'))>0);await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});assert(await p.isVisible('#shift'));assert(await p.evaluate(()=>document.querySelector('#gas').getBoundingClientRect().bottom<=innerHeight));await p.screenshot({path:'/tmp/busy.png'})
 assert((await p.innerText('#raceStatus')).includes('Előre nyomott gáz'))
-for(const [width,height] of [[844,320],[667,280],[568,250]]){
+for(const [width,height] of [[844,320],[667,280],[568,220],[568,250]]){
  await p.setViewportSize({width,height})
  await p.waitForTimeout(100)
  assert(await p.evaluate(()=>['gas','shift','brake','nitro'].every(id=>{
   const button=document.getElementById(id),r=button.getBoundingClientRect()
   return r.height>=44&&r.width>=44&&r.left>=0&&r.right<=innerWidth&&r.top>=0&&r.bottom<=innerHeight&&button.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2))
  })), 'Pedals '+width)
+ assert(await p.locator('#coach').evaluate(el=>{
+  const r=el.getBoundingClientRect()
+  return r.height<=18&&r.bottom<=innerHeight&&el.scrollWidth<=el.clientWidth&&parseFloat(getComputedStyle(el).fontSize)>=13
+ }), 'Coach '+width+'x'+height)
+ if(height===220)await p.screenshot({path:'/tmp/shift142.png'})
  assert(await p.locator('#shiftLights').evaluate(el=>el.clientHeight>0&&el.scrollWidth<=el.clientWidth&&el.getBoundingClientRect().bottom<=innerHeight))
 }
 const bothPedals=await p.evaluate(()=>['gas','brake'].map((name,id)=>{

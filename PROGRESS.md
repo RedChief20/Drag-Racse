@@ -465,3 +465,8 @@ A hét szín mintával és állapotjelzéssel választható. Az arany keret az e
 - A mérő az utolsó másodpercben századokat mutat, 0,01 s alatt külön jelzést ad. A képernyőolvasó címkéje jelzi az alacsony szintet. A gomb csak kifogyáskor tilt le felszerelt nitrónál.
 - Chromium cups és landscape sikeres. Az 1, 5 és 10 ms értékek, az egy másodperces határ, az akadálymentes címke és a felirat elférése ellenőrizve.
 - Következő lépés a váltásjelző olvashatóságának ellenőrzése a legkisebb fekvő nézetben. Valódi iPhone-os próba még szükséges.
+
+## Váltásjelző kis fekvő kijelzőn
+- Nagyobb váltógombfelirat és tömörebb fordulatszámjelzés. Az ideális és késői váltást eltérő háttér és szöveg jelzi. A képernyőolvasó címkéje a fokozatot is tartalmazza.
+- Chromium cups és landscape sikeres. 568×220 méretben képen is ellenőrizve az egysoros kijelzés és a négy kezelőgomb. Mindegyik legalább 44×44 képpont, középen érinthető.
+- Következő lépés a kis magasságnál összemenő versenypálya nagyítása a kezelőszervek megtartásával. Valódi iPhone-os próba szükséges.

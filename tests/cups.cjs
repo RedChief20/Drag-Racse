@@ -259,6 +259,11 @@ await p.route('**/index.html',r=>r.fulfill({contentType:'text/html',body:fs.read
   if($('launchReadout').hidden||$('launchValue').textContent!==rev+' RPM'||$('launchHint').textContent!==hint)throw Error('Launch cue '+rev)
  }
  staging=false;running=true
+ for(const [rev,word] of [[5900,'ideális'],[6801,'magas'],[4000,'Váltás']]){
+  sample('shift',rev)
+  const label=$('shift').getAttribute('aria-label')
+  if(!label.includes(word)||!label.includes('1. fokozat'))throw Error(label)
+ }
  for(const [rev,n,cue] of [[4399,0,'idle'],[4400,1,'idle'],[5899,5,'idle'],[5900,6,'ready'],[6800,6,'ready'],[6801,6,'late'],[4000,0,'idle']]){
   sample('shift',rev)
   const lights=$('shiftLights')

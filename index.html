@@ -159,6 +159,14 @@ button,select{touch-action:manipulation;min-height:44px}
  #race .pedals{grid-area:4/1;margin:0;gap:3px}
  #race .pedals button{min-height:0;padding:2px;font-size:clamp(10px,1.6vw,16px);touch-action:none}
  #race .panel>p{display:none}
+ #race .pedals #shift{font-size:clamp(12px,2.1vw,18px);font-weight:900;letter-spacing:0}
+ #raceOptions.busy #coach{font:bold 13px/18px monospace;letter-spacing:0;text-align:center}
+ #raceOptions.busy #coach:is([data-cue=ready],[data-cue=late]){font-size:16px;color:#101920;background:#49ffab}
+ #raceOptions.busy #coach[data-cue=late]{background:#ffb04d}
+ @media(max-height:260px){
+  #raceOptions.busy #shiftLights{margin:2px 0}
+  #raceOptions.busy #coach{line-height:17px}
+ }
  #raceOptions{grid-area:1/2/5/3;overflow:auto;display:flex;flex-direction:column;gap:5px}
  #raceOptions>*{flex:none;margin:0!important}
  #raceOptions .eyebrow,#raceOptions label{display:none}
@@ -1806,6 +1814,7 @@ function pedalCue(id,cue,labels){
  button.textContent=labels[cue]
 }
 const shiftLabels={idle:'VÁLTÁS',ready:'↑ MOST!',late:'↑ VÁLTS!',busy:'VÁLT…',top:'5 / 5'};
+const shiftDescriptions={idle:'Váltás',ready:'Válts most, ideális fordulat',late:'Válts fel, túl magas a fordulat',busy:'Váltás folyamatban',top:'Legmagasabb fokozat'};
 const gasLabels={idle:'GÁZ',low:'GÁZ ↑',ready:'TARTSD!',late:'ENGEDD!'};
 function meter(){
  if(shiftFeedbackUntil&&elapsed>=shiftFeedbackUntil){
@@ -1816,6 +1825,8 @@ function meter(){
  const cue=!running?'idle':shiftTime>0?'busy':gear===5?'top':
   quality==='pontos'?'ready':quality==='késői'?'late':'idle';
  pedalCue('shift',cue,shiftLabels);
+ const shiftLabel=shiftDescriptions[cue]+', '+gear+'. fokozat';
+ if($('shift').getAttribute('aria-label')!==shiftLabel)$('shift').setAttribute('aria-label',shiftLabel);
  const launchCue=staging?launchQuality(rev):'idle';
  pedalCue('gas',launchCue,gasLabels);
  const readout=$('launchReadout');
@@ -1843,7 +1854,7 @@ function meter(){
  }
  if(lights.hidden===active)lights.hidden=!active;
  if(coach.dataset.cue!==cue)coach.dataset.cue=lights.dataset.cue=cue;
- const hint=cue==='idle'?'VÁLTÁS • '+shiftMin+'–'+shiftMax+' RPM':
+ const hint=cue==='idle'?''+shiftMin+'–'+shiftMax+' RPM':
   cue==='top'?'PADLÓGÁZ':cue==='busy'?'VÁLTÁS…':cue==='ready'?'↑ MOST!':'↑ VÁLTS FEL!';
  const line=low===launchMin?'RAJT • '+launchMin+'–'+launchMax+' RPM':gear+' / 5 • '+hint;
  if(coach.textContent!==line)coach.textContent=line;
