@@ -379,7 +379,7 @@ await p.route('**/index.html',r=>r.fulfill({contentType:'text/html',body:fs.read
  checkMarks();
  const meters=track;let time=last;
  for(let i=0;running&&i<5000;i++){if(running&&splits.length>1&&$('liveSplit').textContent!==splits.at(-1))throw Error('Stale split');if(rpm>6100&&gear<5)$('shift').click();loop(time+=40);cancelAnimationFrame(raf);checkMarks()}
- if(running)throw Error('timeout');return [meters,$('raceStatus').textContent,state.money]
+ if(running)throw Error('timeout');return [meters,$('raceStatus').textContent,state.money,elapsed]
  }};render();resetRace();
 if(`)}))
 await p.setViewportSize({width:844,height:390})
@@ -632,7 +632,16 @@ assert.deepStrictEqual(await records(),expected)
 for(let d of [201.168,402.336,804.672,1609.344]){
  await p.selectOption('#distance',String(d))
  assert((await target.innerText()).endsWith('Rekord —'))
- const [meters,status]=await run(true)
+ assert(await p.isVisible('#prizePreview'))
+ assert.match(await p.innerText('#prizePreview'),/650 ₡.*180 ₡.*22 mp/)
+ const balanceBefore=await p.evaluate(()=>api.state.money)
+ const [meters,status,balanceAfter,seconds]=await run(true)
+ const timeBonus=Math.max(0,Math.round((22-seconds)*22))
+ const rewardRows=await payout()
+ assert.equal(balanceAfter-balanceBefore,650+timeBonus)
+ assert.equal(credits(rewardRows['Futamdíj']),650+timeBonus)
+ assert.equal(credits(rewardRows['Ebből időbónusz']||'0'),timeBonus)
+ assert(!await p.isVisible('#prizePreview'))
  await checkCareer()
  assert.equal(meters,d)
  assert((await bars())[0]===1&&(await bars())[1]<1)
@@ -716,7 +725,10 @@ assert.equal(await p.evaluate(()=>JSON.stringify(api.state)),beforeInterrupt)
 assert.equal(await p.innerText('#startRace'),'ÚJ RAJT')
 assert(!await p.isVisible('#gas'))
 assert(!await p.isVisible('#l4.go'))
-console.log(await run(false))
+const lossBefore=await p.evaluate(()=>api.state.money)
+const lossRun=await run(false)
+assert.equal(lossRun[2]-lossBefore,180)
+assert.equal(credits((await payout())['Futamdíj']),180)
 assert.match(await p.innerText('#raceStatus'),/^VERESÉG • Ellenfél ideje /)
 assert.deepStrictEqual(await bars(),[0,1])
 assert.equal(await p.innerText('#slip small'),'Hátrány • 201.17 m a célig • 0.0% teljesítve')

@@ -227,6 +227,8 @@ await p.tap('#trophyShelf button:last-child')
 assert.equal(await p.getAttribute('#modes button:last-child','aria-pressed'),'true')
 assert(await p.isVisible('#expand'));assert(!await p.isVisible('#gas'))
 await p.screenshot({path:'/tmp/r'+width+'.png'})
+assert(!await p.isVisible("#prizePreview"))
+assert(await p.locator("#raceOptions").evaluate(el=>el.scrollHeight<=el.clientHeight))
 console.log(width,await p.evaluate(()=>['.wrap','#race','#raceOptions','.tabs','#garage'].map(s=>{let e=document.querySelector(s);return [s,e.scrollWidth-e.clientWidth,e.scrollHeight-e.clientHeight]})))
 }
 await p.tap('#startRace');assert(!await p.isVisible('#targetTime'));assert(await p.isVisible('#gas'));assert(await p.isVisible('#shift'));assert(await p.locator('#shift').evaluate(e=>getComputedStyle(e).pointerEvents==='none'));const gas=await p.locator('#gas').boundingBox();const cdp=await p.context().newCDPSession(p);await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:gas.x+gas.width/2,y:gas.y+gas.height/2}]});await p.waitForTimeout(3300);assert(parseInt(await p.innerText('#speed'))>0);await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});assert(await p.isVisible('#shift'));assert(await p.evaluate(()=>document.querySelector('#gas').getBoundingClientRect().bottom<=innerHeight));await p.screenshot({path:'/tmp/busy.png'})

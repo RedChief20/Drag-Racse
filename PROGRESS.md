@@ -567,3 +567,8 @@ A hét szín mintával és állapotjelzéssel választható. Az arany keret az e
 - A kereskedés szűrője külön vizsgálja a két kosár árát. Csak a látható tételeket összesíti, a drágább kosár tartalma megmarad. Ha egyik sem fér bele, kiírja a legkisebb hiányzó összeget.
 - Mind a tíz Chromium-teszt sikerült a megszakadt feltöltés előtt. A car-carts ellenőrizte a keresést, a félretett kosarat, a pontos fedezetet, a vásárlás utáni frissítést és az ingyenes matricát nulla kreditnél.
 - Következő lépés a versenyválasztó díjazásának ellenőrzése mind a négy távon. Fizikai iPhone-os próba még szükséges.
+
+## Futamdíjak
+- Sima futam előtt láthatók a díjak, az eredménylap külön jelzi a futamdíjban foglalt időbónuszt. A jóváírás szabálya változatlan. A tornákon az előnézet rejtett, így a korábbi 31 px túlcsordulás megszűnt.
+- A cups és landscape Chromium-tesztek sikerültek. Ellenőrizve a négy táv győzelmi díja, az egyenleg, a vereség, a holtverseny és a tornadíj. A sima verseny rajtgombja 568×320, 667×375 és 844×390 méreten is elfér.
+- Következő lépés az időbónusz határértékeinek tesztelése és a futam utáni egyenleg feltüntetése. Valódi iPhone-os próba még szükséges.
