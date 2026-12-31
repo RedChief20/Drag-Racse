@@ -232,6 +232,19 @@ await p.route('**/index.html',r=>r.fulfill({contentType:'text/html',body:fs.read
  const result=[report.querySelector('.shiftTip')?.textContent||'',Array.from(report.querySelectorAll('.practice'),e=>e.textContent.slice(0,3))]
  resetRace()
  return result
+},recapFor(revs){
+ resetRace()
+ running=true
+ for(const rev of revs){
+  rpm=rev;$('shift').click();poweredSeconds(.4)
+ }
+ running=false;finished=true;raceMenu()
+ $('shiftReport').open=true
+ $('shiftReport').querySelector('button').click()
+ const recap=$('lastShiftHelp').innerText
+ $('controlsHelp').close()
+ resetRace()
+ return recap
 },shiftSummary(){
  resetRace();$('shift').click()
  running=true
@@ -418,6 +431,15 @@ for(const [revs,gear,word] of [
  if(gear)assert(tip.startsWith(gear)&&tip.includes(word)&&tip.includes('5900–6800 RPM'))
  else assert.equal(tip,'')
 }
+const mixedRecap=await p.evaluate(()=>api.recapFor([5800,6100,7300,5700]))
+assert.match(mixedRecap,/1 pontos • 2 korai • 1 késői/)
+assert.match(mixedRecap,/810 ms/)
+assert.match(mixedRecap,/3→4 7300 RPM • késői .*500 RPM/)
+assert.match(mixedRecap,/Válts korábban/)
+const perfectRecap=await p.evaluate(()=>api.recapFor([5900,6200,6400,6800]))
+assert.match(perfectRecap,/4 pontos • 0 korai • 0 késői/)
+assert.match(perfectRecap,/Minden váltás pontos!/)
+assert.doesNotMatch(perfectRecap,/7300|Válts korábban|810 ms/)
 assert.deepEqual(await p.evaluate(()=>api.shiftSummary()),[
  '1→2 korai • -1 RPM','2→3 pontos • 5900 RPM','3→4 pontos • 6800 RPM',
  '4→5 késői • +1 RPM','4→5 késői • +1 RPM','4→5 késői • +1 RPM','Pontos váltások • 2/4',

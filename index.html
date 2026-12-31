@@ -1758,14 +1758,14 @@ function shiftReport(){
   const tip=document.createElement('p');
   tip.className='shiftTip';
   tip.textContent=gear+'→'+(gear+1)+' • '+(early?'Várj a zöld jelzésig, és válts később!':'Válts korábban, még a zöld sávban!')+' Cél '+shiftMin+'–'+shiftMax+' RPM.';
-  report.insertBefore(tip,list);
-  const help=document.createElement('button');
-  help.type='button';
-  help.textContent='Váltási útmutató ›';
-  help.setAttribute('aria-haspopup','dialog');
-  help.onclick=()=>showControls();
-  report.append(help)
+  report.insertBefore(tip,list)
  }
+ const help=document.createElement('button');
+ help.type='button';
+ help.textContent='Váltási útmutató ›';
+ help.setAttribute('aria-haspopup','dialog');
+ help.onclick=()=>showControls();
+ report.append(help);
  return report
 }
 function shiftQuality(rev){
@@ -2384,8 +2384,13 @@ function showControls(offset=0){
  recap.textContent='';
  if(!recap.hidden){
   const tip=report.querySelector('.shiftTip');
-  recap.textContent='Utolsó futam • '+report.querySelector('footer').textContent;
-  if(tip)recap.append(document.createElement('br'),tip.textContent)
+  const counts=document.createElement('b');
+  counts.textContent=report.querySelector('summary').textContent;
+  recap.append('Utolsó futam • ',counts,document.createElement('br'),report.querySelector('footer').textContent);
+  if(tip){
+   const practice=report.querySelector('.practice');
+   recap.append(document.createElement('br'),practice.textContent,document.createElement('br'),tip.textContent)
+  }
  }
  $('launchRange').textContent=launchMin+'–'+launchMax+' RPM';
  $('shiftRange').textContent=shiftMin+'–'+shiftMax+' RPM';
