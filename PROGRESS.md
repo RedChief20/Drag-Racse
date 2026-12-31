@@ -526,3 +526,8 @@ A hét szín mintával és állapotjelzéssel választható. Az arany keret az e
 - A tuningáruházban a Gyári, Sport és Ültetett állás azonos kivágású kerékjárati előnézettel, közvetlenül választható. A minták és a legördülő lista együtt frissülnek.
 - Mind a kilenc Chromium-teszt sikeres. Az új stance teszt 568×220-as nézetben három margóbeállítással ellenőrzi az elérést, az eltérő mintákat, az összehasonlítást, a visszavonást és a díjmentes felszerelés és gyári visszaállítás mentését.
 - Következő lépés a futóműminták ellenőrzése eltérő karosszériákon, felnikkel és fényezéssel. Fizikai iPhone-os próba még szükséges.
+
+## Futóműminták igazítása
+- A kivágás minden futóműállásnál az adott modell tényleges kerékközéppontját követi. A gumi alján több hely marad, a korábbi minták törlődnek, ha nincs előnézet.
+- Mind a kilenc Chromium-teszt sikeres. A wheels teszt minden modellnél 12 különböző képet ellenőriz három futóműállással és négy karosszéria-, felni- és színkombinációval. Az alsó képszél és a minták törlése is ellenőrizve.
+- Következő lépés a garázsból végzett futómű- és matricacsere ellenőrzése függőben lévő tuningkosárral. Valódi iPhone-os próba még szükséges.

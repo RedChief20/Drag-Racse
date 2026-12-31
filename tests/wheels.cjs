@@ -26,6 +26,20 @@ window.checkWheels=async ()=>{
    await sheets.get(frames[id][0]).decode()
   }
   state.activeCarId=id
+  const samples=pickers.stance.map(button=>button.firstElementChild)
+  const variants=new Set()
+  for(const [bodykit,rimStyle,paint] of [[0,0,'#8d55d9'],[2,1,'#8d55d9'],[2,1,'#c52f3b'],[3,3,'#246a9e']]){
+   drawStanceSamples({...blankBuild(),bodykit,rimStyle,paint})
+   for(const canvas of samples){
+    const ctx=canvas.getContext('2d')
+    const bottom=ctx.getImageData(0,95,96,1).data
+    if(bottom.some((v,i)=>i%4===3&&v>32))throw Error('Clipped tire '+id+' kit '+bodykit)
+    variants.add(canvas.toDataURL())
+   }
+  }
+  if(variants.size!==12)throw Error('Duplicate stance preview '+id+' count '+variants.size)
+  drawStanceSamples(null)
+  for(const canvas of samples)if(canvas.getContext('2d').getImageData(0,0,96,96).data.some(Boolean))throw Error('Stale stance')
   for(const [stance,bodykit] of (id===0?[[0,0],[0,3],[2,2],[2,0]]:[[0,0],[2,0]])){
    const draft={...blankBuild(),stance,bodykit}
    drawKitSamples(draft)

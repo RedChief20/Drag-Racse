@@ -1706,9 +1706,7 @@ function previewParts(group){
   drawKitSamples(owned?draft:null);
   drawPartSamples('hoodStyle',owned?draft:null,-218,0,1);
   drawPartSamples('rimStyle',owned?draft:null,...wheelView(activeModel(),draft));
-  // Keep the same wheel arch framing when comparing ride heights.
-  const [x,y,scale]=wheelView(activeModel(),{...draft,stance:0});
-  drawPartSamples('stance',owned?draft:null,x,y+12,scale);
+  drawStanceSamples(owned?draft:null);
   drawPartSamples('spoilerLevel',owned?draft:null,5,5,.76);
   drawPartSamples('decal',owned?draft:null,...doorView(activeModel()));
   drawFit(owned?draft:null)
@@ -1754,6 +1752,18 @@ function drawDraft(ctx,build,x,y,scale){
  const previous=drawingBuild;
  drawingBuild=build;
  try{drawCar(ctx,x,y,scale,build.paint,activeModel())}finally{drawingBuild=previous}
+}
+function drawStanceSamples(draft){
+ const car=activeModel();
+ pickers.stance.forEach((button,stance)=>{
+  const canvas=button.firstElementChild,ctx=canvas.getContext('2d');
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  if(!draft)return;
+  const build={...draft,stance};
+  // Align the hub even when a lower suspension uses a different sprite.
+  const [x,y,scale]=wheelView(car,build);
+  drawDraft(ctx,build,x,y+3,scale)
+ })
 }
 function drawKitSamples(draft){
  drawPartSamples('bodykit',draft,11,12,.76)
