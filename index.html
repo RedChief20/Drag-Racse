@@ -2303,7 +2303,7 @@ const prizeRules={win:650,loss:180,seconds:22,rate:22};
 function timePrize(seconds){
  return Math.max(0,Math.round((prizeRules.seconds-seconds)*prizeRules.rate));
 }
-function raceMenu(locked=false,recordMessage='',previousStart=''){
+function raceMenu(locked=false,recordMessage='',previousStart='',tied=false){
  pedals.hidden=!locked;
  pedals.classList.toggle('waiting',locked);
  if(!locked)gas=nitro=braking=false;
@@ -2417,7 +2417,7 @@ function raceMenu(locked=false,recordMessage='',previousStart=''){
  }
  if(!mode)return;
  const cup=cups[mode],r=round();
- $('raceTitle').textContent=(finished?'Következő • ':'')+(r===cup.legs.length-1?'Döntő':(r+1)+'. forduló')+' • '+$('distance').selectedOptions[0].textContent.split(' •')[0];
+ $('raceTitle').textContent=(tied?'Újrafutás • ':finished?'Következő • ':'')+(r===cup.legs.length-1?'Döntő':(r+1)+'. forduló')+' • '+$('distance').selectedOptions[0].textContent.split(' •')[0];
  const route=cup.legs.map((leg,i)=>{
   const label=['⅛','¼','½','1'][leg];
   return i<r?'✓'+label:i===r?'['+label+']':label
@@ -2551,6 +2551,7 @@ function showPayout(reward,bonus,previousPoints){
  $('slip').append(list)
 }
 function settleFinish({won,tied}){
+ if(finished)return;
  const previousPoints=careerPoints();
  let reward=0,bonus=0;
  running=false;
@@ -2561,7 +2562,9 @@ function settleFinish({won,tied}){
  finishSixty();
  state.races++;
  if(tied){
-  $('raceStatus').textContent=mode?'HOLTVERSENY • A forduló újrajátszható':'HOLTVERSENY';
+  const final=mode&&round()===cups[mode].legs.length-1;
+  $('raceStatus').textContent=final?'HOLTVERSENY • A döntő újrafutható, a fődíj még elérhető.':
+   mode?'HOLTVERSENY • A forduló újrajátszható':'HOLTVERSENY';
   $('startRace').textContent='ÚJRAFUTÁS'
  }else{
   reward=won?prizeRules.win+timePrize(elapsed):prizeRules.loss;
@@ -2572,7 +2575,7 @@ function settleFinish({won,tied}){
   const result=won?'GYŐZELEM!':'VERESÉG';
   $('raceStatus').textContent=result+(won?' • ':' • Ellenfél ideje ')+elapsed.toFixed(2)+' mp • '+'+'+fmt(reward+bonus)+cup.message
  }
- raceMenu(false,won?recordWinningTime():'',recordStart());
+ raceMenu(false,won?recordWinningTime():'',recordStart(),tied);
  showPayout(reward,bonus,previousPoints);
  $('startRace').disabled=false;
  releasePedals();

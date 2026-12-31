@@ -335,7 +335,7 @@ await p.route('**/index.html',r=>r.fulfill({contentType:'text/html',body:fs.read
  }
  b.gearbox=saved;resetRace()
  return results
-},drawBody,finishFrame,finishMargin,finishChart,render,tie(){
+},drawBody,finishFrame,finishMargin,finishChart,render,settleFinish,tie(){
  resetRace();elapsed=10;
  const result=finishFrame(track,track-1,track+1,track-2,track+2)
  dist=result.distance;aiDist=result.rivalDistance
@@ -756,6 +756,13 @@ for(let i of [1,2,3]){
   const preview=p.locator('#cupInfo .finalPrize')
   const minimum=[1850,3050,5150][i-1]
   if(remaining===1){
+   const finalDistance=await p.inputValue('#distance')
+   await checkTie()
+   assert.match(await p.innerText('#raceTitle'),/^Újrafutás • Döntő/)
+   assert.match(await p.innerText('#raceStatus'),/fődíj még elérhető/)
+   assert.equal(await p.inputValue('#distance'),finalDistance)
+   assert.equal((await payout())['Fődíj'],undefined)
+   assert.equal(await p.evaluate(i=>JSON.parse(localStorage.getItem('dragRacseV53')).cupRounds[i],i),j)
    assert.equal(credits(await preview.innerText()),minimum)
   }else{
    assert.equal(await preview.count(),0)
@@ -777,6 +784,10 @@ for(let i of [1,2,3]){
    assert.equal(credits(rows['Fődíj']),bonus)
    assert.equal(credits(rows['Összesen']),after-before)
    assert(status.includes('KUPAGYŐZELEM'))
+   const settled=await p.evaluate(()=>api.state)
+   await p.evaluate(()=>api.settleFinish({won:true,tied:false}))
+   assert.deepStrictEqual(await p.evaluate(()=>api.state),settled)
+   assert.equal(await p.locator('#payout').count(),1)
   }else assert(!rows['Fődíj']&&!rows['Összesen'])
   await checkShelf(i,(j+1)%routes[i-1].length)
   if(i===1&&j===0){

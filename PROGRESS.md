@@ -587,3 +587,8 @@ A hét szín mintával és állapotjelzéssel választható. Az arany keret az e
 - A döntő előtt a fődíj mellett megjelenik a futamdíjjal együtt járó minimális győzelmi összeg. Korábban a még szükséges győzelmek száma látszik.
 - A cups és landscape Chromium-teszt sikerült. Mindhárom kupánál egyezik a minimum és az időbónusz összege a jóváírással. A három döntő három fekvő méreten is elfér a rajtgombbal együtt.
 - Következő lépés a döntőbeli holtverseny és az újrafutás díjazásának külön tesztje. Valódi iPhone-os próba még szükséges.
+
+## Holtverseny a döntőben
+- Holtverseny után a cím újrafutást jelez. A döntő üzenete pontosítja, hogy a fődíj még megszerezhető. A már lezárt futam ismételt elszámolását a játék figyelmen kívül hagyja.
+- A cups és landscape Chromium-tesztek sikerültek. Mindhárom döntőnél megmaradt a táv és a mentett forduló, holtversenyért nulla kredit járt, majd a győztes újrafutás után egyszer íródott jóvá a fődíj. Az ismételt elszámolási kísérlet nem módosította az állapotot.
+- Következő lépés az újratöltést követő döntő és a vesztes újrafutás tesztelése. Fizikai iPhone-os próba még szükséges.
