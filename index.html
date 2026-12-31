@@ -74,6 +74,8 @@ button,select{touch-action:manipulation;min-height:44px}
 #payout dd{margin:0;text-align:right}
 #payout .highlight{color:#ffda80}
 #shiftReport{color:#ffda80;margin:4px 0}
+#shiftReport button{width:100%;min-height:44px;margin-top:5px;color:#79edcf;background:#192d34;font:bold 13px monospace}
+#lastShiftHelp{border-left:3px solid #ffda80;background:#273033;padding:8px;color:#fff3d5}
 #shiftReport summary{cursor:pointer;padding:6px 3px;background:#202d34}
 #shiftReport li{padding:3px 0;border-bottom:1px solid #35474c;font-variant-numeric:tabular-nums}
 #shiftReport li[data-quality=pontos]{color:#79edcf}
@@ -374,6 +376,7 @@ button,select{touch-action:manipulation;min-height:44px}
 </main>
 <dialog id="controlsHelp" aria-labelledby="controlsTitle">
 <div class="helpTop"><strong id="controlsTitle">IRÁNYÍTÁS</strong><form method="dialog"><button autofocus>Bezárás</button></form></div>
+<p id="lastShiftHelp" hidden></p>
 <p><b>Gáz · Szóköz</b> Rajt előtt tartsd a mutatót a zöld sávban (<span id="launchRange"></span>). Zöld lámpánál tartsd nyomva a gázt.</p>
 <p><b>Váltás · ↑</b> A gázt tartva másik ujjal koppints a váltóra a zöld sávban (<span id="shiftRange"></span>).</p>
 <div id="shiftHelp">
@@ -1755,7 +1758,13 @@ function shiftReport(){
   const tip=document.createElement('p');
   tip.className='shiftTip';
   tip.textContent=gear+'→'+(gear+1)+' • '+(early?'Várj a zöld jelzésig, és válts később!':'Válts korábban, még a zöld sávban!')+' Cél '+shiftMin+'–'+shiftMax+' RPM.';
-  report.insertBefore(tip,list)
+  report.insertBefore(tip,list);
+  const help=document.createElement('button');
+  help.type='button';
+  help.textContent='Váltási útmutató ›';
+  help.setAttribute('aria-haspopup','dialog');
+  help.onclick=()=>showControls();
+  report.append(help)
  }
  return report
 }
@@ -2369,6 +2378,15 @@ $('controlsHelp').addEventListener('scroll',event=>{
  if(!portrait.matches&&event.target.open)helpScroll=event.target.scrollTop
 });
 function showControls(offset=0){
+ const recap=$('lastShiftHelp');
+ const report=$('shiftReport');
+ recap.hidden=!finished||!shifts.length||!report;
+ recap.textContent='';
+ if(!recap.hidden){
+  const tip=report.querySelector('.shiftTip');
+  recap.textContent='Utolsó futam • '+report.querySelector('footer').textContent;
+  if(tip)recap.append(document.createElement('br'),tip.textContent)
+ }
  $('launchRange').textContent=launchMin+'–'+launchMax+' RPM';
  $('shiftRange').textContent=shiftMin+'–'+shiftMax+' RPM';
  const build=activeBuild();

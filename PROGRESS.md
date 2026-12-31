@@ -420,3 +420,8 @@ A hét szín mintával és állapotjelzéssel választható. Az arany keret az e
 - A felszerelt váltó neve mellett a játék számításából látható a pontos váltás ideje és a korai vagy késői váltás többletideje.
 - Chromium cups és landscape sikeres. Mindhárom váltó (80, 60, 40 ms), 350 ms hibás váltás, eltérő bolti kiválasztás és elfordítás után három szélességen 220 px magas nézetben ellenőrizve.
 - Következő lépés a futam végén az elvesztett váltási idő és a rajt előtti útmutató összekapcsolása. Fizikai iPhone-os próba szükséges.
+
+## Futam utáni váltási útmutató
+- A hibás váltást tartalmazó jelentésből közvetlenül megnyitható az útmutató. A súgó elején szerepel az aktuális futam váltási többletideje és a legnagyobb fordulatszám-eltéréshez tartozó tanács. Pontos váltásoknál pozitív visszajelzést ad.
+- Chromium cups és landscape sikeres. Ellenőrizve a 270 ms többlet, a jelentéssel egyező tipp, a jelentés nyitva maradása és a korábbi összegzés hiánya újratöltés vagy váltás nélküli futam után.
+- Következő lépés több hibás és kizárólag pontos váltást tartalmazó futamok súgójának tesztelése. Fizikai iPhone-os próba szükséges.
