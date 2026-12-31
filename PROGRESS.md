@@ -531,3 +531,8 @@ A hét szín mintával és állapotjelzéssel választható. Az arany keret az e
 - A kivágás minden futóműállásnál az adott modell tényleges kerékközéppontját követi. A gumi alján több hely marad, a korábbi minták törlődnek, ha nincs előnézet.
 - Mind a kilenc Chromium-teszt sikeres. A wheels teszt minden modellnél 12 különböző képet ellenőriz három futóműállással és négy karosszéria-, felni- és színkombinációval. Az alsó képszél és a minták törlése is ellenőrizve.
 - Következő lépés a garázsból végzett futómű- és matricacsere ellenőrzése függőben lévő tuningkosárral. Valódi iPhone-os próba még szükséges.
+
+## Garázs és függőben lévő kosarak
+- A garázsban végzett azonnali matrica- és futóműcsere megtartja mindkét kosarat. Az eredeti kosár visszaállítása is tiszteletben tartja az új beállítást.
+- Mind a kilenc Chromium-teszt sikerült. A cups két kerethez igazított kosárral ellenőrzi a cseréket, a vásárlást, a visszaállítást, az egyenleget és az újratöltést.
+- Következő lépés az autóváltás tesztelése függőben lévő kosarakkal. Valódi iPhone-on még szükséges a próba.
