@@ -516,3 +516,8 @@ A hét szín mintával és állapotjelzéssel választható. Az arany keret az e
 - A három minta egy sorban látszik, kiemelt árral. A motorháztető és a spoiler választója is középre gördül, ha kiválasztáskor kilógna.
 - Mind a hét Chromium-teszt sikeres. 568×220-as nézetben három margóbeállítás mellett ellenőrizve az elérés és a három előnézet. A 300 ₡-es változat után a szellőzős további 200 ₡, újratöltés után is megmarad, a visszaszerelés ingyenes.
 - Következő lépés a fényezés színmintáinak és a megvett színek visszaállításának vizsgálata. Valódi iPhone-os próba továbbra is szükséges.
+
+## Fényezés kis fekvő nézetben
+- A hét színminta 568×220-as nézetben két sorban elfér. A kiválasztott szín neve és ára vagy állapota külön sorba került. A paletta és az alkatrészminták közös görgetési logikát használnak.
+- Mind a nyolc Chromium-teszt sikeres. Az új paint teszt három margóbeállítással ellenőrzi a gombok elérését, a hét különböző előnézetet, a visszavonást, az összehasonlítást, a 250 ₡-es vásárlást, az újratöltést és a díjmentes színcserét.
+- Következő lépés a futóműállások előnézetének és mentésének ellenőrzése kis kijelzőn. Fizikai iPhone-os próba még szükséges.
