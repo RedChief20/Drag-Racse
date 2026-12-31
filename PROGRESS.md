@@ -506,3 +506,8 @@ A hét szín mintával és állapotjelzéssel választható. Az arany keret az e
 - Két sorban látható a három matrica és a Nincs lehetőség. Kiválasztáskor szükség esetén középre gördül a rács. A felület jelzi, hogy a csere és az eltávolítás ingyenes.
 - Chromium decals, wheels, spoilers, cups, hoods és landscape sikeres. 568×220-as nézetben három margóbeállítással ellenőrizve a gombok elérése, négy eltérő előnézet, összehasonlítás, Grafit felszerelése, eltávolítása és újratöltés után a változatlan egyenleg.
 - Következő lépés a karosszériacsomagok előnézetének és vásárlásának vizsgálata kis kijelzőn. Valódi iPhone-os próba még szükséges.
+
+## Karosszériacsomagok kis fekvő kijelzőn
+- Két sorban látszik mind a négy minta. Kiválasztáskor szükség esetén középre gördül a rács, kiemelt az ár és külön szöveg magyarázza a beszámítást.
+- Mind a hét Chromium-teszt sikeres. Az új kits teszt 568×220-as nézetben három margóbeállítással ellenőrzi az elérést, négy előnézetet, a fedezethiányt, a Street kit és Widebody vásárlását, újratöltést és díjmentes visszaváltást.
+- Következő lépés a motorháztetők összehasonlítása ugyanezen a kis kijelzőn. Fizikai iPhone-os próba még szükséges.
