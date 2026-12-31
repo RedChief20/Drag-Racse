@@ -2006,6 +2006,15 @@ function recordStart(){
  }
  return lines.join('\n')
 }
+function startAdvice(cue){
+ const rpmTip=cue==='low'?'Pörgesd fel jobban a motort.':
+  cue==='late'?'Rajt előtt engedj vissza a gázból.':'Tartsd ezt a rajtfordulatot.';
+ if(reactionMs===null)return reaction?rpmTip+' Reakcióméréshez csak zöldre nyomd le újra a gázt.':'Zöldre adj gázt!';
+ const best=bestReaction();
+ if(best===null)return rpmTip;
+ const gap=reactionMs-best;
+ return rpmTip+(gap>0?' Zöldre gyorsíts hamarabb. A rekordodhoz képest '+gap+' ms a hátrányod.':' Elérted a legjobb reakcióidődet!');
+}
 function finishReaction(){
  if(reactionMs===null)return;
  const best=bestReaction();
@@ -2159,7 +2168,10 @@ function raceMenu(locked=false,recordMessage='',previousStart=''){
     const gap=low?launchMin-launchRev:launchRev-launchMax;
     report.append(document.createElement('br'),'A zöld sávig '+gap+' RPM-mel '+(low?'több':'kevesebb')+' kell.')
    }
-   $('slip').append(report)
+   const advice=document.createElement('aside');
+   advice.id='startAdvice';
+   advice.textContent=startAdvice(cue);
+   $('slip').append(report,advice)
   }
   $('slip').append(shiftReport());
   if(activeBuild().nitroLevel){

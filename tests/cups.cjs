@@ -118,6 +118,17 @@ await p.route('**/index.html',r=>r.fulfill({contentType:'text/html',body:fs.read
  const result=accelerationSeconds(1.21,.04,1.32,{nitroLevel:3})
  if(Math.abs(result-(.02*1.32+.01+.01*1.32*.55))>1e-9)throw Error('Partial boost')
  resetRace()
+},startTips(){
+ const old=state.bestReactionMs
+ state.bestReactionMs=120
+ const tips=[[3100,350,false],[4700,120,false],[4000,null,true],[4000,null,false]].map(([rev,time,held])=>{
+  resetRace();rpm=rev;gas=held;markGreen();reactionMs=time
+  finished=true;raceMenu()
+  return $('startAdvice').textContent
+ })
+ state.bestReactionMs=old
+ resetRace()
+ return tips
 },launchResults(){
  const rows=[3199,3199.6,3200,4600,4600.6,7800].map(rev=>{
   resetRace();rpm=rev;markGreen()
@@ -128,7 +139,7 @@ await p.route('**/index.html',r=>r.fulfill({contentType:'text/html',body:fs.read
   return [report.dataset.quality,launchFactor,report.textContent]
  })
  resetRace();finished=true;raceMenu()
- if($('launchReport'))throw Error('Stale launch')
+ if($('launchReport')||$('startAdvice'))throw Error('Stale launch')
  resetRace()
  return rows
 },recordPower,hp,tq,checkDelta(){
@@ -414,6 +425,11 @@ assert(times60[4][2].includes('Eltérés: -500 RPM'))
 assert.match(times60[2][2],/0.100 s javulás/)
 assert.match(times60[3][2],/Rekordbeállítás/)
 assert.match(times60[4][2],/\+0.200 s/)
+const tips=await p.evaluate(()=>api.startTips())
+assert.match(tips[0],/Pörgesd.*230 ms/)
+assert.match(tips[1],/engedj vissza.*legjobb reakcióidődet/)
+assert.match(tips[2],/Tartsd.*Reakcióméréshez/)
+assert.equal(tips[3],'Zöldre adj gázt!')
 const starts=await p.evaluate(()=>api.launchResults())
 assert.deepEqual(starts.map(r=>r.slice(0,2)),[['low',.8],['ready',1.32],['ready',1.32],['ready',1.32],['late',.7],['late',.7]])
 assert.match(starts[0][2],/3199 RPM.*1 RPM-mel több/)
