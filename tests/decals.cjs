@@ -2,7 +2,7 @@ const {chromium}=require('playwright'),fs=require('fs'),assert=require('assert')
 (async()=>{
 let b=await chromium.launch({executablePath:process.env.CHROMIUM || '/usr/bin/chromium'});
 try{
-let p=await b.newPage({serviceWorkers:'block'}),errors=[];
+let p=await b.newPage({hasTouch:true,isMobile:true,serviceWorkers:'block'}),errors=[];
 await p.route('**/*',r=>!r.request().url().startsWith('http://127.')?r.abort():r.fulfill({path:'.'+new URL(r.request().url()).pathname}));p.setDefaultTimeout(5000)
 p.on('pageerror',e=>{errors.push(e);console.log(e.message)});
 await p.route('**/index.html',r=>r.fulfill({contentType:'text/html',body:fs.readFileSync('index.html','utf8').replace('render();resetRace();\nif(',`
@@ -69,6 +69,46 @@ if(`)}))
 await p.goto('http://127.0.0.1:8765/index.html')
 const url=await p.evaluate(()=>checkDecals())
 if(process.env.SHEET)fs.writeFileSync(process.env.SHEET,Buffer.from(url.split(',')[1],'base64'))
+await p.reload()
+const device=await p.context().newCDPSession(p)
+await p.setViewportSize({width:568,height:220})
+await p.tap('[data-tab=tune]')
+await p.tap('#jumpStyle')
+const preview=()=>p.locator('#fitCanvas').evaluate(el=>el.toDataURL())
+const stock=await preview(),images=new Set([stock])
+const money=await p.innerText('#money')
+for(const [i,left,right] of [[1,47,0],[2,0,47],[3,47,47]]){
+ await device.send('Emulation.setSafeAreaInsetsOverride',{insets:{left,right,bottom:21}})
+ await p.tap('[data-decal="'+i+'"]')
+ await p.waitForFunction(([l,r])=>{
+  const buttons=document.querySelectorAll('#decalPicker button,#applyAppearance,#undoAppearance,#compareLook')
+  return buttons.length===7&&Array.from(buttons).every(el=>{
+   const b=el.getBoundingClientRect()
+   return b.top>=document.querySelector('#tune').getBoundingClientRect().top&&b.bottom<=innerHeight-21&&
+    b.width>=44&&b.height>=44&&b.left>=l&&b.right<=innerWidth-r&&el.scrollWidth<=el.clientWidth&&
+    el.contains(document.elementFromPoint(b.x+b.width/2,b.y+b.height/2))
+  })
+ },[left,right],{timeout:2000})
+ images.add(await preview())
+ assert.equal(await p.inputValue('#decal'),'0')
+}
+assert.equal(images.size,4)
+await p.screenshot({path:'/tmp/decals149.png'})
+const graphite=await preview()
+await p.tap('#compareLook')
+assert(await preview()===stock)
+await p.tap('#compareLook')
+await p.tap('#applyAppearance')
+await p.reload()
+assert.equal(await p.inputValue('#decal'),'3')
+await p.tap('[data-tab=tune]')
+await p.tap('#jumpStyle')
+assert(await preview()===graphite)
+await p.tap('[data-decal="0"]')
+await p.tap('#applyAppearance')
+await p.reload()
+assert.equal(await p.inputValue('#decal'),'0')
+assert.equal(await p.innerText('#money'),money)
 assert(!errors.length)
 }finally{await b.close()}
 })()

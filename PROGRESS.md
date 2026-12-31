@@ -501,3 +501,8 @@ A hét szín mintával és állapotjelzéssel választható. Az arany keret az e
 - Alacsony fekvő nézetben két sorban látható a négy minta, kiemelt árral és az árkülönbség magyarázatával. Választáskor szükség esetén középre gördül a mintarács.
 - Chromium wheels sikeres az automatikus igazítással, 568×220-as nézetben három margóbeállítással. Turbina 350 ₡, Drag wheelie további 400 ₡, újratöltés és négy díjmentes visszaváltás ellenőrizve. A spoilers, cups és landscape tesztek az igazítás előtt sikerültek.
 - Következő lépés a matricaminták ellenőrzése kis kijelzőn. Valódi iPhone-os próba még szükséges.
+
+## Matricák kis fekvő kijelzőn
+- Két sorban látható a három matrica és a Nincs lehetőség. Kiválasztáskor szükség esetén középre gördül a rács. A felület jelzi, hogy a csere és az eltávolítás ingyenes.
+- Chromium decals, wheels, spoilers, cups, hoods és landscape sikeres. 568×220-as nézetben három margóbeállítással ellenőrizve a gombok elérése, négy eltérő előnézet, összehasonlítás, Grafit felszerelése, eltávolítása és újratöltés után a változatlan egyenleg.
+- Következő lépés a karosszériacsomagok előnézetének és vásárlásának vizsgálata kis kijelzőn. Valódi iPhone-os próba még szükséges.
