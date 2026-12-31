@@ -1498,14 +1498,16 @@ function launchSeconds(end,powered,factor,build){
  return powered+overlap*(factor+clutchBonus(build)-1)
 }
 // A shift occupies the start of the frame. Only count powered time before the finish.
-let firstNitro=null;
+let firstNitro=null,emptyNitro=null;
 function recordNitro(before,shiftAtStart,dt){
- if(firstNitro===null&&before>nitroRemaining){
-  firstNitro={ms:Math.round((elapsed-dt+shiftAtStart)*1000),gear};
- }
+ if(before<=nitroRemaining)return;
+ const start=elapsed-dt+shiftAtStart;
+ if(!firstNitro)firstNitro={ms:Math.round(start*1000),gear};
+ if(nitroRemaining===0)emptyNitro={ms:Math.round((start+before)*1000),gear};
 }
 function tankAtFinish(before,after,shiftAtStart,finishDt){
- return Math.max(after,before-Math.max(0,finishDt-shiftAtStart))
+ const left=Math.max(after,before-Math.max(0,finishDt-shiftAtStart));
+ return left<1e-9?0:left
 }
 function accelerationSeconds(end,dt,factor,build){
  const powered=poweredSeconds(dt);
@@ -2190,17 +2192,20 @@ function raceMenu(locked=false,recordMessage='',previousStart=''){
    const total=nitroDuration*100;
    const left=Math.round(nitroRemaining*100);
    const used=total-left;
-   const seconds=ticks=>(ticks/100).toFixed(2).replace('.',',')+' s';
+   const seconds=ticks=>ticks===0&&nitroRemaining>0&&nitroRemaining<nitroDuration?'<0,01 s':(ticks/100).toFixed(2).replace('.',',')+' s';
    report.textContent='Nitró • '+seconds(used)+' használt • '+seconds(left)+' maradt';
    const tip=document.createElement('aside');
    tip.id='nitroAdvice';
-   const percent=Number((100*used/total).toFixed(1)).toString().replace('.',',');
-   tip.textContent='Nitró • '+percent+'% • '+(used===0&&!firstNitro?
-    'Rajtnál a gázzal együtt nyomd meg a nitrót.':left===0?
+   const usage=100*(nitroDuration-nitroRemaining)/nitroDuration;
+   const percent=usage>99.9&&nitroRemaining>0?'>99,9':
+    usage<0.1&&nitroRemaining<nitroDuration?'<0,1':
+    Number(usage.toFixed(1)).toString().replace('.',',');
+   tip.textContent='Nitró • '+percent+'% • '+(nitroRemaining===nitroDuration?
+    'Rajtnál a gázzal együtt nyomd meg a nitrót.':nitroRemaining===0?
     'A teljes töltetet felhasználtad.':
     'Tartsd tovább nyomva a nitrót a gázzal együtt. Váltáskor nem fogy.');
-   if(firstNitro){
-    tip.append(' • Első nitró '+(firstNitro.ms/1000).toFixed(3).replace('.',',')+' s • '+firstNitro.gear+'. fokozat')
+   for(const [label,event] of [['Első nitró',firstNitro],['Kifogyott',emptyNitro]]){
+    if(event)tip.append(' • '+label+' '+(event.ms/1000).toFixed(3).replace('.',',')+' s • '+event.gear+'. fokozat')
    }
    $('slip').append(report,tip)
   }
@@ -2303,7 +2308,7 @@ function updateNitroGauge(flow=false){
  button.disabled=left<=0
 }
 function resetRace(){
- firstNitro=null;
+ firstNitro=null;emptyNitro=null;
  releasePedals();
  $('recordNeedle').hidden=true;
  launchRev=null;referenceRev=null;launchFactor=1;

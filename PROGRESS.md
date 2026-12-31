@@ -455,3 +455,8 @@ A hét szín mintával és állapotjelzéssel választható. Az arany keret az e
 - A jelentés és a súgó mutatja az első tényleges fogyasztás futamidejét és fokozatát. A mérés figyelembe veszi a váltási szünetet és a célvonalat.
 - Chromium cups és landscape sikeres. Ellenőrizve a rajtkori 0 ms, váltás után 1,020 s második fokozatban, ismételt használat, cél előtti megszakítás, új futam és a fekvő nézet.
 - Következő lépés a nitró kifogyási idejének jelzése. Valódi iPhone-os próba szükséges.
+
+## A nitró kifogyása
+- A jelentés és a súgó mutatja a kifogyás időpontját és fokozatát. A százalék a tényleges fogyasztást követi, így az 1–4 ms maradék sem számít üres tartálynak.
+- Chromium cups és landscape kétszer sikeres. Ellenőrizve a váltás utáni kifogyás (5,025 s, harmadik fokozat), a célvonal, a kerekítés, az új futam és a fekvő nézet.
+- Következő lépés a futam közbeni nitrómérő kerekítésének ellenőrzése és próba valódi iPhone-on.

@@ -127,11 +127,17 @@ await p.route('**/index.html',r=>r.fulfill({contentType:'text/html',body:fs.read
  recordNitro(3,.02,.01)
  if(firstNitro!==null)throw Error('Nitro after finish')
  nitroRemaining=2.98;recordNitro(3,.02,.04)
- gear=3;elapsed=2;nitroRemaining=2.94;recordNitro(2.98,0,.04)
+ gear=3;elapsed=5.04
+ nitroRemaining=tankAtFinish(.015,0,.01,.02)
+ recordNitro(.015,.01,.02)
+ if(emptyNitro)throw Error('Empty after finish')
+ nitroRemaining=tankAtFinish(.015,0,.01,.04)
+ recordNitro(.015,.01,.04)
+ gear=4;elapsed=6;recordNitro(0,0,.04)
  finished=true;raceMenu()
  const text=$('nitroAdvice').textContent
  resetRace()
- if(firstNitro!==null)throw Error('Stale nitro timing')
+ if(emptyNitro||firstNitro!==null)throw Error('Stale nitro timing')
  elapsed=.04;nitroRemaining=2.96;recordNitro(3,0,.04)
  if(firstNitro.ms!==0)throw Error('Nitro at launch')
  build.nitroLevel=saved;resetRace()
@@ -139,7 +145,7 @@ await p.route('**/index.html',r=>r.fulfill({contentType:'text/html',body:fs.read
 },nitroTips(){
  const build=activeBuild(),saved=build.nitroLevel
  build.nitroLevel=1
- const rows=[3,1.5,.01,.004,0].map(left=>{
+ const rows=[3,1.5,.01,.004,0,.001,2.999].map(left=>{
   resetRace();nitroRemaining=left;finished=true;raceMenu()
   return $('nitroAdvice').textContent
  })
@@ -452,13 +458,15 @@ assert(times60[4][2].includes('Eltérés: -500 RPM'))
 assert.match(times60[2][2],/0.100 s javulás/)
 assert.match(times60[3][2],/Rekordbeállítás/)
 assert.match(times60[4][2],/\+0.200 s/)
-assert.match(await p.evaluate(()=>api.nitroTiming()),/Első nitró 1,020 s • 2. fokozat/)
+assert.match(await p.evaluate(()=>api.nitroTiming()),/Első nitró 1,020 s • 2. fokozat.*Kifogyott 5,025 s • 3. fokozat/)
 const usage=await p.evaluate(()=>api.nitroTips())
 assert.doesNotMatch(usage[0],/Első nitró/)
 assert.match(usage[0],/ 0% .*Rajtnál/)
 assert.match(usage[1],/ 50% .*Váltáskor nem fogy/)
 assert.match(usage[2],/99,7%/)
-assert.equal(usage[3],usage[4])
+assert.match(usage[3],/99,9% .*Tartsd/)
+assert.match(usage[5],/>99,9% .*Tartsd/)
+assert.match(usage[6],/<0,1% .*Tartsd/)
 assert.match(usage[4],/100% .*teljes töltetet/)
 const tips=await p.evaluate(()=>api.startTips())
 assert.match(tips[0],/Pörgesd.*230 ms/)
