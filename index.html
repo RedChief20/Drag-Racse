@@ -2518,11 +2518,12 @@ function showPayout(reward,bonus,previousPoints){
   list.append(term,amount)
  }
  row('Futamdíj',fmt(reward));
- if(reward>prizeRules.win)row('Ebből időbónusz',fmt(reward-prizeRules.win));
+ if(reward>=prizeRules.win)row('Ebből időbónusz',fmt(reward-prizeRules.win));
  if(bonus){
   row('Fődíj',fmt(bonus));
   row('Összesen',fmt(reward+bonus),true)
  }
+ row('Új egyenleg',fmt(state.money),true);
  const points=careerPoints(),level=careerLevel(points);
  row('Hírnév','+'+(points-previousPoints));
  if(level>careerLevel(previousPoints))row('Szintlépés',level+'. szint',true);

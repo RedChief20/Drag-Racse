@@ -5,7 +5,7 @@ try{
 let p=await b.newPage({serviceWorkers:'block'}),errors=[];
 await p.route('**/*',r=>!r.request().url().startsWith('http://127.')?r.abort():r.fulfill({path:'.'+new URL(r.request().url()).pathname}));p.setDefaultTimeout(5000)
 p.on('pageerror',e=>{errors.push(e);console.log(e.message)});
-await p.route('**/index.html',r=>r.fulfill({contentType:'text/html',body:fs.readFileSync('index.html','utf8').replace('render();resetRace();\nif(',`window.api={previewParts,tankAtFinish,gauge(){
+await p.route('**/index.html',r=>r.fulfill({contentType:'text/html',body:fs.readFileSync('index.html','utf8').replace('render();resetRace();\nif(',`window.api={timePrize,previewParts,tankAtFinish,gauge(){
  const b=activeBuild(),saved=b.nitroLevel
  const read=()=>[$('nitroLeft').textContent,$('nitro').disabled,$('nitroGauge').hidden,$('nitroFill').style.transform,$('nitro').dataset.low,$('nitro').dataset.flow]
  b.nitroLevel=0;resetRace()
@@ -601,6 +601,12 @@ async function payout(){
   [...list.querySelectorAll('dt')].map(dt=>[dt.textContent,dt.nextElementSibling.textContent])))
 }
 const credits=text=>Number(text.replace(/[^0-9]/g,''))
+assert.deepEqual(await p.evaluate(()=>[21,21.75,21.977,21.978,22,22.001,60].map(api.timePrize)),[22,6,1,0,0,0,0])
+async function checkBalance(expected){
+ const rows=await payout()
+ assert.equal(credits(rows['Új egyenleg']),expected)
+ assert.equal(await p.evaluate(()=>JSON.parse(localStorage.getItem('dragRacseV53')).money),expected)
+}
 async function checkCareer(){
  const {wins,races}=await p.evaluate(()=>api.state)
  const points=wins*100+races*20
@@ -615,6 +621,7 @@ async function checkTie(){
  const stats=()=>p.evaluate(()=>{const {wins,money,races,trophies,cupRounds,bestTimes}=api.state;return {wins,money,races,trophies,cupRounds,bestTimes}})
  const before=await stats()
  await p.evaluate(()=>api.tie())
+ await checkBalance(before.money)
  assert.deepStrictEqual(await stats(),{...before,races:before.races+1})
  assert.match(await p.innerText('#raceStatus'),/^HOLTVERSENY/)
  assert.equal((await payout())['Futamdíj'],'0 ₡');assert.equal((await payout())['Hírnév'],'+20');await checkCareer()
@@ -637,10 +644,11 @@ for(let d of [201.168,402.336,804.672,1609.344]){
  const balanceBefore=await p.evaluate(()=>api.state.money)
  const [meters,status,balanceAfter,seconds]=await run(true)
  const timeBonus=Math.max(0,Math.round((22-seconds)*22))
+ await checkBalance(balanceAfter)
  const rewardRows=await payout()
  assert.equal(balanceAfter-balanceBefore,650+timeBonus)
  assert.equal(credits(rewardRows['Futamdíj']),650+timeBonus)
- assert.equal(credits(rewardRows['Ebből időbónusz']||'0'),timeBonus)
+ assert.equal(credits(rewardRows['Ebből időbónusz']),timeBonus)
  assert(!await p.isVisible('#prizePreview'))
  await checkCareer()
  assert.equal(meters,d)
@@ -728,6 +736,7 @@ assert(!await p.isVisible('#l4.go'))
 const lossBefore=await p.evaluate(()=>api.state.money)
 const lossRun=await run(false)
 assert.equal(lossRun[2]-lossBefore,180)
+await checkBalance(lossRun[2])
 assert.equal(credits((await payout())['Futamdíj']),180)
 assert.match(await p.innerText('#raceStatus'),/^VERESÉG • Ellenfél ideje /)
 assert.deepStrictEqual(await bars(),[0,1])
@@ -747,6 +756,7 @@ for(let i of [1,2,3]){
   const [,status,after]=await run(true)
   const rows=await payout(),final=j===routes[i-1].length-1
   const bonus=final?[1200,2400,4500][i-1]:0
+  await checkBalance(after)
   assert.equal(after-before,credits(rows['Futamdíj'])+bonus)
   assert.equal(rows['Hírnév'],'+120')
   await checkCareer()

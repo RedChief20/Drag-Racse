@@ -572,3 +572,8 @@ A hét szín mintával és állapotjelzéssel választható. Az arany keret az e
 - Sima futam előtt láthatók a díjak, az eredménylap külön jelzi a futamdíjban foglalt időbónuszt. A jóváírás szabálya változatlan. A tornákon az előnézet rejtett, így a korábbi 31 px túlcsordulás megszűnt.
 - A cups és landscape Chromium-tesztek sikerültek. Ellenőrizve a négy táv győzelmi díja, az egyenleg, a vereség, a holtverseny és a tornadíj. A sima verseny rajtgombja 568×320, 667×375 és 844×390 méreten is elfér.
 - Következő lépés az időbónusz határértékeinek tesztelése és a futam utáni egyenleg feltüntetése. Valódi iPhone-os próba még szükséges.
+
+## Futam utáni egyenleg
+- Az eredménylap a fődíjjal együtt jóváírt új egyenleget mutatja. Győzelemnél a nulla kredites időbónusz is látható. A díjszabás változatlan.
+- A cups és a landscape Chromium-teszt sikerült. A kijelzett és mentett egyenleg egyezett a négy táv győzelmeinél, vereségnél, holtversenynél és a tornákon. Hét időértékkel ellenőriztük a kerekítést és a 22 mp-es határt.
+- Következő lépés a rajt előtti időbónusz magyarázatának pontosítása és a kis kijelzős eredménylap ellenőrzése hosszú egyenlegekkel. Valódi iPhone-os próba még szükséges.
