@@ -552,3 +552,8 @@ A hét szín mintával és állapotjelzéssel választható. Az arany keret az e
 - A kosárgomb kiválasztja az autót és a tuningbolt megfelelő kosarához görget. Vegyes kosárnál a teljesítmény az első. Az üres kosárlista és a sikertelen keresés külön üzenetet kapott.
 - Mind a tíz Chromium-teszt sikeres. A car-carts 568 × 220 méreten ellenőrzi az aktív és félretett kosarakat, a fókuszt, a láthatóságot, az egyenleget és a keresés megőrzését.
 - Következő lépés a két kosár közötti gyors váltás vegyes rendelésnél. Valódi iPhone-on még szükséges a próba.
+
+## Közvetlen kosárválasztás
+- A kereskedésben az Erő és Külső gombok külön mutatják a nem üres kosarak tételszámát és a megfelelő kosarat nyitják meg. A közös ár mellett megjelenik a hiányzó kredit is.
+- Mind a tíz Chromium-teszt sikeres. A car-carts 568 × 220 méreten vizsgálja a gombméretet, a két célpontot, a bolton belüli váltást, az egyenleget és a 600 kredites hiány kijelzését.
+- Következő lépés a kosarankénti részösszegek megjelenítése vegyes rendelésnél. Valódi iPhone-os ellenőrzés még szükséges.

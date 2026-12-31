@@ -18,7 +18,10 @@ body{background:#121719;color:#e8f0ed;font-family:'Roboto Mono',monospace;image-
 .wrap{max-width:980px}.wallet,.panel,.spec,.track,.catalog-card,.carcard{border-radius:2px;box-shadow:none;background:#20282b;border:2px solid #465257}
 .wallet{background:#182326}.wallet b{color:#ffd35b}.tabs{gap:4px}.tab{border-radius:0;border:2px solid #4b585b;background:#242c30;font-family:'Roboto Mono',monospace;font-size:11px;letter-spacing:1px}.tab.active{background:#176e68;border-color:#65e8d8;color:#fff;box-shadow:inset 0 -4px #0a3938}
 button{border-radius:2px;border:2px solid #657579;background:#333d42;box-shadow:0 3px 0 #090e10;font-family:'Roboto Mono',monospace;letter-spacing:.2px}.primary{background:#177d75;border:2px solid #62dfd0}.good{background:#176b4d;border:2px solid #5ce4a0}.danger{background:#8c3138;border:2px solid #ed7279}.panel{background:#20282b;padding:12px}.eyebrow{color:#5ce0d1;font-weight:700;letter-spacing:1px}.carname{font-family:'Roboto Mono',monospace;font-size:17px;color:#f0f2e9}.chip{border-radius:0;background:#174541;color:#8ef0e3;border:1px solid #397f78}.art{border:2px solid #56676a;border-radius:0;background:#151d20;image-rendering:pixelated}.spec{background:#151d20;border:1px solid #4b5a5e;border-radius:0}.spec strong{font-family:'Roboto Mono',monospace;color:#f7d96c}.spec span{font-family:'Roboto Mono',monospace}.notice{border-radius:0;background:#1a3030;border:1px solid #397f78;color:#b5eee7}.field label{font-family:'Roboto Mono',monospace;color:#70cfc4}.catalog-card{border-radius:0;background:#182124}
-.catalog-card .cartBadge{min-height:44px;white-space:normal;background:#102e30;color:#88f2da;border-left:3px solid #4dd5c8;padding:5px;margin-bottom:6px;font:bold 11px/1.4 sans-serif}.catalog-card button{border-radius:0}.catalog-card strong{color:#f4d36a}.catalog-count{color:#65dfd1}.muted{font-family:'Roboto Mono',monospace}.racehud .spec strong{color:#6ee6d7}.progress{border-radius:0;background:#090e10;border:1px solid #526166}.progress i{background:linear-gradient(90deg,#21a99c,#80f2d9)}.lights .light{border-radius:0}.pedals button{border-radius:0;font-family:'Roboto Mono',monospace}
+.cartBadge .cartLinks{display:flex;gap:4px;margin-top:5px}
+.catalog-card .cartLinks button{min-height:44px;min-width:0;flex:1;padding:4px 1px;color:#fff;background:#235154;overflow-wrap:anywhere}
+.cartBadge .missingCredit{display:block;color:#ffb297;margin-top:4px}
+.catalog-card .cartBadge{white-space:normal;background:#102e30;color:#88f2da;border-left:3px solid #4dd5c8;padding:5px;margin-bottom:6px;font:bold 11px/1.4 sans-serif}.catalog-card button{border-radius:0}.catalog-card strong{color:#f4d36a}.catalog-count{color:#65dfd1}.muted{font-family:'Roboto Mono',monospace}.racehud .spec strong{color:#6ee6d7}.progress{border-radius:0;background:#090e10;border:1px solid #526166}.progress i{background:linear-gradient(90deg,#21a99c,#80f2d9)}.lights .light{border-radius:0}.pedals button{border-radius:0;font-family:'Roboto Mono',monospace}
 @media(max-width:390px){.brand{font-size:13px}.tab{font-size:9px;padding:10px 2px}}
 .catalog-preview{width:100%;height:auto;display:block;background:#11191b;border:1px solid #536164;margin:7px 0;image-rendering:pixelated}.catalog-card small{min-height:43px}
 </style>
@@ -1385,7 +1388,7 @@ const parkedCarts=new Map();
 function cartSnapshot(){
  const tune=quote('Tune'),style=quote('Appearance');
  return {Tune:tune.next,Appearance:style.next,undo:{...planUndo},
-  count:tune.count+style.count,price:tune.price+style.price};
+  tuneCount:tune.count,styleCount:style.count,count:tune.count+style.count,price:tune.price+style.price};
 }
 function selectGarageCar(id,{sold=false,purchased=false}={}){
  const current=activeModel().id;
@@ -2740,12 +2743,20 @@ $('catalog').addEventListener('click',event=>{
  selectGarageCar(id);
  $('dealerMessage').textContent=activeModel().name+' kiválasztva a garázsban.';
  show('tune');
- const target=$(quote('Tune').changed?'cart':'appearanceCart');
+ const target=$(button.getAttribute('aria-controls'));
  target.tabIndex=-1;
  target.focus({preventScroll:true});
  target.scrollTop=0;
  target.scrollIntoView({block:'center'});
 });
+function catalogCart(car,cart){
+ const link=(target,label,count)=>count?
+  `<button type="button" data-cart-car="${car.id}" aria-controls="${target}" aria-label="${car.name} · ${label} · ${count} tétel">${label} (${count})</button>`:'';
+ const missing=cart.price-state.money;
+ return `<div class="cartBadge">Kosár · ${cart.count} tétel · ${cart.price?fmt(cart.price):'Ingyenes'}
+  ${missing>0?`<span class="missingCredit">Hiányzik ${fmt(missing)}</span>`:''}
+  <div class="cartLinks">${link('cart','Erő',cart.tuneCount)}${link('appearanceCart','Külső',cart.styleCount)}</div></div>`;
+}
 function renderCatalog(){
  nearDealer.disconnect();
  const carts=new Map(parkedCarts);
@@ -2756,7 +2767,7 @@ function renderCatalog(){
   :list.length+' / 100 modell';
  $('catalog').innerHTML=list.map(c=>{const own=carOwned(c.id),active=c.id===current;
  const cart=carts.get(c.id);
- const badge=cart?.count?`<button type="button" class="cartBadge" data-cart-car="${c.id}">Kosár megnyitása →<br>${cart.count} tétel · ${cart.price?fmt(cart.price):'Ingyenes'}</button>`:'';
+ const badge=cart?.count?catalogCart(c,cart):'';
  return `<article class="catalog-card"><strong>${c.name}</strong><canvas class="catalog-preview" id="preview-${c.id}" width=360 height=132></canvas><small>${c.year} • ${c.engine}<br>${c.hp} LE • ${c.torque} Nm<br>${c.drive} • ${c.body.toUpperCase()}</small><div class="row" style="margin:5px 0 8px"><b>${c.price?fmt(c.price):'KEZDŐAUTÓ'}</b><span class="owned">${own?(active?'AKTÍV':'SAJÁT'):''}</span></div>${badge}<button class="${own?'good':'primary'}" data-car="${c.id}">${own?(active?'KIVÁLASZTVA':'GARÁZSBA'): 'MEGVÁSÁROL'}</button></article>`}).join('');list.forEach(c=>{const cv=$('preview-'+c.id);if(cv){const cx=cv.getContext('2d');cx.imageSmoothingEnabled=false;cx.fillStyle='#151f22';cx.fillRect(0,0,360,132);cx.fillStyle='#263337';cx.fillRect(0,94,360,38);cx.canvas.tabIndex=0;cx.canvas.setAttribute('role','button');cx.canvas.setAttribute('aria-label',c.name+' nagyítása');
  cx.canvas.onclick=()=>inspectModel(c.id);cx.canvas.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();inspectModel(c.id)}};
  if(c.id&&thumbnails.has(c.id)){cx.drawImage(thumbnails.get(c.id),0,0);cv.dataset.loaded='1'}
