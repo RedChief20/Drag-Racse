@@ -521,6 +521,46 @@ for(const [width,height] of [[568,320],[667,375],[844,390]]){
   assert(await p.locator('#startRace').evaluate(el=>el.getBoundingClientRect().bottom<=innerHeight))
  }
 }
+// The browser can report either orientation or visibility first.
+const setHidden=hidden=>p.evaluate(value=>{
+ if(value)Object.defineProperty(document,'hidden',{configurable:true,value:true})
+ else delete document.hidden
+ document.dispatchEvent(new Event('visibilitychange'))
+},hidden)
+const savedFinal=await p.evaluate(()=>{
+ const key='dragRacseV53',data=JSON.parse(localStorage.getItem(key))
+ data.finalRematches={3:true}
+ localStorage.setItem(key,JSON.stringify(data))
+ return localStorage.getItem(key)
+})
+await p.reload()
+await p.tap('#trophyShelf button:last-child')
+for(const hideFirst of [true,false]){
+ await p.tap('#startRace')
+ if(!hideFirst)await p.waitForSelector('#l4.go')
+ await p.keyboard.down('Space')
+ if(hideFirst)await setHidden(true)
+ await p.setViewportSize({width:320,height:568})
+ await p.waitForFunction(()=>document.querySelector('#rotate p').textContent.includes('A döntő megszakadt'))
+ if(!hideFirst)await setHidden(true)
+ await p.keyboard.up('Space')
+ assert.equal(await held.count(),0)
+ if(hideFirst)await setHidden(false)
+ await p.setViewportSize({width:568,height:220})
+ await p.waitForSelector('#rotate',{state:'hidden'})
+ if(!hideFirst){
+  await p.evaluate(()=>document.querySelector('#startRace').click())
+  assert(!await p.isVisible('#gas'))
+  await setHidden(false)
+ }
+ await p.waitForFunction(()=>{
+  const btn=document.querySelector('#startRace'),r=btn.getBoundingClientRect()
+  return btn.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2))
+ })
+ assert.equal(await p.innerText('#startRace'),'ÚJRAFUTÁS')
+ assert.equal(await p.evaluate(()=>localStorage.getItem('dragRacseV53')),savedFinal)
+ assert(!await p.isVisible('#gas'))
+}
 assert(!errors.length)
 }finally{await b.close()}
 })()

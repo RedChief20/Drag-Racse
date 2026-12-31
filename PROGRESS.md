@@ -602,3 +602,8 @@ A hét szín mintával és állapotjelzéssel választható. Az arany keret az e
 - A holtversenyes döntő megszakításakor megmarad az ÚJRAFUTÁS felirat. A játék visszatéréskor a rajtgombhoz görget, és külön jelzi a döntő büntetés nélküli újraindítását.
 - A cups és landscape Chromium-tesztek sikerültek. Három kupában szimuláltuk a háttérbe váltást visszaszámláláskor és zöld jelzés után. Az állapot és a mentés változatlan maradt, a pedálok eltűntek, az újrafutás gombja 568 × 220 méreten elérhető volt.
 - Következő lépés a háttérbe váltás és a telefon elfordításának együttes ellenőrzése. Valódi iPhone-os próba még szükséges.
+
+## Háttérbe váltás és elfordítás
+- Az álló nézet akkor is jelzi a megszakítást, ha a játék már az elfordítás előtt háttérbe került. A holtversenyes döntőnél külön jelzi a fődíj megmaradását. Rejtett oldalon nem indul új futam.
+- A cups és landscape Chromium-teszt sikerült. Szimuláltuk mindkét eseménysorrendet visszaszámláláskor és zöld után. A mentés változatlan maradt, a gáz felengedett, a rajtgomb 568 × 220 méreten is elérhető volt.
+- Következő lépés a többujjas gáz- és nitróhasználat ellenőrzése megszakítás és újrarajtolás után. Fizikai iPhone-os próba még szükséges.

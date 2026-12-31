@@ -2504,7 +2504,7 @@ function resetRace(){
  if(!mode)$('distance').value=freeDistance();
  raceMenu();$('startRace').textContent=finalRematch()?'ÚJRAFUTÁS':'RAJT INDÍTÁSA';
  clearTimeout(timer);cancelAnimationFrame(frame);cancelAnimationFrame(raf);staging=false;shiftTime=0;$('split').textContent='Rajtnál a gázzal tartsd a zöld sávot!';running=false;finished=false;gas=false;braking=false;nitro=false;nitroRemaining=nitroDuration;updateNitroGauge();gear=1;speed=0;rpm=900;dist=0;aiDist=0;aiSpeed=0;elapsed=0;track=+$('distance').value||402.336;if(!mode)$('raceTitle').textContent='Párharc • '+$('distance').selectedOptions[0].textContent.split(' •')[0];$('speed').textContent='0 km/h';$('rpm').textContent='900';$('elapsed').textContent='0.00 s';updateRaceDistance();resetSplitMarks();$('raceStatus').textContent='Állj készen a rajtra!';$('startRace').disabled=false;['l1','l2','l3','l4'].forEach(id=>$(id).className='light');meter();drawTrack()}
-function startRace(){if(portrait.matches||!carOwned(activeModel().id))return;resetRace();raceMenu(true);const playerId=activeModel().id||0;const candidates=CARS.filter(c=>c.id!==playerId);rivalModel=candidates[Math.floor(Math.random()*candidates.length)]||CARS[1];aiPower=mode?cups[mode].pace+round()*.085:.78+Math.min(.42,rivalModel.hp/1000)+Math.random()*.08;$('raceStatus').textContent='Ellenfél: '+rivalModel.name+' • Felkészülés…';$('startRace').disabled=true;staging=true;
+function startRace(){if(document.hidden||portrait.matches||!carOwned(activeModel().id))return;resetRace();raceMenu(true);const playerId=activeModel().id||0;const candidates=CARS.filter(c=>c.id!==playerId);rivalModel=candidates[Math.floor(Math.random()*candidates.length)]||CARS[1];aiPower=mode?cups[mode].pace+round()*.085:.78+Math.min(.42,rivalModel.hp/1000)+Math.random()*.08;$('raceStatus').textContent='Ellenfél: '+rivalModel.name+' • Felkészülés…';$('startRace').disabled=true;staging=true;
  referenceRev=bestLaunchRev();
  if(referenceRev!==null){
   const marker=$('recordNeedle');
@@ -2891,7 +2891,10 @@ portrait.addEventListener('change',()=>{
   return
  }
  const tuning=$('tune').classList.contains('active');
- $('rotate').querySelector('p').textContent=staging||running?
+ const interrupted=staging||running||(restartPending&&$('race').classList.contains('active'));
+ $('rotate').querySelector('p').textContent=interrupted&&finalRematch()?
+  'A döntő megszakadt. Büntetés nélkül újrafuthatod, a fődíj megmaradt.':
+  interrupted?
   'A futam megszakadt. Büntetés nélkül újra rajtolhatsz.':
   tuning&&document.querySelector('.undoPlan')?'Az előnézet megmaradt. Fordítsd vissza a telefont a folytatáshoz.':
   tuning&&document.querySelector('[data-remove]')?'A kosár tartalma megmaradt.':'A játék fekvő nézetben indul.';
