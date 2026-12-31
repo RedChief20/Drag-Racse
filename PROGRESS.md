@@ -440,3 +440,8 @@ A hét szín mintával és állapotjelzéssel választható. Az arany keret az e
 - Fordulatszámhoz igazított tipp és reakcióhátrány ezredmásodpercben. Előre nyomott gáznál és kimaradt gázadásnál külön útmutatás.
 - Chromium cups és landscape sikeres. A 230 ms eltérés, rekord, két mérés nélküli eset, törlés és túlcsordulás ellenőrizve. Az első futásban a részidő helyett a tanácsot találta meg a teszt, külön aside elemre váltva javítva.
 - Következő lépés a rajttipp megjelenítése az útmutatóban és próba valódi iPhone-on.
+
+## Rajtértékelés az irányítási útmutatóban
+- Külön blokk mutatja a rajtfordulatot, a reakciót és a futamjelentés tanácsát. Váltás nélküli futam után az Értékelés gomb a rajthoz ugrik.
+- Chromium cups és landscape sikeres. Ellenőrizve a szövegegyezés, az 568×220-as nézet elfordítás után, a vízszintes túlcsordulás, a fókusz és az értékelés elrejtése újratöltés után.
+- Következő lépés a nitró kihasználtságának értékelése a futamjelentésben. Fizikai iPhone-os próba még szükséges.
