@@ -1269,6 +1269,35 @@ for(let i=1;i<=3;i++){
  assert.equal(await p.innerText('#startRace'),'ÚJRAFUTÁS')
  assert.match(await p.innerText('#raceTitle'),/^Újrafutás • Döntő/)
  const before=await p.evaluate(()=>api.state)
+ const savedBefore=await p.evaluate(()=>localStorage.getItem('dragRacseV53'))
+ await p.setViewportSize({width:568,height:220})
+ await click('#startRace')
+ if(i!==1)await p.waitForSelector('#l4.go')
+ await p.keyboard.down('Space')
+ await p.evaluate(i=>{
+  if(i===2){
+   window.dispatchEvent(new Event('pagehide'))
+   window.dispatchEvent(new Event('pageshow'))
+  }else{
+   Object.defineProperty(document,'hidden',{configurable:true,value:true})
+   document.dispatchEvent(new Event('visibilitychange'))
+   delete document.hidden
+   document.dispatchEvent(new Event('visibilitychange'))
+  }
+ },i)
+ await p.keyboard.up('Space')
+ if(i===1)await p.waitForTimeout(2400)
+ assert.deepStrictEqual(await p.evaluate(()=>api.state),before)
+ assert.equal(await p.evaluate(()=>localStorage.getItem('dragRacseV53')),savedBefore)
+ assert.equal(await p.innerText('#startRace'),'ÚJRAFUTÁS')
+ assert.match(await p.innerText('#raceStatus'),/döntő megszakadt/)
+ assert(!await p.isVisible('#gas'))
+ assert(!await p.isVisible('#l4.go'))
+ assert(await p.locator('#startRace').evaluate(el=>{
+  const r=el.getBoundingClientRect()
+  return !el.disabled&&r.bottom<=innerHeight&&el.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2))
+ }))
+ await p.setViewportSize({width:568,height:320})
  const [distance,status,after]=await run(false)
  assert.equal(distance,[402.336,804.672,1609.344][i-1])
  assert.match(status,/Kiestél/)

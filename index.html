@@ -2489,7 +2489,9 @@ function updateNitroGauge(flow=false){
  if($('nitroTitle').textContent!==title)$('nitroTitle').textContent=title;
  button.disabled=left<=0
 }
+let restartPending=false;
 function resetRace(){
+ restartPending=false;
  firstNitro=null;emptyNitro=null;
  releasePedals();
  $('recordNeedle').hidden=true;
@@ -2736,12 +2738,21 @@ function releasePedals(){
 function interruptRace(){
  if(!staging&&!running)return;
  resetRace();
- $('raceStatus').textContent='A futam megszakadt. Újra rajtolhatsz büntetés nélkül.';
- $('startRace').textContent='ÚJ RAJT'
+ restartPending=true;
+ const final=mode&&round()===cups[mode].legs.length-1;
+ $('raceStatus').textContent=final?'A döntő megszakadt. Újra rajtolhatsz büntetés nélkül.':
+  'A futam megszakadt. Újra rajtolhatsz büntetés nélkül.';
+ if(!finalRematch())$('startRace').textContent='ÚJ RAJT'
 }
+function revealRestart(){
+ if(!restartPending||document.hidden||portrait.matches||!$('race').classList.contains('active'))return;
+ $('startRace').scrollIntoView({block:'nearest'});
+ restartPending=false;
+}
+window.addEventListener('pageshow',revealRestart);
 window.addEventListener('pagehide',interruptRace);
 window.addEventListener('blur',releasePedals);
-document.addEventListener('visibilitychange',()=>{if(document.hidden)interruptRace()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)interruptRace();else revealRestart()});
 window.addEventListener('keydown',e=>{
  if(e.code==='KeyN'){
   if(!running||e.ctrlKey||e.altKey||e.metaKey||$('nitro').disabled)return;
@@ -2865,6 +2876,7 @@ document.addEventListener('focusin',event=>{
 let helpOffset=null;
 portrait.addEventListener('change',()=>{
  if(!portrait.matches){
+  revealRestart();
   if(helpOffset!==null){
    const offset=helpOffset;
    helpOffset=null;

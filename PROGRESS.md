@@ -597,3 +597,8 @@ A hét szín mintával és állapotjelzéssel választható. Az arany keret az e
 - A mentés kupánként jelzi a holtversenyes döntőt. A garázs, a versenycím és a rajtgomb újratöltés után is újrafutást jelez. Győzelem vagy vereség után a jelzés törlődik.
 - A cups és landscape Chromium-tesztek sikerültek. Három egyszerre függő döntőt külön újratöltés után folytattunk. A vesztes újrafutások 180 kreditet adtak fődíj és trófea nélkül, az érintett kupa az első fordulóra állt vissza.
 - Következő lépés a félbeszakított döntő újrafutásának ellenőrzése háttérbe váltáskor. Fizikai iPhone-os próba még szükséges.
+
+## Megszakított döntők
+- A holtversenyes döntő megszakításakor megmarad az ÚJRAFUTÁS felirat. A játék visszatéréskor a rajtgombhoz görget, és külön jelzi a döntő büntetés nélküli újraindítását.
+- A cups és landscape Chromium-tesztek sikerültek. Három kupában szimuláltuk a háttérbe váltást visszaszámláláskor és zöld jelzés után. Az állapot és a mentés változatlan maradt, a pedálok eltűntek, az újrafutás gombja 568 × 220 méreten elérhető volt.
+- Következő lépés a háttérbe váltás és a telefon elfordításának együttes ellenőrzése. Valódi iPhone-os próba még szükséges.
