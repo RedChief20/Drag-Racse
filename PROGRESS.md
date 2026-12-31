@@ -470,3 +470,8 @@ A hét szín mintával és állapotjelzéssel választható. Az arany keret az e
 - Nagyobb váltógombfelirat és tömörebb fordulatszámjelzés. Az ideális és késői váltást eltérő háttér és szöveg jelzi. A képernyőolvasó címkéje a fokozatot is tartalmazza.
 - Chromium cups és landscape sikeres. 568×220 méretben képen is ellenőrizve az egysoros kijelzés és a négy kezelőgomb. Mindegyik legalább 44×44 képpont, középen érinthető.
 - Következő lépés a kis magasságnál összemenő versenypálya nagyítása a kezelőszervek megtartásával. Valódi iPhone-os próba szükséges.
+
+## Nagyobb versenypálya kis fekvő kijelzőn
+- Legfeljebb 320 px magasságnál futam közben tömörebb fejléc és egysoros műszerek, külön RPM jelöléssel. A teljes képernyő ikonja középre került.
+- Chromium cups és landscape kétszer sikeres. 568×220-as képen a pálya 51 helyett 86 px magas, mind a négy gomb érinthető. A teszt ellenőrzi a műszerek és a pálya elférését.
+- Következő lépés a kijelzőkivágás és az alsó biztonsági sáv szimulációja kis fekvő nézetben. Valódi iPhone-os próba szükséges.

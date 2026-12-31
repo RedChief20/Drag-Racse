@@ -163,6 +163,15 @@ button,select{touch-action:manipulation;min-height:44px}
  #raceOptions.busy #coach{font:bold 13px/18px monospace;letter-spacing:0;text-align:center}
  #raceOptions.busy #coach:is([data-cue=ready],[data-cue=late]){font-size:16px;color:#101920;background:#49ffab}
  #raceOptions.busy #coach[data-cue=late]{background:#ffb04d}
+ @media(max-height:320px){
+  main.wrap:has(#race.active #raceOptions.busy){grid-template-rows:32px minmax(0,1fr);row-gap:2px}
+  main.wrap:has(#race.active #raceOptions.busy) #expand{min-height:0;height:32px;padding:0;font-size:18px;line-height:1;display:grid;place-items:center}
+  #race .panel:has(#raceOptions.busy){grid-template-rows:minmax(0,1fr) 4px 24px 46px;row-gap:2px}
+  #race .panel:has(#raceOptions.busy) .spec{display:grid;place-items:center;padding:0}
+  #race .panel:has(#raceOptions.busy) .spec span{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+  #race .panel:has(#raceOptions.busy) .spec strong{font:bold clamp(11px,2.3vw,14px) monospace;white-space:nowrap}
+  #race .panel:has(#raceOptions.busy) #rpm::after{content:" RPM";font-size:.8em}
+ }
  @media(max-height:260px){
   #raceOptions.busy #shiftLights{margin:2px 0}
   #raceOptions.busy #coach{line-height:17px}

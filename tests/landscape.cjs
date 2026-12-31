@@ -210,7 +210,16 @@ for(const [width,height] of [[844,320],[667,280],[568,220],[568,250]]){
   const r=el.getBoundingClientRect()
   return r.height<=18&&r.bottom<=innerHeight&&el.scrollWidth<=el.clientWidth&&parseFloat(getComputedStyle(el).fontSize)>=13
  }), 'Coach '+width+'x'+height)
- if(height===220)await p.screenshot({path:'/tmp/shift142.png'})
+ assert(await p.evaluate(()=>{
+  const canvas=document.querySelector('#raceCanvas').getBoundingClientRect()
+  const hud=document.querySelector('.racehud').getBoundingClientRect()
+  return canvas.height>=85&&canvas.bottom<=hud.top&&
+   [...document.querySelectorAll('.racehud strong')].every(el=>{
+    const r=el.getBoundingClientRect()
+    return r.top>=hud.top&&r.bottom<=hud.bottom&&r.width<=el.parentElement.clientWidth
+   })
+ }), 'Track and instruments '+width+'x'+height)
+ if(height===220)await p.screenshot({path:'/tmp/track143.png'})
  assert(await p.locator('#shiftLights').evaluate(el=>el.clientHeight>0&&el.scrollWidth<=el.clientWidth&&el.getBoundingClientRect().bottom<=innerHeight))
 }
 const bothPedals=await p.evaluate(()=>['gas','brake'].map((name,id)=>{
