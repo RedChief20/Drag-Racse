@@ -2,7 +2,7 @@ const {chromium}=require('playwright'),fs=require('fs'),assert=require('assert')
 (async()=>{
 let b=await chromium.launch({executablePath:process.env.CHROMIUM || '/usr/bin/chromium'});
 try{
-let p=await b.newPage({serviceWorkers:'block'}),errors=[];
+let p=await b.newPage({hasTouch:true,isMobile:true,serviceWorkers:'block'}),errors=[];
 await p.route('**/*',r=>!r.request().url().startsWith('http://127.')?r.abort():r.fulfill({path:'.'+new URL(r.request().url()).pathname}));p.setDefaultTimeout(5000)
 p.on('pageerror',e=>{errors.push(e);console.log(e.message)});
 await p.route('**/index.html',r=>r.fulfill({contentType:'text/html',body:fs.readFileSync('index.html','utf8').replace('render();resetRace();\nif(',`
@@ -52,6 +52,51 @@ for(const [i,row] of lowered.entries()){
   assert(row[j]!==rows[i][j],'height '+ids[i])
   assert(row[j]!==repainted[i][j],'paint '+ids[i])
  }
+}
+// Use a fresh page state after the model rendering probes.
+await p.reload()
+const device=await p.context().newCDPSession(p)
+await p.setViewportSize({width:568,height:220})
+await p.tap('[data-tab=tune]')
+await p.tap('#jumpStyle')
+const picture=()=>p.locator('#fitCanvas').evaluate(el=>el.toDataURL())
+const stock=await picture()
+for(const [left,right] of [[47,0],[0,47],[47,47]]){
+ await device.send('Emulation.setSafeAreaInsetsOverride',{insets:{left,right,bottom:21}})
+ await p.tap('[data-spoiler="2"]')
+ await p.locator('#spoilerPicker').scrollIntoViewIfNeeded()
+ await p.waitForFunction(([l,r])=>{
+  const nodes=Array.from(document.querySelectorAll('#spoilerPicker button,#compareLook,#applyAppearance,#undoAppearance'))
+  if(parseFloat(getComputedStyle(document.querySelector('main.wrap')).paddingLeft)!==Math.max(5,l))return false
+  const row=nodes[0].getBoundingClientRect().top
+  return nodes.length===6&&nodes.every(el=>{
+   const b=el.getBoundingClientRect()
+   return (!el.hasAttribute('data-spoiler')||b.top===row)&&b.width>=44&&b.height>=44&&
+    b.left>=l&&b.right<=innerWidth-r&&b.bottom<=innerHeight-21&&el.scrollWidth<=el.clientWidth&&
+    el.contains(document.elementFromPoint(b.x+b.width/2,b.y+b.height/2))
+  })
+ },[left,right],{timeout:2000})
+}
+await p.screenshot({path:'/tmp/spoiler147.png'})
+const gt=await picture()
+assert(gt!==stock)
+await p.tap('#compareLook')
+assert(await picture()===stock)
+await p.tap('#compareLook')
+assert(await picture()===gt)
+await p.tap('#applyAppearance')
+assert.match(await p.innerText('#money'),/1800/)
+await p.reload()
+await p.tap('[data-tab=tune]')
+await p.tap('#jumpStyle')
+assert.match(await p.innerText('[data-spoiler="2"]'),/Fent/)
+assert(await picture()===gt)
+for(const level of [0,1,2]){
+ await p.tap('[data-spoiler="'+level+'"]')
+ await p.tap('#applyAppearance')
+ assert.match(await p.innerText('#money'),/1800/)
+ const current=await picture()
+ assert(level===0?current===stock:level===2?current===gt:current!==stock&&current!==gt)
 }
 assert(!errors.length)
 }finally{await b.close()}

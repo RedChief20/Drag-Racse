@@ -491,3 +491,8 @@ A hét szín mintával és állapotjelzéssel választható. Az arany keret az e
 - Chromium cups és landscape sikeres. 568×220 és 568×250 képernyőn háromféle oldalmargó és 21 px alsó sáv mellett ellenőrizve a gombok elérése, az összehasonlítás, a motorháztető vásárlása és a gyári elem díjmentes visszaszerelése.
 - Az első pedálpróba túl korán ellenőrizhette a féket. A teszt legfeljebb egy másodpercig vár a felengedésre, utána csak a billentyűzettel tartott gáz maradt aktív. A pedálkód változatlan.
 - Következő lépés a spoilerek előnézetének és vásárlásának ellenőrzése ugyanezekkel a margókkal. Valódi iPhone-os próba szükséges.
+
+## Spoilerválasztás és vásárlás
+- A három minta kis fekvő kijelzőn egy sorban látszik. Kiemelt ár és magyarázat jelzi a gyári spoiler cseréjét.
+- Chromium cups és landscape sikeres. A spoilers teszt a margók beállását megvárva kétszer sikerült. 568×220, három margóbeállítás, GT vásárlás 700 ₡, újratöltés, ingyenes visszaszerelés, 30 modell képi összehasonlítása és a 80-as modell gyári szárnyának eltűnése ellenőrizve.
+- Következő lépés a felniminták és az ingyenes visszaváltás ellenőrzése kis kijelzőn. Valódi iPhone-os próba szükséges.
