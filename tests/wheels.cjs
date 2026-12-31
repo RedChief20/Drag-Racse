@@ -2,7 +2,7 @@ const {chromium}=require('playwright'),fs=require('fs'),assert=require('assert')
 (async()=>{
 let b=await chromium.launch({executablePath:process.env.CHROMIUM || '/usr/bin/chromium'});
 try{
-let p=await b.newPage({serviceWorkers:'block'}),errors=[];
+let p=await b.newPage({hasTouch:true,isMobile:true,serviceWorkers:'block'}),errors=[];
 await p.route('**/*',r=>!r.request().url().startsWith('http://127.')?r.abort():r.fulfill({path:'.'+new URL(r.request().url()).pathname}));p.setDefaultTimeout(5000)
 p.on('pageerror',e=>{errors.push(e);console.log(e.message)});
 await p.route('**/index.html',r=>r.fulfill({contentType:'text/html',body:fs.readFileSync('index.html','utf8').replace('render();resetRace();\nif(',`
@@ -70,6 +70,47 @@ if(`)}))
 await p.goto('http://127.0.0.1:8765/index.html')
 const url=await p.evaluate(()=>checkWheels())
 if(process.env.SHEET)fs.writeFileSync(process.env.SHEET,Buffer.from(url.split(',')[1],'base64'))
+await p.reload()
+const device=await p.context().newCDPSession(p)
+await p.setViewportSize({width:568,height:220})
+await p.tap('[data-tab=tune]')
+await p.tap('#jumpStyle')
+const rim=i=>p.locator('[data-rim="'+i+'"]')
+const preview=()=>p.locator('#fitCanvas').evaluate(el=>el.toDataURL())
+const stock=await preview()
+for(const [left,right] of [[47,0],[0,47],[47,47]]){
+ await device.send('Emulation.setSafeAreaInsetsOverride',{insets:{left,right,bottom:21}})
+ await rim(1).tap()
+ await p.waitForFunction(([l,r])=>{
+  const buttons=document.querySelectorAll('#rimPicker button,#applyAppearance,#undoAppearance,#compareLook')
+  return buttons.length===7&&Array.from(buttons).every(el=>{
+   const b=el.getBoundingClientRect()
+   return b.top>=document.querySelector('#tune').getBoundingClientRect().top&&b.bottom<=innerHeight-21&&
+    b.width>=44&&b.height>=44&&b.left>=l&&b.right<=innerWidth-r&&el.scrollWidth<=el.clientWidth&&
+    el.contains(document.elementFromPoint(b.x+b.width/2,b.y+b.height/2))
+  })
+ },[left,right],{timeout:2000})
+}
+await p.screenshot({path:'/tmp/rims148.png'})
+await p.tap('#applyAppearance')
+assert.match(await p.innerText('#money'),/2150/)
+assert.match(await rim(3).innerText(),/400 ₡/)
+await rim(3).tap()
+const drag=await preview()
+assert(drag!==stock)
+await p.tap('#applyAppearance')
+await p.reload()
+await p.tap('[data-tab=tune]')
+await p.tap('#jumpStyle')
+assert(await preview()===drag)
+assert.match(await rim(3).innerText(),/Fent/)
+for(const i of [0,1,2,3]){
+ await rim(i).tap()
+ await p.tap('#applyAppearance')
+ assert.match(await p.innerText('#money'),/1750/)
+ assert.match(await rim(i).innerText(),/Fent/)
+ if(i===0)assert(await preview()===stock)
+}
 assert(!errors.length)
 }finally{await b.close()}
 })()

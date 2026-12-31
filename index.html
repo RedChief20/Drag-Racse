@@ -304,8 +304,8 @@ button,select{touch-action:manipulation;min-height:44px}
 #spoilerPicker{grid-template-columns:repeat(3,minmax(0,1fr))}
 #spoilerPicker button{min-width:0;overflow-wrap:anywhere}
 #spoilerPicker canvas{max-width:100%;height:auto;aspect-ratio:1}
-#spoilerPicker button[aria-pressed=true]{border-color:#ffda80;background:#223535;color:#fff}
-#spoilerPicker button[aria-pressed=true] small{color:#ffda80}
+:is(#rimPicker,#spoilerPicker) button[aria-pressed=true]{border-color:#ffda80;background:#223535;color:#fff}
+:is(#rimPicker,#spoilerPicker) button[aria-pressed=true] small{color:#ffda80}
 #jumpStyle{float:right;margin-left:5px}
 #styleShop{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
 #styleShop .order{align-self:start}
@@ -319,6 +319,13 @@ button,select{touch-action:manipulation;min-height:44px}
  #styleShop .grid2{grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));align-items:start}
  #styleShop .field{padding:7px}
  @media(max-height:350px){
+  #rimPicker{grid-template-columns:repeat(2,minmax(0,1fr));scroll-margin-block:5px}
+  #rimPicker button{
+   grid-template-columns:min(38%,46px) minmax(0,1fr);align-items:center;
+   min-width:0;min-height:52px;padding:2px;gap:1px;overflow-wrap:anywhere
+  }
+  #rimPicker canvas{grid-row:1/3;width:100%;height:auto;aspect-ratio:1}
+  #rimPicker small{grid-column:2;font-size:10px}
   #styleShop .order{gap:3px;padding:4px}
   #styleShop .order button{min-height:44px}
   #styleShop .order output{font-size:11px;padding:1px}
@@ -428,7 +435,7 @@ button,select{touch-action:manipulation;min-height:44px}
 <div id="styleShop"><div style="min-width:0"><button id="jumpPower" type="button" style="float:right">Motor ↑</button><div class="eyebrow" style="margin-top:20px">KÜLSŐ ÁTALAKÍTÁS</div><div class="carname">Karosszéria és felnik</div>
 <div class="grid2" style="margin-top:10px">
 <div class="field"><label for="bodykit">Karosszériacsomag</label><select id="bodykit"><option value="0">Gyári / OEM</option><option value="1">Street kit • 900 ₡</option><option value="2">Widebody • 1 800 ₡</option><option value="3">Drag spec • 2 600 ₡</option></select><div id="kitPicker" role="group" aria-label="Karosszériacsomagok"></div></div>
-<div class="field"><label for="rimStyle">Felni stílus</label><select id="rimStyle"><option value="0">Gyári</option><option value="1">Turbina / multi-spoke • 350 ₡</option><option value="2">Deep dish • 550 ₡</option><option value="3">Drag wheelie • 750 ₡</option></select><div id="rimPicker" role="group" aria-label="Felniminták"></div></div>
+<div class="field"><label for="rimStyle">Felni stílus</label><small id="rimHint">Drágább felninél csak az árkülönbséget fizeted.</small><select id="rimStyle" aria-describedby="rimHint"><option value="0">Gyári</option><option value="1">Turbina / multi-spoke • 350 ₡</option><option value="2">Deep dish • 550 ₡</option><option value="3">Drag wheelie • 750 ₡</option></select><div id="rimPicker" role="group" aria-label="Felniminták"></div></div>
 <div class="field"><label for="spoilerLevel">Hátsó spoiler</label><small id="spoilerHint">Az új spoiler a gyári helyére kerül.</small><select id="spoilerLevel" aria-describedby="spoilerHint"><option value="0">Gyári</option><option value="1">Ducktail • 400 ₡</option><option value="2">GT szárny • 700 ₡</option></select><div id="spoilerPicker" role="group" aria-label="Spoilerminták"></div></div>
 <div class="field"><label for="fitDecal">Matrica</label><select id="fitDecal"></select><div id="decalPicker" role="group" aria-label="Matricaminták"></div></div>
 <div class="field"><label for="fitStance">Futómű</label><select id="fitStance"></select></div>
@@ -1486,7 +1493,11 @@ function partButtons(key,type){
  button.append(icon,option.textContent.split(/[•/]/)[0].trim(),status);
  button.onclick=()=>{
   partField(key).value=option.value;
-  previewParts('Appearance')
+  previewParts('Appearance');
+  if(type==='rim'&&matchMedia('(orientation:landscape) and (max-height:350px)').matches){
+   const picker=$('rimPicker'),box=picker.getBoundingClientRect(),shop=$('tune').getBoundingClientRect();
+   if(box.top<shop.top+5||box.bottom>shop.bottom-5)picker.scrollIntoView({block:'center'})
+  }
  };
  $(type+'Picker').append(button);
  return button

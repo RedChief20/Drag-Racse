@@ -496,3 +496,8 @@ A hét szín mintával és állapotjelzéssel választható. Az arany keret az e
 - A három minta kis fekvő kijelzőn egy sorban látszik. Kiemelt ár és magyarázat jelzi a gyári spoiler cseréjét.
 - Chromium cups és landscape sikeres. A spoilers teszt a margók beállását megvárva kétszer sikerült. 568×220, három margóbeállítás, GT vásárlás 700 ₡, újratöltés, ingyenes visszaszerelés, 30 modell képi összehasonlítása és a 80-as modell gyári szárnyának eltűnése ellenőrizve.
 - Következő lépés a felniminták és az ingyenes visszaváltás ellenőrzése kis kijelzőn. Valódi iPhone-os próba szükséges.
+
+## Felniválasztás kis kijelzőn
+- Alacsony fekvő nézetben két sorban látható a négy minta, kiemelt árral és az árkülönbség magyarázatával. Választáskor szükség esetén középre gördül a mintarács.
+- Chromium wheels sikeres az automatikus igazítással, 568×220-as nézetben három margóbeállítással. Turbina 350 ₡, Drag wheelie további 400 ₡, újratöltés és négy díjmentes visszaváltás ellenőrizve. A spoilers, cups és landscape tesztek az igazítás előtt sikerültek.
+- Következő lépés a matricaminták ellenőrzése kis kijelzőn. Valódi iPhone-os próba még szükséges.
