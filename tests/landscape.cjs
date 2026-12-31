@@ -7,6 +7,20 @@ await p.route('**/*',r=>!r.request().url().startsWith('http://127.')?r.abort():r
 p.on('pageerror',e=>{errors.push(e);console.log(e.message)});
 await p.setViewportSize({width:390,height:844});await p.goto('http://127.0.0.1:8765/index.html')
 assert(await p.isVisible('#rotate'))
+const device=await p.context().newCDPSession(p)
+const safe=insets=>device.send('Emulation.setSafeAreaInsetsOverride',{insets})
+const inBounds=async(selector,left,right)=>assert(await p.locator(selector).evaluateAll((nodes,[l,r])=>nodes.length&&nodes.every(el=>{
+ const box=el.getBoundingClientRect()
+ return box.width>0&&box.left>=l&&box.right<=innerWidth-r&&box.top>=0&&box.bottom<=innerHeight-21
+}),[left,right]),selector)
+await p.setViewportSize({width:667,height:280})
+await safe({left:47,right:47,bottom:21})
+await p.tap('[data-tab=dealer]')
+await p.locator('#dealer canvas').first().tap()
+await inBounds('#viewer, #viewer button',47,47)
+await p.tap('#nextModel')
+await p.tap('#closeModel')
+await safe({})
 for(let [width,height] of [[844,390],[568,320],[667,375]]){
 await p.setViewportSize({width,height});await p.waitForTimeout(150)
 assert(await p.isVisible('#expand'));await p.tap('[data-tab=garage]');await p.screenshot({path:'/tmp/g'+width+'.png'})
@@ -222,6 +236,12 @@ for(const [width,height] of [[844,320],[667,280],[568,220],[568,250]]){
  if(height===220)await p.screenshot({path:'/tmp/track143.png'})
  assert(await p.locator('#shiftLights').evaluate(el=>el.clientHeight>0&&el.scrollWidth<=el.clientWidth&&el.getBoundingClientRect().bottom<=innerHeight))
 }
+for(const [left,right] of [[47,0],[0,47],[47,47]]){
+ await safe({left,right,bottom:21})
+ await inBounds('#gas,#brake,#shift,#nitro,#expand,#coach',left,right)
+ assert.equal(await p.locator('main.wrap').evaluate(el=>getComputedStyle(el).paddingBottom),'21px')
+}
+await safe({})
 const bothPedals=await p.evaluate(()=>['gas','brake'].map((name,id)=>{
  const rect=document.getElementById(name).getBoundingClientRect()
  return {id,x:rect.left+rect.width/2,y:rect.top+rect.height/2}
@@ -302,6 +322,9 @@ assert(await p.locator('#lastShiftHelp').evaluate(el=>{
  return el===document.activeElement&&r.top>=document.querySelector('.helpTop').getBoundingClientRect().bottom&&
   r.bottom<=innerHeight&&el.scrollWidth<=el.clientWidth
 }))
+await safe({left:47,right:47,bottom:21})
+await inBounds('#controlsHelp,#backToRecap,#controlsHelp form button',47,47)
+await safe({})
 await p.screenshot({path:'/tmp/recap135.png'})
 await p.tap('#controlsHelp form button')
 assert(await p.locator('#shiftReport').evaluate(el=>el.open))

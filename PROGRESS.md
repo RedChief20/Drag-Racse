@@ -475,3 +475,8 @@ A hét szín mintával és állapotjelzéssel választható. Az arany keret az e
 - Legfeljebb 320 px magasságnál futam közben tömörebb fejléc és egysoros műszerek, külön RPM jelöléssel. A teljes képernyő ikonja középre került.
 - Chromium cups és landscape kétszer sikeres. 568×220-as képen a pálya 51 helyett 86 px magas, mind a négy gomb érinthető. A teszt ellenőrzi a műszerek és a pálya elférését.
 - Következő lépés a kijelzőkivágás és az alsó biztonsági sáv szimulációja kis fekvő nézetben. Valódi iPhone-os próba szükséges.
+
+## Kijelzőkivágás és alsó biztonsági sáv
+- Fekvő nézetben a súgó és az autóelőnézet a biztonságos területen belül marad. Az előnézet lapozó- és bezárógombjai görgetéskor is láthatók, legalább 44 px magasak.
+- Chromium cups és landscape sikeres. CDP-szimuláció 47 px bal, jobb és kétoldali margóval, 21 px alsó sávval. Ellenőrizve a négy versenygomb, a váltásjelzés, az előnézet lapozása és a súgó.
+- Következő lépés a tuningkosár és a vásárlás ellenőrzése ugyanezekkel a margókkal. Valódi iPhone-os próba szükséges.

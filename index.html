@@ -133,6 +133,15 @@ button,select{touch-action:manipulation;min-height:44px}
 }
 @media (orientation:landscape){
  body{margin:0;padding:0;overflow:hidden}
+ #controlsHelp,#viewer{
+  --safe-x:calc(env(safe-area-inset-left) + env(safe-area-inset-right));
+  --safe-y:calc(env(safe-area-inset-top) + env(safe-area-inset-bottom));
+  inset:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  margin:auto;max-width:calc(100vw - var(--safe-x) - 12px);
+  max-height:calc(100dvh - var(--safe-y) - 12px);overflow:auto;overscroll-behavior:contain
+ }
+ #viewer .row{position:sticky;bottom:0;background:#151f22;padding:4px 0}
+ #viewer button{min-height:44px}
  body>.top,.wrap>.footer,.wrap>.row>.muted{display:none}
  main.wrap{width:100%;max-width:none;height:100vh;height:100dvh;display:grid;grid-template-columns:1fr auto;grid-template-rows:42px minmax(0,1fr);gap:4px;margin:0;padding: max(3px,env(safe-area-inset-top)) max(5px,env(safe-area-inset-right)) max(3px,env(safe-area-inset-bottom)) max(5px,env(safe-area-inset-left))}
  .wrap>.row{grid-area:1/2;gap:4px}
