@@ -485,3 +485,9 @@ A hét szín mintával és állapotjelzéssel választható. Az arany keret az e
 - 568×250-es nézetben a gomb 25 px-rel túlnyúlt a használható területen. A műszaki összesítő görgethető, a vásárlás és visszaállítás gombjai legalább 44 px magasak. 240 px magasságig a végösszeg együtt görgethető a tételekkel.
 - Chromium cups és landscape sikeres. 568×220 és 568×250 képernyőn 47 px bal, jobb és kétoldali margó, 21 px alsó sáv mellett ellenőrizve a gombok elérése. Nitróvásárlás és verseny sikeres.
 - Következő lépés a külső tuning kosarának hasonló ellenőrzése. Valódi iPhone-os próba még szükséges.
+
+## Külső tuning kis fekvő nézetben
+- 568×220-as nézetben a vásárlás gombja kilógott. Az összehasonlítás az előnézet mellé került, a gombok legalább 44 px magasak.
+- Chromium cups és landscape sikeres. 568×220 és 568×250 képernyőn háromféle oldalmargó és 21 px alsó sáv mellett ellenőrizve a gombok elérése, az összehasonlítás, a motorháztető vásárlása és a gyári elem díjmentes visszaszerelése.
+- Az első pedálpróba túl korán ellenőrizhette a féket. A teszt legfeljebb egy másodpercig vár a felengedésre, utána csak a billentyűzettel tartott gáz maradt aktív. A pedálkód változatlan.
+- Következő lépés a spoilerek előnézetének és vásárlásának ellenőrzése ugyanezekkel a margókkal. Valódi iPhone-os próba szükséges.

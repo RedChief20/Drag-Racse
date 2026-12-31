@@ -313,6 +313,16 @@ button,select{touch-action:manipulation;min-height:44px}
  #fitCanvas{max-height:27dvh;object-fit:contain}
  #styleShop .grid2{grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));align-items:start}
  #styleShop .field{padding:7px}
+ @media(max-height:350px){
+  #styleShop .order{gap:3px;padding:4px}
+  #styleShop .order button{min-height:44px}
+  #styleShop .order output{font-size:11px;padding:1px}
+  #styleShop .order:has(#compareLook:not([hidden])) #fitCanvas{
+   grid-area:1/2;min-width:0;width:100%;height:clamp(44px,20dvh,70px)
+  }
+  #styleShop #compareLook{grid-area:1/1}
+  #styleShop #fitCanvas{max-height:clamp(44px,calc(100dvh - 160px - env(safe-area-inset-bottom)),27dvh)}
+ }
 }
 #powerShop{display:grid;gap:9px}
 #powerShop>div,#powerSummary{min-width:0}
