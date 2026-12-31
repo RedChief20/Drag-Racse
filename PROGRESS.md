@@ -415,3 +415,8 @@ A hét szín mintával és állapotjelzéssel választható. Az arany keret az e
 - Fekvő nézetbe visszatérve újra megnyílik az előzőleg nyitott útmutató a korábbi görgetési helyen. A Bezárás gomb görgetéskor is elérhető. A rajt és a váltás fordulatszámai a játék beállításaiból érkeznek.
 - Chromium cups és landscape sikeres. A +38% és +55% nitró, a két fordulatszám-tartomány, három szélességen 220 px magas nézetben a visszagörgetés, a megmaradt táv és a bezárás ellenőrizve.
 - Következő lépés a rajt előtti súgó kiegészítése a felszerelt váltó pontos váltási idejével. Fizikai iPhone-os próba szükséges.
+
+## Váltási idő a rajt előtti súgóban
+- A felszerelt váltó neve mellett a játék számításából látható a pontos váltás ideje és a korai vagy késői váltás többletideje.
+- Chromium cups és landscape sikeres. Mindhárom váltó (80, 60, 40 ms), 350 ms hibás váltás, eltérő bolti kiválasztás és elfordítás után három szélességen 220 px magas nézetben ellenőrizve.
+- Következő lépés a futam végén az elvesztett váltási idő és a rajt előtti útmutató összekapcsolása. Fizikai iPhone-os próba szükséges.

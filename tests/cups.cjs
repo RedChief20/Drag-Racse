@@ -1057,6 +1057,18 @@ for(const [level,percent] of [[2,38],[3,55]]){
  assert((await p.innerText('#nitroHelp')).includes('+'+percent+'%, 3 s'))
  await p.keyboard.press('Escape')
 }
+// The help must use the installed gearbox even when the shop has another selection.
+for(const [gearbox,name,delay] of [[0,'Gyári 5 fokozat',80],[1,'Rövid áttétel',60],[2,'Versenyváltó',40]]){
+ await p.evaluate(level=>{
+  api.activeBuild().gearbox=level
+  document.querySelector('#gearbox').value=(level+1)%3
+ },gearbox)
+ await click('#openControls')
+ assert.equal(await p.innerText('#gearboxName'),name)
+ assert.equal(await p.innerText('#idealDelay'),delay+' ms')
+ assert.equal(await p.innerText('#missDelay'),'350 ms (+'+(350-delay)+' ms)')
+ await p.keyboard.press('Escape')
+}
 assert(!errors.length)
 }finally{await b.close()}
 })()

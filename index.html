@@ -64,6 +64,9 @@ button,select{touch-action:manipulation;min-height:44px}
 #controlsHelp .helpTop{position:sticky;top:-12px;background:#101b20;padding:4px 0;display:flex;align-items:center;justify-content:space-between;color:#88f2da}
 #controlsHelp button{padding:4px 10px;min-height:44px}
 #controlsHelp p{margin:7px 0}
+#shiftHelp{background:#192d34;padding:8px;border-left:3px solid #79edcf;font-size:13px;line-height:1.5}
+#shiftHelp strong{color:#79edcf}
+#shiftHelp span{white-space:nowrap}
 #controlsHelp b{color:#ffda80}
 #rotate,#race .pedals[hidden]{display:none}
 #race .pedals.waiting button:not(#gas){opacity:.55;pointer-events:none}
@@ -373,6 +376,10 @@ button,select{touch-action:manipulation;min-height:44px}
 <div class="helpTop"><strong id="controlsTitle">IRÁNYÍTÁS</strong><form method="dialog"><button autofocus>Bezárás</button></form></div>
 <p><b>Gáz · Szóköz</b> Rajt előtt tartsd a mutatót a zöld sávban (<span id="launchRange"></span>). Zöld lámpánál tartsd nyomva a gázt.</p>
 <p><b>Váltás · ↑</b> A gázt tartva másik ujjal koppints a váltóra a zöld sávban (<span id="shiftRange"></span>).</p>
+<div id="shiftHelp">
+<strong id="gearboxName"></strong><br>
+Pontos váltás <span id="idealDelay"></span> · Korai vagy késői váltás <span id="missDelay"></span>
+</div>
 <p><b>Fék · ↓</b> Engedd fel a gázt, majd tartsd nyomva a féket.</p>
 <p><b>Nitró · N</b> <span id="nitroHelp"></span></p>
 </dialog>
@@ -2364,7 +2371,12 @@ $('controlsHelp').addEventListener('scroll',event=>{
 function showControls(offset=0){
  $('launchRange').textContent=launchMin+'–'+launchMax+' RPM';
  $('shiftRange').textContent=shiftMin+'–'+shiftMax+' RPM';
- const boost=nitroPercent[activeBuild().nitroLevel];
+ const build=activeBuild();
+ const ideal=shiftDelayMs(build),miss=shiftDelayMs(build,true);
+ $('gearboxName').textContent=$('gearbox').options[build.gearbox||0].textContent.split('•')[0].trim();
+ $('idealDelay').textContent=ideal+' ms';
+ $('missDelay').textContent=miss+' ms (+'+(miss-ideal)+' ms)';
+ const boost=nitroPercent[build.nitroLevel];
  $('nitroHelp').textContent=boost?
   'Tartsd nyomva a gázzal együtt (+'+boost+'%, '+nitroDuration+' s). Váltáskor a fogyasztás szünetel.':
   'A tuningáruház Hajtás részében szerelhetsz fel nitrót. A gázzal együtt tartsd nyomva.';
