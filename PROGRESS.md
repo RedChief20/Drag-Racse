@@ -562,3 +562,8 @@ A hét szín mintával és állapotjelzéssel választható. Az arany keret az e
 - A kereskedésben az Erő és Külső gomb az adott kosár árát is mutatja. Közös fedezethiány esetén a fizetős kosarak külön jelzik, melyik fér bele az egyenlegbe.
 - Mind a tíz Chromium-teszt sikerült. A car-carts ellenőrizte a félretett és ingyenes tételeket, az árak elférését, a pontosan fedezett vásárlást és a másik kosár megmaradását.
 - Következő lépés a kereskedésben a megfizethető kosarak szűrése. Fizikai iPhone-os próba még szükséges.
+
+## Megfizethető kosarak
+- A kereskedés szűrője külön vizsgálja a két kosár árát. Csak a látható tételeket összesíti, a drágább kosár tartalma megmarad. Ha egyik sem fér bele, kiírja a legkisebb hiányzó összeget.
+- Mind a tíz Chromium-teszt sikerült a megszakadt feltöltés előtt. A car-carts ellenőrizte a keresést, a félretett kosarat, a pontos fedezetet, a vásárlás utáni frissítést és az ingyenes matricát nulla kreditnél.
+- Következő lépés a versenyválasztó díjazásának ellenőrzése mind a négy távon. Fizikai iPhone-os próba még szükséges.
