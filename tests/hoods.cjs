@@ -2,7 +2,7 @@ const {chromium}=require('playwright'),fs=require('fs'),assert=require('assert')
 (async()=>{
 let b=await chromium.launch({executablePath:process.env.CHROMIUM || '/usr/bin/chromium'});
 try{
-let p=await b.newPage({serviceWorkers:'block'}),errors=[];
+let p=await b.newPage({hasTouch:true,isMobile:true,serviceWorkers:'block'}),errors=[];
 await p.route('**/*',r=>!r.request().url().startsWith('http://127.')?r.abort():r.fulfill({path:'.'+new URL(r.request().url()).pathname}));p.setDefaultTimeout(5000)
 p.on('pageerror',e=>{errors.push(e);console.log(e.message)});
 await p.route('**/index.html',r=>r.fulfill({contentType:'text/html',body:fs.readFileSync('index.html','utf8').replace('render();resetRace();\nif(',`
@@ -49,6 +49,54 @@ if(`)}))
 await p.goto('http://127.0.0.1:8765/index.html')
 const url=await p.evaluate(()=>checkHoods())
 if(process.env.SHEET)fs.writeFileSync(process.env.SHEET,Buffer.from(url.split(',')[1],'base64'))
+await p.reload()
+await p.setViewportSize({width:568,height:220})
+const device=await p.context().newCDPSession(p)
+const shop=async()=>{
+ await p.tap('[data-tab=tune]')
+ await p.tap('#jumpStyle')
+}
+const hood=i=>p.locator('[data-hood="'+i+'"]')
+const preview=()=>p.locator('#fitCanvas').evaluate(el=>el.toDataURL())
+await shop()
+const stock=await preview()
+const images=new Set([stock])
+for(const [i,left,right] of [[1,47,0],[2,0,47],[1,47,47]]){
+ await device.send('Emulation.setSafeAreaInsetsOverride',{insets:{left,right,bottom:21}})
+ await hood(i).tap()
+ await p.waitForFunction(([l,r])=>{
+  const buttons=document.querySelectorAll('#hoodPicker button,#applyAppearance,#undoAppearance,#compareLook')
+  return buttons.length===6&&Array.from(buttons).every(el=>{
+   const b=el.getBoundingClientRect()
+   return b.top>=document.querySelector('#tune').getBoundingClientRect().top&&b.bottom<=innerHeight-21&&
+    b.width>=44&&b.height>=44&&b.left>=l&&b.right<=innerWidth-r&&el.scrollWidth<=el.clientWidth&&
+    el.contains(document.elementFromPoint(b.x+b.width/2,b.y+b.height/2))
+  })
+ },[left,right],{timeout:2000})
+ images.add(await preview())
+}
+assert.equal(images.size,3)
+await p.screenshot({path:'/tmp/hood151.png'})
+await p.tap('#compareLook')
+assert(await preview()===stock)
+await p.tap('#compareLook')
+await p.tap('#applyAppearance')
+assert.match(await p.innerText('#money'),/2200/)
+assert.match(await hood(2).innerText(),/200 ₡/)
+await hood(2).tap()
+const scoop=await preview()
+await p.tap('#applyAppearance')
+await p.reload()
+await shop()
+assert(await preview()===scoop)
+assert.match(await hood(2).innerText(),/Fent/)
+for(const level of [0,1,2]){
+ await hood(level).tap()
+ await p.tap('#applyAppearance')
+ assert.match(await hood(level).innerText(),/Fent/)
+ assert.match(await p.innerText('#money'),/2000/)
+ if(!level)assert(await preview()===stock)
+}
 assert(!errors.length)
 }finally{await b.close()}
 })()

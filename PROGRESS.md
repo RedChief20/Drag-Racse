@@ -511,3 +511,8 @@ A hét szín mintával és állapotjelzéssel választható. Az arany keret az e
 - Két sorban látszik mind a négy minta. Kiválasztáskor szükség esetén középre gördül a rács, kiemelt az ár és külön szöveg magyarázza a beszámítást.
 - Mind a hét Chromium-teszt sikeres. Az új kits teszt 568×220-as nézetben három margóbeállítással ellenőrzi az elérést, négy előnézetet, a fedezethiányt, a Street kit és Widebody vásárlását, újratöltést és díjmentes visszaváltást.
 - Következő lépés a motorháztetők összehasonlítása ugyanezen a kis kijelzőn. Fizikai iPhone-os próba még szükséges.
+
+## Motorháztetők kis fekvő nézetben
+- A három minta egy sorban látszik, kiemelt árral. A motorháztető és a spoiler választója is középre gördül, ha kiválasztáskor kilógna.
+- Mind a hét Chromium-teszt sikeres. 568×220-as nézetben három margóbeállítás mellett ellenőrizve az elérés és a három előnézet. A 300 ₡-es változat után a szellőzős további 200 ₡, újratöltés után is megmarad, a visszaszerelés ingyenes.
+- Következő lépés a fényezés színmintáinak és a megvett színek visszaállításának vizsgálata. Valódi iPhone-os próba továbbra is szükséges.
