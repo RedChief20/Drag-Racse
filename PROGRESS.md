@@ -542,3 +542,8 @@ A hét szín mintával és állapotjelzéssel választható. Az arany keret az e
 - Csak a kereskedés autógombjai kapnak kiválasztási eseménykezelőt, a garázs alkatrészlistája kimarad.
 - Mind a tíz Chromium-teszt sikerült. A kezdeti kétértelmű elemválasztás javítása után a cups és a car-carts újra lefutott. Ellenőrizve a kétirányú váltás, vásárlás, eladás, visszavásárlás és újratöltés.
 - Következő lépés a félretett kosarak jelzése a kereskedésben. Valódi iPhone-os próba még szükséges.
+
+## Tuningkosarak a kereskedésben
+- Az aktív és félretett kosarak tételszáma és teljes ára az autók kártyáján látszik. A díjmentes cseréket is megtalálja az új Tuningkosarak szűrő.
+- A car-carts teszt ellenőrzi az üres listát, a vegyes és ingyenes kosarat, a keresést, az eladást és az újratöltést. Mind a tíz Chromium-teszt sikerült. A paint és a kits párhuzamos betöltési időtúllépés után külön futott le sikeresen.
+- Következő lépés a tuningkosár közvetlen megnyitása a kereskedésből. Valódi iPhone-os ellenőrzés még szükséges.
