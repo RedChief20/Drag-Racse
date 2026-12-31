@@ -780,6 +780,7 @@ for(let i of [1,2,3]){
   assert.equal(rows['Szintlépés'],newLevel>level?newLevel+'. szint':undefined)
   if(final){
    assert.equal(await preview.count(),0)
+   assert(!await p.evaluate(i=>api.state.finalRematches?.[i],i))
    assert.equal(after-before,minimum+credits(rows['Ebből időbónusz']))
    assert.equal(credits(rows['Fődíj']),bonus)
    assert.equal(credits(rows['Összesen']),after-before)
@@ -1253,6 +1254,35 @@ assert(await p.locator('#payout dd.wideBalance').evaluate(el=>{
  return box.scrollWidth<=box.clientWidth&&el.scrollWidth<=el.clientWidth&&
   el.getBoundingClientRect().top>=el.previousElementSibling.getBoundingClientRect().bottom
 }))
+// Restore all three tied finals independently, then lose each rematch.
+await p.setViewportSize({width:568,height:320})
+await p.evaluate(()=>{api.state.cupRounds={1:2,2:2,3:3}})
+for(let i=1;i<=3;i++){
+ await mode(i)
+ await checkTie()
+}
+for(let i=1;i<=3;i++){
+ await p.reload()
+ const card=p.locator('#trophyShelf button').nth(i-1)
+ assert.match(await card.innerText(),/Döntő újrafutása/)
+ await card.click()
+ assert.equal(await p.innerText('#startRace'),'ÚJRAFUTÁS')
+ assert.match(await p.innerText('#raceTitle'),/^Újrafutás • Döntő/)
+ const before=await p.evaluate(()=>api.state)
+ const [distance,status,after]=await run(false)
+ assert.equal(distance,[402.336,804.672,1609.344][i-1])
+ assert.match(status,/Kiestél/)
+ assert.equal(after-before.money,180)
+ await checkBalance(after)
+ assert.equal((await payout())['Fődíj'],undefined)
+ const saved=await p.evaluate(()=>JSON.parse(localStorage.getItem('dragRacseV53')))
+ assert.deepStrictEqual(saved.trophies,before.trophies)
+ assert.equal(saved.cupRounds[i],0)
+ assert(!saved.finalRematches[i])
+ assert.equal(await p.innerText('#startRace'),'ÚJ TORNA')
+}
+await p.reload()
+assert.doesNotMatch(await p.innerText('#trophyShelf'),/Döntő újrafutása/)
 assert(!errors.length)
 }finally{await b.close()}
 })()

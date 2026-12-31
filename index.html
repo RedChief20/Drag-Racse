@@ -2020,6 +2020,9 @@ function round(i=mode){
  const n=state.cupRounds[i];
  return i&&Number.isInteger(n)&&n>=0&&n<cups[i].legs.length?n:0
 }
+function finalRematch(i=mode){
+ return !!i&&round(i)===cups[i].legs.length-1&&state.finalRematches?.[i]===true;
+}
 function selectMode(i){
  mode=i;
  resetRace()
@@ -2047,6 +2050,7 @@ function renderTrophies(){
   prize.textContent='Fődíj • '+fmt(cup.bonus);
   leg.className='leg';
   const final=completed===cup.legs.length-1;
+  if(finalRematch(i))action.textContent='Döntő újrafutása ›';
   const distance=$('distance').options[cup.legs[completed]].textContent.split(' •')[0];
   leg.textContent=(final?'Döntő':'Következő')+' • '+distance;
   const stages=document.createElement('span');
@@ -2417,7 +2421,7 @@ function raceMenu(locked=false,recordMessage='',previousStart='',tied=false){
  }
  if(!mode)return;
  const cup=cups[mode],r=round();
- $('raceTitle').textContent=(tied?'Újrafutás • ':finished?'Következő • ':'')+(r===cup.legs.length-1?'Döntő':(r+1)+'. forduló')+' • '+$('distance').selectedOptions[0].textContent.split(' •')[0];
+ $('raceTitle').textContent=(tied||finalRematch()?'Újrafutás • ':finished?'Következő • ':'')+(r===cup.legs.length-1?'Döntő':(r+1)+'. forduló')+' • '+$('distance').selectedOptions[0].textContent.split(' •')[0];
  const route=cup.legs.map((leg,i)=>{
   const label=['⅛','¼','½','1'][leg];
   return i<r?'✓'+label:i===r?'['+label+']':label
@@ -2443,6 +2447,7 @@ function settleCup(won){
  if(!mode)return {message:'',bonus:0};
  let bonus=0;
  const cup=cups[mode],next=round()+1;
+ if(state.finalRematches)delete state.finalRematches[mode];
  state.cupRounds[mode]=0;
  let message=' • Kiestél';
  if(won&&next===cup.legs.length){
@@ -2495,7 +2500,7 @@ function resetRace(){
  splits.length=0;greenAt=null;reactionMs=null;reaction='';
  finished=false;
  if(!mode)$('distance').value=freeDistance();
- raceMenu();$('startRace').textContent='RAJT INDÍTÁSA';
+ raceMenu();$('startRace').textContent=finalRematch()?'ÚJRAFUTÁS':'RAJT INDÍTÁSA';
  clearTimeout(timer);cancelAnimationFrame(frame);cancelAnimationFrame(raf);staging=false;shiftTime=0;$('split').textContent='Rajtnál a gázzal tartsd a zöld sávot!';running=false;finished=false;gas=false;braking=false;nitro=false;nitroRemaining=nitroDuration;updateNitroGauge();gear=1;speed=0;rpm=900;dist=0;aiDist=0;aiSpeed=0;elapsed=0;track=+$('distance').value||402.336;if(!mode)$('raceTitle').textContent='Párharc • '+$('distance').selectedOptions[0].textContent.split(' •')[0];$('speed').textContent='0 km/h';$('rpm').textContent='900';$('elapsed').textContent='0.00 s';updateRaceDistance();resetSplitMarks();$('raceStatus').textContent='Állj készen a rajtra!';$('startRace').disabled=false;['l1','l2','l3','l4'].forEach(id=>$(id).className='light');meter();drawTrack()}
 function startRace(){if(portrait.matches||!carOwned(activeModel().id))return;resetRace();raceMenu(true);const playerId=activeModel().id||0;const candidates=CARS.filter(c=>c.id!==playerId);rivalModel=candidates[Math.floor(Math.random()*candidates.length)]||CARS[1];aiPower=mode?cups[mode].pace+round()*.085:.78+Math.min(.42,rivalModel.hp/1000)+Math.random()*.08;$('raceStatus').textContent='Ellenfél: '+rivalModel.name+' • Felkészülés…';$('startRace').disabled=true;staging=true;
  referenceRev=bestLaunchRev();
@@ -2563,6 +2568,7 @@ function settleFinish({won,tied}){
  state.races++;
  if(tied){
   const final=mode&&round()===cups[mode].legs.length-1;
+  if(final)(state.finalRematches??={})[mode]=true;
   $('raceStatus').textContent=final?'HOLTVERSENY • A döntő újrafutható, a fődíj még elérhető.':
    mode?'HOLTVERSENY • A forduló újrajátszható':'HOLTVERSENY';
   $('startRace').textContent='ÚJRAFUTÁS'

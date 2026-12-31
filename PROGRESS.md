@@ -592,3 +592,8 @@ A hét szín mintával és állapotjelzéssel választható. Az arany keret az e
 - Holtverseny után a cím újrafutást jelez. A döntő üzenete pontosítja, hogy a fődíj még megszerezhető. A már lezárt futam ismételt elszámolását a játék figyelmen kívül hagyja.
 - A cups és landscape Chromium-tesztek sikerültek. Mindhárom döntőnél megmaradt a táv és a mentett forduló, holtversenyért nulla kredit járt, majd a győztes újrafutás után egyszer íródott jóvá a fődíj. Az ismételt elszámolási kísérlet nem módosította az állapotot.
 - Következő lépés az újratöltést követő döntő és a vesztes újrafutás tesztelése. Fizikai iPhone-os próba még szükséges.
+
+## Döntő folytatása újratöltés után
+- A mentés kupánként jelzi a holtversenyes döntőt. A garázs, a versenycím és a rajtgomb újratöltés után is újrafutást jelez. Győzelem vagy vereség után a jelzés törlődik.
+- A cups és landscape Chromium-tesztek sikerültek. Három egyszerre függő döntőt külön újratöltés után folytattunk. A vesztes újrafutások 180 kreditet adtak fődíj és trófea nélkül, az érintett kupa az első fordulóra állt vissza.
+- Következő lépés a félbeszakított döntő újrafutásának ellenőrzése háttérbe váltáskor. Fizikai iPhone-os próba még szükséges.
