@@ -15,6 +15,10 @@ await p.route('**/index.html',r=>r.fulfill({contentType:'text/html',body:fs.read
   nitroRemaining=left;updateNitroGauge(true);result.push(read())
  }
  resetRace();result.push(read())
+ for(const left of [1+1e-12,.099,.01,.005,.001]){
+  nitroRemaining=left;updateNitroGauge()
+  result.push([$('nitroLeft').textContent,$('nitro').disabled,$('nitro').getAttribute('aria-label')])
+ }
  b.nitroLevel=saved;resetRace()
  return result
 },launchSeconds,shiftBoost(level){
@@ -393,10 +397,13 @@ assert.deepEqual(tank.slice(0,5),[
  ['Nincs',true,true,'scaleX(0)','false','false'],
  ['3,0 s',false,false,'scaleX(1)','false','false'],
  ['1,5 s',false,false,'scaleX(0.5)','false','true'],
- ['0,8 s',false,false,'scaleX(0.25)','true','true'],
+ ['0,75 s',false,false,'scaleX(0.25)','true','true'],
  ['Üres',true,false,'scaleX(0)','false','false']
 ])
 assert.deepEqual(tank[5],tank[1])
+assert.deepEqual(tank.slice(6).map(row=>row[0]),['1,00 s','0,10 s','0,01 s','<0,01 s','<0,01 s'])
+assert(tank.slice(6).every(([,disabled,label])=>!disabled&&label.includes('kevés nitró')))
+assert.match(tank.at(-1)[2],/kevesebb mint egy századmásodperc/)
 await p.evaluate(()=>api.checkNitro())
 for(const [level,boost] of [[1,'+22%'],[2,'+38%'],[3,'+55%']]){
  assert.deepEqual(await p.evaluate(l=>api.repressBoost(l),level),{
@@ -405,7 +412,7 @@ for(const [level,boost] of [[1,'+22%'],[2,'+38%'],[3,'+55%']]){
  for(const release of [true,false]){
   const {seconds,...status}=await p.evaluate(([l,r])=>api.lastBoost(l,r),[level,release])
   assert.deepEqual(status,{title:release?'NITRO':'VÁLTÁS',left:release ? .005 : 0,gas:true,nitro:false,
-   disabled:!release,label:release?'0,1 s':'Üres'})
+   disabled:!release,label:release?'<0,01 s':'Üres'})
   const expected=.02+(release?0:.005*parseInt(boost)/100)
   assert(Math.abs(seconds-expected)<1e-9)
  }

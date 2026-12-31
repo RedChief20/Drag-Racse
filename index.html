@@ -319,6 +319,8 @@ button,select{touch-action:manipulation;min-height:44px}
  #powerShop #categories button{min-width:95px}
 }
 #nitro{font-variant-numeric:tabular-nums}
+#nitroLeft{white-space:nowrap}
+#nitro[data-low="true"] #nitroLeft{font-size:min(1em,2.6vw)}
 #nitroGauge{display:block;position:relative;width:85%;height:6px;margin:3px auto 0;background:#071b29;pointer-events:none}
 #nitroGauge::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(to right,transparent 0 calc(10% - 2px),#071b29 calc(10% - 2px) 10%)}
 #nitroFill{display:block;height:100%;background:#80edff;transform-origin:left}
@@ -2285,14 +2287,21 @@ function settleCup(won){
  $('startRace').textContent=round()?'KÖVETKEZŐ FUTAM':'ÚJ TORNA';
  return {message,bonus}
 }
+function nitroTimeLeft(left){
+ if(left<=0)return 'Üres';
+ if(left<.01-1e-9)return '<0,01 s';
+ const digits=left<=1+1e-9?2:1;
+ return left.toFixed(digits).replace('.',',')+' s'
+}
 function updateNitroGauge(flow=false){
  const button=$('nitro'),boost=nitroPercent[activeBuild().nitroLevel]||0,installed=boost>0;
  const left=installed?nitroRemaining:0;
- const label=!installed?'Nincs':left<=0?'Üres':(Math.ceil(left*10-1e-9)/10).toFixed(1).replace('.',',')+' s';
+ const low=left>0&&left<=1+1e-9;
+ const label=installed?nitroTimeLeft(left):'Nincs';
  if($('nitroLeft').textContent!==label)$('nitroLeft').textContent=label;
  $('nitroGauge').hidden=!installed;
  $('nitroFill').style.transform='scaleX('+left/nitroDuration+')';
- button.dataset.low=left>0&&left<=1;
+ button.dataset.low=low;
  const paused=running&&nitro&&gas&&shiftTime>0&&left>0;
  const active=flow&&left>0&&!paused;
  button.dataset.paused=paused;
@@ -2302,7 +2311,8 @@ function updateNitroGauge(flow=false){
  button.dataset.ready=waiting;
  const title=paused?'VÁLTÁS':waiting?'GÁZT!':active?'+'+boost+'%':'NITRO';
  const description=paused?'Nitró szünetel váltás közben':waiting?'Nitró, adj gázt':active?'Nitró, gyorsítás +'+boost+'%':'Nitró';
- const accessible=description+', '+label;
+ const spoken=label==='<0,01 s'?'kevesebb mint egy századmásodperc':label;
+ const accessible=description+(low?', kevés nitró, ':', ')+spoken;
  if(button.getAttribute('aria-label')!==accessible)button.setAttribute('aria-label',accessible);
  if($('nitroTitle').textContent!==title)$('nitroTitle').textContent=title;
  button.disabled=left<=0
