@@ -182,12 +182,12 @@ assert(await p.locator('#shiftHelp').evaluate(el=>el.clientWidth>0&&el.scrollWid
 assert.equal(await p.inputValue('#distance'),'402.336')
 assert(!await p.isVisible('#gas'))
 await p.locator('#controlsHelp').evaluate(el=>{el.scrollTop=el.scrollHeight})
-assert(await p.locator('#controlsHelp button').evaluate(el=>{
+assert(await p.locator('#controlsHelp form button').evaluate(el=>{
  const r=el.getBoundingClientRect()
  return document.elementFromPoint(r.left+10,r.top+10)===el
 }))
 assert(await p.locator('#controlsHelp').evaluate(el=>el.scrollWidth<=el.clientWidth))
-await p.tap('#controlsHelp button')
+await p.tap('#controlsHelp form button')
 await p.setViewportSize({width,height})
 assert(!await p.isVisible('#controlsHelp'))
 await p.tap('[data-tab=garage]')
@@ -263,7 +263,28 @@ const advice=await p.innerText('#shiftReport .shiftTip')
 await p.tap('#shiftReport button')
 assert.match(await p.innerText('#lastShiftHelp'),/270 ms/)
 assert((await p.innerText('#lastShiftHelp')).includes(advice))
-await p.tap('#controlsHelp button')
+const recapText=await p.innerText('#lastShiftHelp')
+await p.setViewportSize({width:568,height:220})
+const recapOffset=await p.locator('#controlsHelp').evaluate(async el=>{
+ el.scrollTop=el.scrollHeight
+ await new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(done)))
+ return el.scrollTop
+})
+assert(recapOffset>0)
+await p.setViewportSize({width:320,height:568})
+await p.waitForSelector('#controlsHelp',{state:'hidden'})
+await p.setViewportSize({width:568,height:220})
+await p.waitForSelector('#backToRecap')
+assert.equal(await p.locator('#controlsHelp').evaluate(el=>el.scrollTop),recapOffset)
+await p.tap('#backToRecap')
+assert.equal(await p.innerText('#lastShiftHelp'),recapText)
+assert(await p.locator('#lastShiftHelp').evaluate(el=>{
+ const r=el.getBoundingClientRect()
+ return el===document.activeElement&&r.top>=document.querySelector('.helpTop').getBoundingClientRect().bottom&&
+  r.bottom<=innerHeight&&el.scrollWidth<=el.clientWidth
+}))
+await p.screenshot({path:'/tmp/recap135.png'})
+await p.tap('#controlsHelp form button')
 assert(await p.locator('#shiftReport').evaluate(el=>el.open))
 const best=reaction.split(' • ')[1]
 assert.equal(await p.innerText('#slip strong'),'Legjobb reakció • '+best)
@@ -280,6 +301,7 @@ assert(!await p.isVisible('#nitroGauge'))
 await p.tap('#openControls')
 assert.match(await p.innerText('#nitroHelp'),/[+]22%, 3 s/)
 assert(!await p.isVisible('#lastShiftHelp'))
+assert(!await p.isVisible('#backToRecap'))
 await p.keyboard.press('Escape')
 await p.tap('#startRace')
 assert(!await p.isVisible('#openControls'))
@@ -336,7 +358,8 @@ assert(await p.locator('.finishChart').evaluate(c=>c.scrollWidth<=c.clientWidth&
 assert.equal(await p.innerText('#shiftReport'),'Nem volt váltás')
 await p.tap('#openControls')
 assert(!await p.isVisible('#lastShiftHelp'))
-await p.tap('#controlsHelp button')
+assert(!await p.isVisible('#backToRecap'))
+await p.tap('#controlsHelp form button')
 assert.equal(await p.innerText('#nitroReport'),'Nitró • 3,00 s használt • 0,00 s maradt')
 assert.match(await p.innerText('#sixtyReport'),/Rajt: 900 RPM/)
 await p.locator('#nitroReport').scrollIntoViewIfNeeded()

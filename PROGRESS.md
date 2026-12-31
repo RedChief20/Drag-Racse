@@ -430,3 +430,8 @@ A hét szín mintával és állapotjelzéssel választható. Az arany keret az e
 - Hibátlan váltások után is megnyitható az útmutató a jelentésből. A súgó mutatja a pontos, korai és késői váltások számát, hibánál pedig a legnagyobb eltéréshez tartozó fokozatot, fordulatot és váltási időt.
 - Chromium cups és landscape sikeres. Három hibás váltásnál 810 ms többlet és a 7300 RPM-es 3→4 váltás kiemelése ellenőrizve. A következő négy pontos váltás után az előző tipp eltűnt.
 - Következő lépés a részletes összegzés ellenőrzése kis fekvő nézetben képernyőfordítás után. Fizikai iPhone-os próba szükséges.
+
+## Visszatérés a futamértékeléshez
+- A súgó rögzített fejlécéből az Értékelés gombbal vissza lehet ugrani a váltási összegzéshez. A gomb csak értékelés esetén látható. Alacsony kijelzőn tömörebb az összegzés.
+- Chromium cups és landscape sikeres. 568×220 képernyőn elfordítás után a görgetési hely, változatlan szöveg, fókusz, a teljes értékelés láthatósága és a vízszintes túlcsordulás ellenőrizve.
+- Következő lépés a rajt fordulatszámának és reakcióidejének összekapcsolása a futam utáni vezetéstechnikai tanácsokkal. Fizikai iPhone-os próba szükséges.

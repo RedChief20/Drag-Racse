@@ -75,6 +75,10 @@ button,select{touch-action:manipulation;min-height:44px}
 #payout .highlight{color:#ffda80}
 #shiftReport{color:#ffda80;margin:4px 0}
 #shiftReport button{width:100%;min-height:44px;margin-top:5px;color:#79edcf;background:#192d34;font:bold 13px monospace}
+#backToRecap{color:#ffda80;font:bold 13px monospace}
+@media (max-height:280px){
+ #controlsHelp #lastShiftHelp{font-size:13px;line-height:1.25;padding:5px;margin:3px 0}
+}
 #lastShiftHelp{border-left:3px solid #ffda80;background:#273033;padding:8px;color:#fff3d5}
 #shiftReport summary{cursor:pointer;padding:6px 3px;background:#202d34}
 #shiftReport li{padding:3px 0;border-bottom:1px solid #35474c;font-variant-numeric:tabular-nums}
@@ -375,8 +379,8 @@ button,select{touch-action:manipulation;min-height:44px}
 <div class="footer">DRAG RACSE 6.3 • PIXEL DRAG PROJECT • MOBILE WEB</div>
 </main>
 <dialog id="controlsHelp" aria-labelledby="controlsTitle">
-<div class="helpTop"><strong id="controlsTitle">IRÁNYÍTÁS</strong><form method="dialog"><button autofocus>Bezárás</button></form></div>
-<p id="lastShiftHelp" hidden></p>
+<div class="helpTop"><strong id="controlsTitle">IRÁNYÍTÁS</strong><button id="backToRecap" type="button" aria-controls="lastShiftHelp" hidden>↑ Értékelés</button><form method="dialog"><button autofocus>Bezárás</button></form></div>
+<p id="lastShiftHelp" tabindex="-1" hidden></p>
 <p><b>Gáz · Szóköz</b> Rajt előtt tartsd a mutatót a zöld sávban (<span id="launchRange"></span>). Zöld lámpánál tartsd nyomva a gázt.</p>
 <p><b>Váltás · ↑</b> A gázt tartva másik ujjal koppints a váltóra a zöld sávban (<span id="shiftRange"></span>).</p>
 <div id="shiftHelp">
@@ -2374,6 +2378,11 @@ $('distance').addEventListener('change',()=>{
 });
 // Portrait layout can reset scrollTop before the orientation event fires.
 let helpScroll=0;
+$('backToRecap').onclick=()=>{
+ $('controlsHelp').scrollTop=0;
+ helpScroll=0;
+ $('lastShiftHelp').focus({preventScroll:true})
+};
 $('controlsHelp').addEventListener('scroll',event=>{
  if(!portrait.matches&&event.target.open)helpScroll=event.target.scrollTop
 });
@@ -2381,6 +2390,7 @@ function showControls(offset=0){
  const recap=$('lastShiftHelp');
  const report=$('shiftReport');
  recap.hidden=!finished||!shifts.length||!report;
+ $('backToRecap').hidden=recap.hidden;
  recap.textContent='';
  if(!recap.hidden){
   const tip=report.querySelector('.shiftTip');
