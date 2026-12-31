@@ -536,3 +536,9 @@ A hét szín mintával és állapotjelzéssel választható. Az arany keret az e
 - A garázsban végzett azonnali matrica- és futóműcsere megtartja mindkét kosarat. Az eredeti kosár visszaállítása is tiszteletben tartja az új beállítást.
 - Mind a kilenc Chromium-teszt sikerült. A cups két kerethez igazított kosárral ellenőrzi a cseréket, a vásárlást, a visszaállítást, az egyenleget és az újratöltést.
 - Következő lépés az autóváltás tesztelése függőben lévő kosarakkal. Valódi iPhone-on még szükséges a próba.
+
+## Autóváltás és kosarak
+- Az aktuális játékmeneten belül autónként megmarad a két kosár és a kerethez igazítás visszavonása. Eladáskor az eladott autó kosara törlődik. A mentésbe nem kerülnek ki nem fizetett tételek.
+- Csak a kereskedés autógombjai kapnak kiválasztási eseménykezelőt, a garázs alkatrészlistája kimarad.
+- Mind a tíz Chromium-teszt sikerült. A kezdeti kétértelmű elemválasztás javítása után a cups és a car-carts újra lefutott. Ellenőrizve a kétirányú váltás, vásárlás, eladás, visszavásárlás és újratöltés.
+- Következő lépés a félretett kosarak jelzése a kereskedésben. Valódi iPhone-os próba még szükséges.

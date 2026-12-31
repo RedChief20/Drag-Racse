@@ -1379,6 +1379,27 @@ function budgetPlan(changes,charges,shortfall){
 }
 // Keep undo available across redraws of the same preview, outside the saved build.
 const planUndo={};
+// Only inactive cars have a snapshot. Unpaid parts never enter the save.
+const parkedCarts=new Map();
+function selectGarageCar(id,{sold=false,purchased=false}={}){
+ const current=activeModel().id;
+ if(sold)parkedCarts.delete(current);
+ else if(carOwned(current)){
+  if(current===id){if(purchased)save();return;}
+  parkedCarts.set(current,{Tune:quote('Tune').next,Appearance:quote('Appearance').next,undo:{...planUndo}});
+ }
+ for(const group of Object.keys(groups))delete planUndo[group];
+ state.activeCarId=state.active=id===0?'civic':String(id);
+ save();
+ const carts=parkedCarts.get(id);
+ if(!carts)return;
+ parkedCarts.delete(id);
+ Object.assign(planUndo,carts.undo);
+ for(const group of Object.keys(groups)){
+  for(const key of groups[group])partField(key).value=carts[group][key];
+  previewParts(group);
+ }
+}
 function updateCart(group,b,next,price,charges){
  const previous=planUndo[group];
  if(previous&&(previous.car!==activeModel().id||groups[group].some(key=>previous.draft[key]!==next[key])))delete planUndo[group];
@@ -1828,7 +1849,7 @@ for(const [group,keys] of Object.entries(groups)){
 $('jumpStyle').onclick=()=>$('styleShop').scrollIntoView({block:'start'});
 $('jumpPower').onclick=()=>{$('tune').scrollTop=0};
 function show(tab){if(tab!=='race'&&(staging||running))resetRace();document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('active',s.id===tab));if(tab==='race'){drawTrack();window.scrollTo(0,0)}if(tab==='tune')previewParts('Appearance');if(tab==='dealer')renderCatalog()};document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>show(b.dataset.tab)));$('goRace').onclick=()=>show('race');
-$('sellCar').onclick=()=>{const c=activeModel();if(!carOwned(c.id))return;const value=Math.round((c.price||3500)*.62);if(!confirm('Eladod a(z) '+c.name+' modellt '+fmt(value)+' összegért?'))return;state.money+=value;state.ownedCars=state.ownedCars.filter(x=>x!==String(c.id));if(c.id===0){state.hasCivic=false;state.ownedCars=state.ownedCars.filter(x=>x!=='civic')}const nextOwned=state.ownedCars[0]||(state.hasCivic?'civic':null);state.activeCarId=nextOwned||'civic';state.active=state.activeCarId;save();renderCatalog()};$('buyCivic').onclick=()=>{if(state.hasCivic||state.money<3500)return;state.money-=3500;state.hasCivic=true;state.active='civic';state.activeCarId='civic';if(!state.ownedCars.includes('civic'))state.ownedCars.push('civic');save();$('dealerMessage').textContent='A Hikari E4 újra a garázsodban van!'};
+$('sellCar').onclick=()=>{const c=activeModel();if(!carOwned(c.id))return;const value=Math.round((c.price||3500)*.62);if(!confirm('Eladod a(z) '+c.name+' modellt '+fmt(value)+' összegért?'))return;state.money+=value;state.ownedCars=state.ownedCars.filter(x=>x!==String(c.id));if(c.id===0){state.hasCivic=false;state.ownedCars=state.ownedCars.filter(x=>x!=='civic')}const nextOwned=state.ownedCars[0]||(state.hasCivic?'civic':null);selectGarageCar(Number(nextOwned)||0,{sold:true});renderCatalog()};$('buyCivic').onclick=()=>{if(state.hasCivic||state.money<3500)return;state.money-=3500;state.hasCivic=true;if(!state.ownedCars.includes('civic'))state.ownedCars.push('civic');selectGarageCar(0,{purchased:true});$('dealerMessage').textContent='A Hikari E4 újra a garázsodban van!'};
 let staging=false,timer,frame,launchFactor=1,shiftTime=0;
 const shifts=[],shiftMin=5900,shiftMax=6800;
 let shiftFeedbackUntil=0;
@@ -2682,7 +2703,7 @@ window.addEventListener('keydown',e=>{
  else if(running&&e.code==='ArrowDown')brakeInput.press('key')
 });
 window.addEventListener('keyup',e=>{if(e.code==='KeyN')nitroInput.release('key');if(e.code==='Space')throttleInput.release('key');if(e.code==='ArrowDown')brakeInput.release('key')});
-$('resetSave').onclick=()=>{if(!confirm('Biztosan törlöd a helyi mentést és új karaktert kezdesz?'))return;state={...defaults,activeCarId:'civic',ownedCars:['civic'],carBuilds:{},bestTimes:{},cupRounds:{},trophies:{}};
+$('resetSave').onclick=()=>{if(!confirm('Biztosan törlöd a helyi mentést és új karaktert kezdesz?'))return;parkedCarts.clear();state={...defaults,activeCarId:'civic',ownedCars:['civic'],carBuilds:{},bestTimes:{},cupRounds:{},trophies:{}};
  mode=0;save();resetRace()};window.addEventListener('resize',()=>{drawGarage();drawTrack();drawTune()});
 function factoryPaint(c){
  if(art61[c.id])return art61[c.id].paint;
@@ -2714,8 +2735,8 @@ function renderCatalog(){nearDealer.disconnect();const q=($('carSearch').value||
    const thumb=document.createElement('canvas');thumb.width=360;thumb.height=132;
    thumb.getContext('2d').drawImage(cx.canvas,0,0);thumbnails.set(c.id,thumb)
   }
- }}});document.querySelectorAll('[data-car]').forEach(b=>b.onclick=()=>{const id=+b.dataset.car,c=CARS[id];if(carOwned(id)){state.activeCarId=String(id);if(id===0)state.hasCivic=true;state.active=id===0?'civic':String(id);save();render();$('dealerMessage').textContent=c.name+' kiválasztva a garázsban.'}else if(state.money>=c.price){state.money-=c.price;if(!state.ownedCars.includes(String(id)))state.ownedCars.push(String(id));if(id!==0&&!state.carBuilds[String(id)])buildFor(String(id)).paint=factoryPaint(c);
- state.activeCarId=String(id);if(id===0)state.hasCivic=true;state.active=String(id);save();render();$('dealerMessage').textContent=c.name+' megvásárolva és a garázsba került.'}else{$('dealerMessage').textContent='Nincs elég kredit ehhez az autóhoz.'}renderCatalog()})} $('carSearch').addEventListener('input',renderCatalog);$('carFilter').addEventListener('change',renderCatalog);
+ }}});document.querySelectorAll('#dealer button[data-car]').forEach(b=>b.onclick=()=>{const id=+b.dataset.car,c=CARS[id];if(carOwned(id)){selectGarageCar(id);$('dealerMessage').textContent=c.name+' kiválasztva a garázsban.'}else if(state.money>=c.price){state.money-=c.price;if(!state.ownedCars.includes(String(id)))state.ownedCars.push(String(id));if(id!==0&&!state.carBuilds[String(id)])buildFor(String(id)).paint=factoryPaint(c);
+ if(id===0)state.hasCivic=true;selectGarageCar(id,{purchased:true});$('dealerMessage').textContent=c.name+' megvásárolva és a garázsba került.'}else{$('dealerMessage').textContent='Nincs elég kredit ehhez az autóhoz.'}renderCatalog()})} $('carSearch').addEventListener('input',renderCatalog);$('carFilter').addEventListener('change',renderCatalog);
 const portrait=matchMedia('(orientation:portrait) and (pointer:coarse),(orientation:portrait) and (max-width:600px)');
 // Hiding the landscape UI can clear focus before the orientation event.
 let cartFocus=null;
