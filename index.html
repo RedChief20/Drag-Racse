@@ -343,6 +343,21 @@ button,select{touch-action:manipulation;min-height:44px}
  #cart:has(.combinedCost) #cartTotal{line-height:18px}
  #cartTotal{position:sticky;top:-5px;z-index:1}
  #powerShop #categories button{min-width:95px}
+ @media(max-height:350px){
+  #powerSummary{
+   max-height:calc(100dvh - 62px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+   grid-template-rows:minmax(16px,1fr) max-content max-content;
+   gap:2px;padding:3px
+  }
+  #tunePower{overflow:auto;gap:1px;scrollbar-width:thin;font-size:12px;line-height:13px;grid-auto-rows:max-content}
+  #powerSummary .order{gap:2px}
+  #powerSummary .order button{min-height:44px}
+  #noteTune{font-size:11px;padding:1px}
+  @media(max-height:240px){
+   #powerShop #powerSummary #cart{max-height:48px;padding-block:1px}
+   #powerShop #cartTotal{position:static}
+  }
+ }
 }
 #nitro{font-variant-numeric:tabular-nums}
 #nitroLeft{white-space:nowrap}
@@ -394,7 +409,7 @@ button,select{touch-action:manipulation;min-height:44px}
 <div class="field"><label>Vezérműtengely</label><select id="camshaft"><option value="0">Gyári • ingyen</option><option value="1">Street cam • 700 ₡</option><option value="2">Sport cam • 1 500 ₡</option><option value="3">Race cam • 2 600 ₡</option></select></div>
 <div class="field"><label>Intercooler</label><select id="intercooler"><option value="0">Nincs / gyári • ingyen</option><option value="1">Kis intercooler • 350 ₡</option><option value="2">Front mount • 900 ₡</option><option value="3">Verseny intercooler • 1 600 ₡</option></select></div>
 <div class="field"><label>Üzemanyagrendszer</label><select id="fuelSystem"><option value="0">Gyári • ingyen</option><option value="1">Nagyobb pumpa • 400 ₡</option><option value="2">Nagy injektorok • 950 ₡</option><option value="3">Verseny üzemanyag-rendszer • 1 700 ₡</option></select></div>
-<div class="field"><label>Kuplung</label><select id="clutch"><option value="0">Gyári • ingyen</option><option value="1">Erősített • 500 ₡</option><option value="2">Kerámia • 1 100 ₡</option><option value="3">Verseny kuplung • 1 900 ₡</option></select></div></div></div><aside id="powerSummary" aria-label="Motortuning összesítése"><strong id="tunePower" aria-live="polite"></strong><div id="cart" class="parts-cart" aria-live="polite"></div><div class="order"><output id="noteTune" aria-live="polite"></output><button id="undoTune">VISSZAÁLLÍTÁS</button><button class="primary" id="applyTune">FEJLESZTÉS MEGVÉTELE</button></div></aside></div><div class="notice">ALKATRÉSZBOLT • 12 külön fejlesztési ág. Az alkatrészek autónként mentődnek, és a teljesítményre vagy a rajttapadásra is hatnak.</div><p class="muted">Az árlistán az alapárakat látod. Minden alkatrésznél csak a korábban elért legdrágább szint feletti különbözetet fizeted. Az olcsóbb szintek visszaszerelése ingyenes.</p>
+<div class="field"><label>Kuplung</label><select id="clutch"><option value="0">Gyári • ingyen</option><option value="1">Erősített • 500 ₡</option><option value="2">Kerámia • 1 100 ₡</option><option value="3">Verseny kuplung • 1 900 ₡</option></select></div></div></div><aside id="powerSummary" aria-label="Motortuning összesítése"><strong tabindex="0" id="tunePower" aria-live="polite"></strong><div id="cart" class="parts-cart" aria-live="polite"></div><div class="order"><output id="noteTune" aria-live="polite"></output><button id="undoTune">VISSZAÁLLÍTÁS</button><button class="primary" id="applyTune">FEJLESZTÉS MEGVÉTELE</button></div></aside></div><div class="notice">ALKATRÉSZBOLT • 12 külön fejlesztési ág. Az alkatrészek autónként mentődnek, és a teljesítményre vagy a rajttapadásra is hatnak.</div><p class="muted">Az árlistán az alapárakat látod. Minden alkatrésznél csak a korábban elért legdrágább szint feletti különbözetet fizeted. Az olcsóbb szintek visszaszerelése ingyenes.</p>
 <div id="styleShop"><div style="min-width:0"><button id="jumpPower" type="button" style="float:right">Motor ↑</button><div class="eyebrow" style="margin-top:20px">KÜLSŐ ÁTALAKÍTÁS</div><div class="carname">Karosszéria és felnik</div>
 <div class="grid2" style="margin-top:10px">
 <div class="field"><label for="bodykit">Karosszériacsomag</label><select id="bodykit"><option value="0">Gyári / OEM</option><option value="1">Street kit • 900 ₡</option><option value="2">Widebody • 1 800 ₡</option><option value="3">Drag spec • 2 600 ₡</option></select><div id="kitPicker" role="group" aria-label="Karosszériacsomagok"></div></div>

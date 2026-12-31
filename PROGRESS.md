@@ -480,3 +480,8 @@ A hét szín mintával és állapotjelzéssel választható. Az arany keret az e
 - Fekvő nézetben a súgó és az autóelőnézet a biztonságos területen belül marad. Az előnézet lapozó- és bezárógombjai görgetéskor is láthatók, legalább 44 px magasak.
 - Chromium cups és landscape sikeres. CDP-szimuláció 47 px bal, jobb és kétoldali margóval, 21 px alsó sávval. Ellenőrizve a négy versenygomb, a váltásjelzés, az előnézet lapozása és a súgó.
 - Következő lépés a tuningkosár és a vásárlás ellenőrzése ugyanezekkel a margókkal. Valódi iPhone-os próba szükséges.
+
+## Motortuning vásárlása alacsony kijelzőn
+- 568×250-es nézetben a gomb 25 px-rel túlnyúlt a használható területen. A műszaki összesítő görgethető, a vásárlás és visszaállítás gombjai legalább 44 px magasak. 240 px magasságig a végösszeg együtt görgethető a tételekkel.
+- Chromium cups és landscape sikeres. 568×220 és 568×250 képernyőn 47 px bal, jobb és kétoldali margó, 21 px alsó sáv mellett ellenőrizve a gombok elérése. Nitróvásárlás és verseny sikeres.
+- Következő lépés a külső tuning kosarának hasonló ellenőrzése. Valódi iPhone-os próba még szükséges.
