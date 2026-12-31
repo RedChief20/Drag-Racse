@@ -547,3 +547,8 @@ A hét szín mintával és állapotjelzéssel választható. Az arany keret az e
 - Az aktív és félretett kosarak tételszáma és teljes ára az autók kártyáján látszik. A díjmentes cseréket is megtalálja az új Tuningkosarak szűrő.
 - A car-carts teszt ellenőrzi az üres listát, a vegyes és ingyenes kosarat, a keresést, az eladást és az újratöltést. Mind a tíz Chromium-teszt sikerült. A paint és a kits párhuzamos betöltési időtúllépés után külön futott le sikeresen.
 - Következő lépés a tuningkosár közvetlen megnyitása a kereskedésből. Valódi iPhone-os ellenőrzés még szükséges.
+
+## Kosár megnyitása a kereskedésből
+- A kosárgomb kiválasztja az autót és a tuningbolt megfelelő kosarához görget. Vegyes kosárnál a teljesítmény az első. Az üres kosárlista és a sikertelen keresés külön üzenetet kapott.
+- Mind a tíz Chromium-teszt sikeres. A car-carts 568 × 220 méreten ellenőrzi az aktív és félretett kosarakat, a fókuszt, a láthatóságot, az egyenleget és a keresés megőrzését.
+- Következő lépés a két kosár közötti gyors váltás vegyes rendelésnél. Valódi iPhone-on még szükséges a próba.
