@@ -509,6 +509,18 @@ assert.match(await p.getAttribute('#recordNeedle','title'),/900 RPM/)
 await p.waitForSelector('#l4.go')
 assert(!await p.isVisible('#recordNeedle'))
 assert(!(await p.innerText('#split')).includes('Rekord:'))
+await p.evaluate(()=>localStorage.setItem('dragRacseV53',JSON.stringify({cupRounds:{1:2,2:2,3:3}})))
+await p.reload()
+for(const [width,height] of [[568,320],[667,375],[844,390]]){
+ await p.setViewportSize({width,height})
+ await p.tap('[data-tab=race]')
+ for(let i=2;i<=4;i++){
+  await p.tap('#modes button:nth-child('+i+')')
+  assert(await p.isVisible('#cupInfo .finalPrize'))
+  assert(await p.locator('#raceOptions').evaluate(el=>el.scrollHeight<=el.clientHeight&&el.scrollWidth<=el.clientWidth))
+  assert(await p.locator('#startRace').evaluate(el=>el.getBoundingClientRect().bottom<=innerHeight))
+ }
+}
 assert(!errors.length)
 }finally{await b.close()}
 })()

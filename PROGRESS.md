@@ -582,3 +582,8 @@ A hét szín mintával és állapotjelzéssel választható. Az arany keret az e
 - Rajt előtt pontosabb bónuszleírás látható. Az irányítási súgó a kerekítést és a 20,5 mp-es győzelem díját is bemutatja. A hosszú egyenleg külön sorba kerül.
 - A cups és landscape Chromium-teszt sikerült. 568 × 220 méreten a 12 számjegyű egyenleg elfért és egyezett a mentéssel. A rajtgomb 568 × 320, 667 × 375 és 844 × 390 méreten görgetés nélkül látszott.
 - Következő lépés a tornadöntők fődíjának előzetes kijelzése a rajtnál. Fizikai iPhone-os próba még szükséges.
+
+## Tornadöntők előnézete
+- A döntő előtt a fődíj mellett megjelenik a futamdíjjal együtt járó minimális győzelmi összeg. Korábban a még szükséges győzelmek száma látszik.
+- A cups és landscape Chromium-teszt sikerült. Mindhárom kupánál egyezik a minimum és az időbónusz összege a jóváírással. A három döntő három fekvő méreten is elfér a rajtgombbal együtt.
+- Következő lépés a döntőbeli holtverseny és az újrafutás díjazásának külön tesztje. Valódi iPhone-os próba még szükséges.

@@ -752,6 +752,15 @@ for(let i of [1,2,3]){
  await mode(i)
  for(let j=0;j<(i===3?4:3);j++){
   await checkShelf(i,j)
+  const remaining=routes[i-1].length-j
+  const preview=p.locator('#cupInfo .finalPrize')
+  const minimum=[1850,3050,5150][i-1]
+  if(remaining===1){
+   assert.equal(credits(await preview.innerText()),minimum)
+  }else{
+   assert.equal(await preview.count(),0)
+   assert((await p.innerText('#cupInfo')).includes('Még '+remaining+' győzelem'))
+  }
   const [before,level]=await p.evaluate(()=>[api.state.money,Number(document.getElementById('careerLevel').textContent)])
   const [,status,after]=await run(true)
   const rows=await payout(),final=j===routes[i-1].length-1
@@ -763,6 +772,8 @@ for(let i of [1,2,3]){
   const newLevel=Number(await p.textContent('#careerLevel'))
   assert.equal(rows['Szintlépés'],newLevel>level?newLevel+'. szint':undefined)
   if(final){
+   assert.equal(await preview.count(),0)
+   assert.equal(after-before,minimum+credits(rows['Ebből időbónusz']))
    assert.equal(credits(rows['Fődíj']),bonus)
    assert.equal(credits(rows['Összesen']),after-before)
    assert(status.includes('KUPAGYŐZELEM'))

@@ -60,6 +60,7 @@ button,select{touch-action:manipulation;min-height:44px}
 .shelf{display:flex;gap:4px;margin-top:8px;flex-wrap:wrap}
 .shelf button{font-size:11px;padding:8px 3px;min-width:90px}
 .shelf small{display:block;color:#78e1cc;margin-top:5px}
+#cupInfo .finalPrize{color:#88f2da;font-weight:bold}
 #stock [hidden],#cupInfo[hidden]{display:none}
 </style><style>
 #startActions{display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:5px}
@@ -2421,7 +2422,17 @@ function raceMenu(locked=false,recordMessage='',previousStart=''){
   const label=['⅛','¼','½','1'][leg];
   return i<r?'✓'+label:i===r?'['+label+']':label
  });
- $('cupInfo').textContent=route.join(' → ')+' mi • Fődíj '+fmt(cup.bonus)+' • Kupák '+(state.trophies[mode]||0)+' • Vereségnél újrakezded.'
+ const info=$('cupInfo'),remaining=cup.legs.length-r;
+ info.textContent=route.join(' → ')+' mi • Fődíj '+fmt(cup.bonus)+' • ';
+ if(remaining===1){
+  const prize=document.createElement('strong');
+  prize.className='finalPrize';
+  prize.textContent='Győzelemért min. '+fmt(prizeRules.win+cup.bonus);
+  info.append(prize);
+ }else{
+  info.append('Még '+remaining+' győzelem a kupáig');
+ }
+ info.append(' • Kupák '+(state.trophies[mode]||0)+' • Vereségnél kiesel.')
 }
 cups.forEach((cup,i)=>{
  const btn=document.createElement('button');btn.textContent=cup.name;
