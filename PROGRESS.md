@@ -450,3 +450,8 @@ A hét szín mintával és állapotjelzéssel választható. Az arany keret az e
 - A futamjelentés és a súgó százalékos értékelést és használati tanácsot mutat. A felhasznált és a maradék idő ugyanabból a századmásodpercre kerekített értékből számolódik.
 - Chromium cups és landscape sikeres. Ellenőrizve a 0%, 50%, 99,7%, 100%, a kerekítés, a súgó egyezése, a túlcsordulás és a visszaállítás.
 - Következő lépés az első nitróhasználat idejének kijelzése a jelentésben. Fizikai iPhone-os próba még szükséges.
+
+## Az első nitróhasználat
+- A jelentés és a súgó mutatja az első tényleges fogyasztás futamidejét és fokozatát. A mérés figyelembe veszi a váltási szünetet és a célvonalat.
+- Chromium cups és landscape sikeres. Ellenőrizve a rajtkori 0 ms, váltás után 1,020 s második fokozatban, ismételt használat, cél előtti megszakítás, új futam és a fekvő nézet.
+- Következő lépés a nitró kifogyási idejének jelzése. Valódi iPhone-os próba szükséges.

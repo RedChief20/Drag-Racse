@@ -1498,6 +1498,12 @@ function launchSeconds(end,powered,factor,build){
  return powered+overlap*(factor+clutchBonus(build)-1)
 }
 // A shift occupies the start of the frame. Only count powered time before the finish.
+let firstNitro=null;
+function recordNitro(before,shiftAtStart,dt){
+ if(firstNitro===null&&before>nitroRemaining){
+  firstNitro={ms:Math.round((elapsed-dt+shiftAtStart)*1000),gear};
+ }
+}
 function tankAtFinish(before,after,shiftAtStart,finishDt){
  return Math.max(after,before-Math.max(0,finishDt-shiftAtStart))
 }
@@ -2189,10 +2195,13 @@ function raceMenu(locked=false,recordMessage='',previousStart=''){
    const tip=document.createElement('aside');
    tip.id='nitroAdvice';
    const percent=Number((100*used/total).toFixed(1)).toString().replace('.',',');
-   tip.textContent='Nitró • '+percent+'% • '+(used===0?
+   tip.textContent='Nitró • '+percent+'% • '+(used===0&&!firstNitro?
     'Rajtnál a gázzal együtt nyomd meg a nitrót.':left===0?
     'A teljes töltetet felhasználtad.':
     'Tartsd tovább nyomva a nitrót a gázzal együtt. Váltáskor nem fogy.');
+   if(firstNitro){
+    tip.append(' • Első nitró '+(firstNitro.ms/1000).toFixed(3).replace('.',',')+' s • '+firstNitro.gear+'. fokozat')
+   }
    $('slip').append(report,tip)
   }
   if(bestReaction()!==null){
@@ -2294,6 +2303,7 @@ function updateNitroGauge(flow=false){
  button.disabled=left<=0
 }
 function resetRace(){
+ firstNitro=null;
  releasePedals();
  $('recordNeedle').hidden=true;
  launchRev=null;referenceRev=null;launchFactor=1;
@@ -2383,8 +2393,8 @@ function loop(now){if(!running)return;
 const previousSpeed=speed,previousAISpeed=aiSpeed;
 let dt=Math.max(0,Math.min(.04,(now-last)/1000));last=now;elapsed+=dt;const power=Math.max(.65,hp()/160),grip=gripFactor(activeBuild());let accel=gas&&gear>0?(7.5+gear*1.1)*power*grip*Math.max(.22,1-Math.max(0,rpm-6800)/1700):0;const tankBefore=nitroRemaining,shiftAtStart=shiftTime;speed+=accel*accelerationSeconds(elapsed,dt,launchFactor,activeBuild());if(!gas)speed-=speed*.22*dt;if(braking)speed-=42*dt;const max=[0,78,132,188,238,285][gear]||285;speed=Math.max(0,Math.min(max,speed));let target=gear===0?900:900+speed*[0,3.25,2.15,1.58,1.22,.98][gear]*25;rpm+=(target-rpm)*Math.min(1,dt*5);rpm=Math.min(7800,rpm);meter();const prev=dist,prevAI=aiDist;dist+=speed/3.6*dt;const aiTarget= Math.min(245, 112*aiPower*(1+activeBuild().ecu*.035+activeBuild().turbo*.055));aiSpeed+=(aiTarget-aiSpeed)*Math.min(1,dt*1.7);aiDist+=aiSpeed/3.6*dt;
 const crossed=dist>=track||aiDist>=track;
+const finish=crossed?finishFrame(track,prev,dist,prevAI,aiDist):null;
 if(crossed){
- const finish=finishFrame(track,prev,dist,prevAI,aiDist);
  elapsed-=dt*(1-finish.fraction);
  dt*=finish.fraction;
  nitroRemaining=tankAtFinish(tankBefore,nitroRemaining,shiftAtStart,dt);
@@ -2392,9 +2402,10 @@ if(crossed){
  aiDist=finish.rivalDistance;
  speed=previousSpeed+(speed-previousSpeed)*finish.fraction;
  aiSpeed=previousAISpeed+(aiSpeed-previousAISpeed)*finish.fraction;
- recordSplits(prev,dt);
- settleFinish(finish)
-}else recordSplits(prev,dt);
+}
+recordNitro(tankBefore,shiftAtStart,dt);
+recordSplits(prev,dt);
+if(crossed)settleFinish(finish);
 $('speed').textContent=Math.round(speed)+' km/h';$('rpm').textContent=Math.round(rpm);updateNitroGauge(tankBefore>nitroRemaining);$('elapsed').textContent=elapsed.toFixed(2)+' s';updateRaceDistance();drawTrack();if(running)raf=requestAnimationFrame(loop)}
 $('distance').addEventListener('change',()=>{
  if(mode||running||staging)return;

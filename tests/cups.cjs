@@ -118,6 +118,24 @@ await p.route('**/index.html',r=>r.fulfill({contentType:'text/html',body:fs.read
  const result=accelerationSeconds(1.21,.04,1.32,{nitroLevel:3})
  if(Math.abs(result-(.02*1.32+.01+.01*1.32*.55))>1e-9)throw Error('Partial boost')
  resetRace()
+},nitroTiming(){
+ const build=activeBuild(),saved=build.nitroLevel
+ build.nitroLevel=1
+ resetRace()
+ gear=2;elapsed=1.04
+ nitroRemaining=tankAtFinish(3,2.98,.02,.01)
+ recordNitro(3,.02,.01)
+ if(firstNitro!==null)throw Error('Nitro after finish')
+ nitroRemaining=2.98;recordNitro(3,.02,.04)
+ gear=3;elapsed=2;nitroRemaining=2.94;recordNitro(2.98,0,.04)
+ finished=true;raceMenu()
+ const text=$('nitroAdvice').textContent
+ resetRace()
+ if(firstNitro!==null)throw Error('Stale nitro timing')
+ elapsed=.04;nitroRemaining=2.96;recordNitro(3,0,.04)
+ if(firstNitro.ms!==0)throw Error('Nitro at launch')
+ build.nitroLevel=saved;resetRace()
+ return text
 },nitroTips(){
  const build=activeBuild(),saved=build.nitroLevel
  build.nitroLevel=1
@@ -434,7 +452,9 @@ assert(times60[4][2].includes('Eltérés: -500 RPM'))
 assert.match(times60[2][2],/0.100 s javulás/)
 assert.match(times60[3][2],/Rekordbeállítás/)
 assert.match(times60[4][2],/\+0.200 s/)
+assert.match(await p.evaluate(()=>api.nitroTiming()),/Első nitró 1,020 s • 2. fokozat/)
 const usage=await p.evaluate(()=>api.nitroTips())
+assert.doesNotMatch(usage[0],/Első nitró/)
 assert.match(usage[0],/ 0% .*Rajtnál/)
 assert.match(usage[1],/ 50% .*Váltáskor nem fogy/)
 assert.match(usage[2],/99,7%/)
