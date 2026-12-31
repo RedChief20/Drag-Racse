@@ -557,3 +557,8 @@ A hét szín mintával és állapotjelzéssel választható. Az arany keret az e
 - A kereskedésben az Erő és Külső gombok külön mutatják a nem üres kosarak tételszámát és a megfelelő kosarat nyitják meg. A közös ár mellett megjelenik a hiányzó kredit is.
 - Mind a tíz Chromium-teszt sikeres. A car-carts 568 × 220 méreten vizsgálja a gombméretet, a két célpontot, a bolton belüli váltást, az egyenleget és a 600 kredites hiány kijelzését.
 - Következő lépés a kosarankénti részösszegek megjelenítése vegyes rendelésnél. Valódi iPhone-os ellenőrzés még szükséges.
+
+## Kosarankénti árak
+- A kereskedésben az Erő és Külső gomb az adott kosár árát is mutatja. Közös fedezethiány esetén a fizetős kosarak külön jelzik, melyik fér bele az egyenlegbe.
+- Mind a tíz Chromium-teszt sikerült. A car-carts ellenőrizte a félretett és ingyenes tételeket, az árak elférését, a pontosan fedezett vásárlást és a másik kosár megmaradását.
+- Következő lépés a kereskedésben a megfizethető kosarak szűrése. Fizikai iPhone-os próba még szükséges.

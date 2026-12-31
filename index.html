@@ -18,6 +18,8 @@ body{background:#121719;color:#e8f0ed;font-family:'Roboto Mono',monospace;image-
 .wrap{max-width:980px}.wallet,.panel,.spec,.track,.catalog-card,.carcard{border-radius:2px;box-shadow:none;background:#20282b;border:2px solid #465257}
 .wallet{background:#182326}.wallet b{color:#ffd35b}.tabs{gap:4px}.tab{border-radius:0;border:2px solid #4b585b;background:#242c30;font-family:'Roboto Mono',monospace;font-size:11px;letter-spacing:1px}.tab.active{background:#176e68;border-color:#65e8d8;color:#fff;box-shadow:inset 0 -4px #0a3938}
 button{border-radius:2px;border:2px solid #657579;background:#333d42;box-shadow:0 3px 0 #090e10;font-family:'Roboto Mono',monospace;letter-spacing:.2px}.primary{background:#177d75;border:2px solid #62dfd0}.good{background:#176b4d;border:2px solid #5ce4a0}.danger{background:#8c3138;border:2px solid #ed7279}.panel{background:#20282b;padding:12px}.eyebrow{color:#5ce0d1;font-weight:700;letter-spacing:1px}.carname{font-family:'Roboto Mono',monospace;font-size:17px;color:#f0f2e9}.chip{border-radius:0;background:#174541;color:#8ef0e3;border:1px solid #397f78}.art{border:2px solid #56676a;border-radius:0;background:#151d20;image-rendering:pixelated}.spec{background:#151d20;border:1px solid #4b5a5e;border-radius:0}.spec strong{font-family:'Roboto Mono',monospace;color:#f7d96c}.spec span{font-family:'Roboto Mono',monospace}.notice{border-radius:0;background:#1a3030;border:1px solid #397f78;color:#b5eee7}.field label{font-family:'Roboto Mono',monospace;color:#70cfc4}.catalog-card{border-radius:0;background:#182124}
+.cartLinks .subtotal{display:block;margin-top:3px;color:#a7ffeb}
+.cartLinks .overBudget{color:#ffb297}
 .cartBadge .cartLinks{display:flex;gap:4px;margin-top:5px}
 .catalog-card .cartLinks button{min-height:44px;min-width:0;flex:1;padding:4px 1px;color:#fff;background:#235154;overflow-wrap:anywhere}
 .cartBadge .missingCredit{display:block;color:#ffb297;margin-top:4px}
@@ -1388,6 +1390,7 @@ const parkedCarts=new Map();
 function cartSnapshot(){
  const tune=quote('Tune'),style=quote('Appearance');
  return {Tune:tune.next,Appearance:style.next,undo:{...planUndo},
+  tunePrice:tune.price,stylePrice:style.price,
   tuneCount:tune.count,styleCount:style.count,count:tune.count+style.count,price:tune.price+style.price};
 }
 function selectGarageCar(id,{sold=false,purchased=false}={}){
@@ -2750,12 +2753,19 @@ $('catalog').addEventListener('click',event=>{
  target.scrollIntoView({block:'center'});
 });
 function catalogCart(car,cart){
- const link=(target,label,count)=>count?
-  `<button type="button" data-cart-car="${car.id}" aria-controls="${target}" aria-label="${car.name} · ${label} · ${count} tétel">${label} (${count})</button>`:'';
  const missing=cart.price-state.money;
+ const link=(target,label,count,price)=>{
+  if(!count)return '';
+  const cost=price?fmt(price):'Ingyenes';
+  const over=price>state.money;
+  const status=missing>0&&price?(over?'Kevés kredit':'Belefér'):'';
+  return `<button type="button" data-cart-car="${car.id}" aria-controls="${target}"
+   aria-label="${car.name} · ${label} · ${count} tétel · ${cost}${status?' · '+status:''}">
+   ${label} (${count})<span class="subtotal${over?' overBudget':''}">${cost}${status?'<br>'+status:''}</span></button>`;
+ };
  return `<div class="cartBadge">Kosár · ${cart.count} tétel · ${cart.price?fmt(cart.price):'Ingyenes'}
   ${missing>0?`<span class="missingCredit">Hiányzik ${fmt(missing)}</span>`:''}
-  <div class="cartLinks">${link('cart','Erő',cart.tuneCount)}${link('appearanceCart','Külső',cart.styleCount)}</div></div>`;
+  <div class="cartLinks">${link('cart','Erő',cart.tuneCount,cart.tunePrice)}${link('appearanceCart','Külső',cart.styleCount,cart.stylePrice)}</div></div>`;
 }
 function renderCatalog(){
  nearDealer.disconnect();
