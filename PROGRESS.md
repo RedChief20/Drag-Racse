@@ -577,3 +577,8 @@ A hét szín mintával és állapotjelzéssel választható. Az arany keret az e
 - Az eredménylap a fődíjjal együtt jóváírt új egyenleget mutatja. Győzelemnél a nulla kredites időbónusz is látható. A díjszabás változatlan.
 - A cups és a landscape Chromium-teszt sikerült. A kijelzett és mentett egyenleg egyezett a négy táv győzelmeinél, vereségnél, holtversenynél és a tornákon. Hét időértékkel ellenőriztük a kerekítést és a 22 mp-es határt.
 - Következő lépés a rajt előtti időbónusz magyarázatának pontosítása és a kis kijelzős eredménylap ellenőrzése hosszú egyenlegekkel. Valódi iPhone-os próba még szükséges.
+
+## Időbónusz és hosszú egyenleg
+- Rajt előtt pontosabb bónuszleírás látható. Az irányítási súgó a kerekítést és a 20,5 mp-es győzelem díját is bemutatja. A hosszú egyenleg külön sorba kerül.
+- A cups és landscape Chromium-teszt sikerült. 568 × 220 méreten a 12 számjegyű egyenleg elfért és egyezett a mentéssel. A rajtgomb 568 × 320, 667 × 375 és 844 × 390 méreten görgetés nélkül látszott.
+- Következő lépés a tornadöntők fődíjának előzetes kijelzése a rajtnál. Fizikai iPhone-os próba még szükséges.

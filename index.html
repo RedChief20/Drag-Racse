@@ -78,6 +78,8 @@ button,select{touch-action:manipulation;min-height:44px}
 #race .pedals.waiting button:not(#gas){opacity:.55;pointer-events:none}
 #payout{display:grid;grid-template-columns:1fr auto;gap:2px 6px;border-top:1px solid #47615e;padding-top:4px;margin:5px 0 0;color:#d3e4e2}
 #payout dd{margin:0;text-align:right}
+#payout .wideBalance{grid-column:1/-1;overflow-wrap:anywhere}
+#payout dt.wideBalance{border-top:1px solid #47615e;padding-top:3px}
 #payout .highlight{color:#ffda80}
 #shiftReport{color:#ffda80;margin:4px 0}
 #shiftReport button{width:100%;min-height:44px;margin-top:5px;color:#79edcf;background:#192d34;font:bold 13px monospace}
@@ -470,6 +472,7 @@ button,select{touch-action:manipulation;min-height:44px}
 Pontos váltás <span id="idealDelay"></span> · Korai vagy késői váltás <span id="missDelay"></span>
 </div>
 <p><b>Fék · ↓</b> Engedd fel a gázt, majd tartsd nyomva a féket.</p>
+<p><b>Időbónusz</b> <span id="timePrizeHelp"></span></p>
 <p id="lastNitroHelp" hidden></p>
 <p><b>Nitró · N</b> <span id="nitroHelp"></span></p>
 </dialog>
@@ -2394,7 +2397,7 @@ function raceMenu(locked=false,recordMessage='',previousStart=''){
  const preview=$('prizePreview');
  preview.hidden=locked||finished||mode!==0;
  preview.textContent=`Győzelem ${fmt(prizeRules.win)} · Vereség ${fmt(prizeRules.loss)} · Döntetlen 0 ₡`+
-  ` · Győzelem ${prizeRules.seconds} mp alatt +${fmt(prizeRules.rate)}/mp`;
+  ` · Győztesként ${prizeRules.seconds} mp alatt minden megtakarított mp +${fmt(prizeRules.rate)}`;
  $('cupInfo').hidden=!mode;
  if(mode)$('distance').selectedIndex=cups[mode].legs[round()];
  const target=$('targetTime');
@@ -2523,7 +2526,13 @@ function showPayout(reward,bonus,previousPoints){
   row('Fődíj',fmt(bonus));
   row('Összesen',fmt(reward+bonus),true)
  }
- row('Új egyenleg',fmt(state.money),true);
+ const balance=fmt(state.money);
+ row('Új egyenleg',balance,true);
+ if(balance.length>11){
+  const amount=list.lastElementChild;
+  amount.classList.add('wideBalance');
+  amount.previousElementSibling.classList.add('wideBalance');
+ }
  const points=careerPoints(),level=careerLevel(points);
  row('Hírnév','+'+(points-previousPoints));
  if(level>careerLevel(previousPoints))row('Szintlépés',level+'. szint',true);
@@ -2595,6 +2604,8 @@ $('controlsHelp').addEventListener('scroll',event=>{
  if(!portrait.matches&&event.target.open)helpScroll=event.target.scrollTop
 });
 function showControls(offset=0){
+ const example=prizeRules.seconds-1.5;
+ $('timePrizeHelp').textContent=`Ha nyersz, a ${prizeRules.seconds} másodpercnél gyorsabb időért másodpercenként ${fmt(prizeRules.rate)} jár. A tört másodpercek is számítanak, a bónuszt egész kreditre kerekítjük. ${example.toLocaleString('hu-HU')} mp esetén a ${fmt(timePrize(example))} bónusszal együtt ${fmt(prizeRules.win+timePrize(example))} a futamdíj.`;
  const recap=$('lastShiftHelp');
  const report=$('shiftReport');
  recap.hidden=!finished||!shifts.length||!report;

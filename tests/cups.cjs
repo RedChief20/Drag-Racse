@@ -1215,11 +1215,22 @@ for(const [gearbox,name,delay] of [[0,'Gyári 5 fokozat',80],[1,'Rövid áttéte
   document.querySelector('#gearbox').value=(level+1)%3
  },gearbox)
  await click('#openControls')
+ assert.match(await p.innerText('#timePrizeHelp'),/20,5 mp.*33 ₡.*683 ₡/)
  assert.equal(await p.innerText('#gearboxName'),name)
  assert.equal(await p.innerText('#idealDelay'),delay+' ms')
  assert.equal(await p.innerText('#missDelay'),'350 ms (+'+(350-delay)+' ms)')
  await p.keyboard.press('Escape')
 }
+await p.setViewportSize({width:568,height:220})
+await mode(0)
+await p.evaluate(()=>{api.state.money=987654321012})
+const largeRun=await run(true)
+await checkBalance(largeRun[2])
+assert(await p.locator('#payout dd.wideBalance').evaluate(el=>{
+ const box=el.closest('#payout')
+ return box.scrollWidth<=box.clientWidth&&el.scrollWidth<=el.clientWidth&&
+  el.getBoundingClientRect().top>=el.previousElementSibling.getBoundingClientRect().bottom
+}))
 assert(!errors.length)
 }finally{await b.close()}
 })()
