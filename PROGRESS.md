@@ -521,3 +521,8 @@ A hét szín mintával és állapotjelzéssel választható. Az arany keret az e
 - A hét színminta 568×220-as nézetben két sorban elfér. A kiválasztott szín neve és ára vagy állapota külön sorba került. A paletta és az alkatrészminták közös görgetési logikát használnak.
 - Mind a nyolc Chromium-teszt sikeres. Az új paint teszt három margóbeállítással ellenőrzi a gombok elérését, a hét különböző előnézetet, a visszavonást, az összehasonlítást, a 250 ₡-es vásárlást, az újratöltést és a díjmentes színcserét.
 - Következő lépés a futóműállások előnézetének és mentésének ellenőrzése kis kijelzőn. Fizikai iPhone-os próba még szükséges.
+
+## Futóműállások összehasonlítása
+- A tuningáruházban a Gyári, Sport és Ültetett állás azonos kivágású kerékjárati előnézettel, közvetlenül választható. A minták és a legördülő lista együtt frissülnek.
+- Mind a kilenc Chromium-teszt sikeres. Az új stance teszt 568×220-as nézetben három margóbeállítással ellenőrzi az elérést, az eltérő mintákat, az összehasonlítást, a visszavonást és a díjmentes felszerelés és gyári visszaállítás mentését.
+- Következő lépés a futóműminták ellenőrzése eltérő karosszériákon, felnikkel és fényezéssel. Fizikai iPhone-os próba még szükséges.

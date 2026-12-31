@@ -294,18 +294,18 @@ button,select{touch-action:manipulation;min-height:44px}
 #palette button[aria-pressed=true]{border-color:#ffda80;color:#ffda80}
 #palette button[data-owned=true]:not([aria-pressed=true]){color:#76e7d6}
 </style><style>
-:is(#rimPicker,#spoilerPicker,#decalPicker,#hoodPicker,#kitPicker){display:grid;grid-template-columns:repeat(auto-fit,minmax(78px,1fr));gap:5px;margin-top:6px}
-:is(#rimPicker,#spoilerPicker,#decalPicker,#hoodPicker,#kitPicker) button{display:grid;justify-items:center;gap:3px;padding:5px 2px;background:#132328;color:#d1deda;border:2px solid #3d5357;font:bold 11px monospace}
-:is(#rimPicker,#spoilerPicker,#decalPicker,#hoodPicker,#kitPicker) canvas{width:48px;height:48px}
-:is(#rimPicker,#spoilerPicker,#decalPicker,#hoodPicker,#kitPicker) small{font-size:11px;color:#76e7d6}
+:is(#rimPicker,#spoilerPicker,#decalPicker,#hoodPicker,#kitPicker,#stancePicker){display:grid;grid-template-columns:repeat(auto-fit,minmax(78px,1fr));gap:5px;margin-top:6px}
+:is(#rimPicker,#spoilerPicker,#decalPicker,#hoodPicker,#kitPicker,#stancePicker) button{display:grid;justify-items:center;gap:3px;padding:5px 2px;background:#132328;color:#d1deda;border:2px solid #3d5357;font:bold 11px monospace}
+:is(#rimPicker,#spoilerPicker,#decalPicker,#hoodPicker,#kitPicker,#stancePicker) canvas{width:48px;height:48px}
+:is(#rimPicker,#spoilerPicker,#decalPicker,#hoodPicker,#kitPicker,#stancePicker) small{font-size:11px;color:#76e7d6}
 #kitPicker{grid-template-columns:repeat(auto-fit,minmax(min(100%,116px),1fr))}
 #kitPicker canvas{width:100%;max-width:190px;height:auto}
 #kitPicker button{min-width:0;grid-template-columns:minmax(0,1fr)}
-:is(#spoilerPicker,#hoodPicker){grid-template-columns:repeat(3,minmax(0,1fr))}
-:is(#spoilerPicker,#hoodPicker) button{min-width:0;overflow-wrap:anywhere}
-:is(#spoilerPicker,#hoodPicker) canvas{max-width:100%;height:auto;aspect-ratio:1}
-:is(#rimPicker,#spoilerPicker,#decalPicker,#hoodPicker,#kitPicker) button[aria-pressed=true]{border-color:#ffda80;background:#223535;color:#fff}
-:is(#rimPicker,#spoilerPicker,#decalPicker,#hoodPicker,#kitPicker) button[aria-pressed=true] small{color:#ffda80}
+:is(#spoilerPicker,#hoodPicker,#stancePicker){grid-template-columns:repeat(3,minmax(0,1fr))}
+:is(#spoilerPicker,#hoodPicker,#stancePicker) button{min-width:0;overflow-wrap:anywhere}
+:is(#spoilerPicker,#hoodPicker,#stancePicker) canvas{max-width:100%;height:auto;aspect-ratio:1}
+:is(#rimPicker,#spoilerPicker,#decalPicker,#hoodPicker,#kitPicker,#stancePicker) button[aria-pressed=true]{border-color:#ffda80;background:#223535;color:#fff}
+:is(#rimPicker,#spoilerPicker,#decalPicker,#hoodPicker,#kitPicker,#stancePicker) button[aria-pressed=true] small{color:#ffda80}
 #jumpStyle{float:right;margin-left:5px}
 #styleShop{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
 #styleShop .order{align-self:start}
@@ -446,7 +446,7 @@ button,select{touch-action:manipulation;min-height:44px}
 <div class="field"><label for="rimStyle">Felni stílus</label><small id="rimHint">Drágább felninél csak az árkülönbséget fizeted.</small><select id="rimStyle" aria-describedby="rimHint"><option value="0">Gyári</option><option value="1">Turbina / multi-spoke • 350 ₡</option><option value="2">Deep dish • 550 ₡</option><option value="3">Drag wheelie • 750 ₡</option></select><div id="rimPicker" role="group" aria-label="Felniminták"></div></div>
 <div class="field"><label for="spoilerLevel">Hátsó spoiler</label><small id="spoilerHint">Az új spoiler a gyári helyére kerül.</small><select id="spoilerLevel" aria-describedby="spoilerHint"><option value="0">Gyári</option><option value="1">Ducktail • 400 ₡</option><option value="2">GT szárny • 700 ₡</option></select><div id="spoilerPicker" role="group" aria-label="Spoilerminták"></div></div>
 <div class="field"><label for="fitDecal">Matrica</label><small id="decalHint">A csere és az eltávolítás ingyenes.</small><select id="fitDecal" aria-describedby="decalHint"></select><div id="decalPicker" role="group" aria-label="Matricaminták"></div></div>
-<div class="field"><label for="fitStance">Futómű</label><select id="fitStance"></select></div>
+<div class="field"><label for="fitStance">Futómű</label><select id="fitStance"></select><div id="stancePicker" role="group" aria-label="Futóműállások"></div></div>
 <div class="field"><label for="hoodStyle">Motorháztető</label><small id="hoodHint">A gyári motorháztetőt ingyen visszaszerelheted.</small><select id="hoodStyle" aria-describedby="hoodHint"><option value="0">Gyári</option><option value="1">Power bulge • 300 ₡</option><option value="2">Szellőző / scoop • 500 ₡</option></select><div id="hoodPicker" role="group" aria-label="Motorháztetők"></div></div><div class="field"><label for="paint">Fényezés</label><select id="paint"><option value="#8d55d9">RP-25P lila</option><option value="#e9e9e9">Gyöngyház fehér</option><option value="#c52f3b">Verseny piros</option><option value="#15191e">Fekete metál</option><option value="#246a9e">Kék metál</option><option value="#c6a84b">Arany</option><option value="#4c8b62">Zöld</option></select><div id="palette" role="group" aria-label="Fényezési minták"><span id="paintChoice" aria-live="polite"></span></div></div>
 </div><div class="row" style="margin-top:12px"><span class="muted">Az arany keret az előnézetet jelzi. A gyári és a saját színeidre ingyen válthatsz vissza.</span><div class="parts-cart" id="appearanceCart" aria-live="polite"></div></div></div><div class="order"><canvas class="art" id="fitCanvas" width="420" height="155" aria-label="Külső előnézete"></canvas><button type="button" id="compareLook" hidden>Jelenlegi autó mutatása</button><output id="noteAppearance" aria-live="polite"></output><button id="undoAppearance">VISSZAÁLLÍTÁS</button><button class="primary" id="applyAppearance">KÜLSŐ ELEMEK MEGVÉTELE</button></div></div>
 </div></section>
@@ -1518,7 +1518,7 @@ function partButtons(key,type){
  return button
  })
 }
-const pickers={bodykit:partButtons('bodykit','kit'),hoodStyle:partButtons('hoodStyle','hood'),decal:partButtons('decal','decal'),rimStyle:partButtons('rimStyle','rim'),spoilerLevel:partButtons('spoilerLevel','spoiler')};
+const pickers={stance:partButtons('stance','stance'),bodykit:partButtons('bodykit','kit'),hoodStyle:partButtons('hoodStyle','hood'),decal:partButtons('decal','decal'),rimStyle:partButtons('rimStyle','rim'),spoilerLevel:partButtons('spoilerLevel','spoiler')};
 function partCredit(build,key,list){
  return Math.max(build.paid?.[key]||0,list[build[key]]||0)
 }
@@ -1706,6 +1706,9 @@ function previewParts(group){
   drawKitSamples(owned?draft:null);
   drawPartSamples('hoodStyle',owned?draft:null,-218,0,1);
   drawPartSamples('rimStyle',owned?draft:null,...wheelView(activeModel(),draft));
+  // Keep the same wheel arch framing when comparing ride heights.
+  const [x,y,scale]=wheelView(activeModel(),{...draft,stance:0});
+  drawPartSamples('stance',owned?draft:null,x,y+12,scale);
   drawPartSamples('spoilerLevel',owned?draft:null,5,5,.76);
   drawPartSamples('decal',owned?draft:null,...doorView(activeModel()));
   drawFit(owned?draft:null)
