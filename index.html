@@ -110,7 +110,8 @@ button,select{touch-action:manipulation;min-height:44px}
 #sixtyReport{white-space:pre-line;display:block;color:#ffda80}
 #launchReport{display:block;overflow-wrap:anywhere;color:#ffcf80}
 #launchReport[data-quality="ready"]{color:#79edcf}
-#nitroReport{display:block;color:#8de8ff;font-variant-numeric:tabular-nums}
+#nitroReport{display:block}
+#nitroReport,#lastNitroHelp{color:#8de8ff;font-variant-numeric:tabular-nums}
 #slip .finishChart{margin:4px 0;padding:4px 0;border-block:1px solid #35474c;font: bold 11px/1.3 monospace;color:#e6edef}
 .finishChart figcaption{text-align:right;color:#ffda80}
 #slip .finishChart label{display:grid;grid-template-columns:8ch minmax(0,1fr);align-items:center;color:#75efce;margin:0}
@@ -390,6 +391,7 @@ button,select{touch-action:manipulation;min-height:44px}
 Pontos váltás <span id="idealDelay"></span> · Korai vagy késői váltás <span id="missDelay"></span>
 </div>
 <p><b>Fék · ↓</b> Engedd fel a gázt, majd tartsd nyomva a féket.</p>
+<p id="lastNitroHelp" hidden></p>
 <p><b>Nitró · N</b> <span id="nitroHelp"></span></p>
 </dialog>
 <dialog id="viewer" aria-labelledby="modelName"><div class="eyebrow" id="modelIndex"></div><div class="carname" id="modelName"></div><canvas width="720" height="264" id="preview-large"></canvas><div id="modelStats"></div><div class="row"><button id="prevModel" aria-label="Előző modell">◀</button><button id="closeModel">BEZÁRÁS</button><button id="nextModel" aria-label="Következő modell">▶</button></div></dialog>
@@ -2179,9 +2181,19 @@ function raceMenu(locked=false,recordMessage='',previousStart=''){
   if(activeBuild().nitroLevel){
    const report=document.createElement('output');
    report.id='nitroReport';
-   const seconds=value=>value.toFixed(2).replace('.',',')+' s';
-   report.textContent='Nitró • '+seconds(nitroDuration-nitroRemaining)+' használt • '+seconds(nitroRemaining)+' maradt';
-   $('slip').append(report)
+   const total=nitroDuration*100;
+   const left=Math.round(nitroRemaining*100);
+   const used=total-left;
+   const seconds=ticks=>(ticks/100).toFixed(2).replace('.',',')+' s';
+   report.textContent='Nitró • '+seconds(used)+' használt • '+seconds(left)+' maradt';
+   const tip=document.createElement('aside');
+   tip.id='nitroAdvice';
+   const percent=Number((100*used/total).toFixed(1)).toString().replace('.',',');
+   tip.textContent='Nitró • '+percent+'% • '+(used===0?
+    'Rajtnál a gázzal együtt nyomd meg a nitrót.':left===0?
+    'A teljes töltetet felhasználtad.':
+    'Tartsd tovább nyomva a nitrót a gázzal együtt. Váltáskor nem fogy.');
+   $('slip').append(report,tip)
   }
   if(bestReaction()!==null){
    const record=document.createElement('strong');
@@ -2434,6 +2446,9 @@ function showControls(offset=0){
  $('idealDelay').textContent=ideal+' ms';
  $('missDelay').textContent=miss+' ms (+'+(miss-ideal)+' ms)';
  const boost=nitroPercent[build.nitroLevel];
+ const lastNitro=$('lastNitroHelp');
+ lastNitro.textContent=finished?$('nitroAdvice')?.textContent||'':'';
+ lastNitro.hidden=!lastNitro.textContent;
  $('nitroHelp').textContent=boost?
   'Tartsd nyomva a gázzal együtt (+'+boost+'%, '+nitroDuration+' s). Váltáskor a fogyasztás szünetel.':
   'A tuningáruház Hajtás részében szerelhetsz fel nitrót. A gázzal együtt tartsd nyomva.';

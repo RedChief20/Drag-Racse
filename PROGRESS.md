@@ -445,3 +445,8 @@ A hét szín mintával és állapotjelzéssel választható. Az arany keret az e
 - Külön blokk mutatja a rajtfordulatot, a reakciót és a futamjelentés tanácsát. Váltás nélküli futam után az Értékelés gomb a rajthoz ugrik.
 - Chromium cups és landscape sikeres. Ellenőrizve a szövegegyezés, az 568×220-as nézet elfordítás után, a vízszintes túlcsordulás, a fókusz és az értékelés elrejtése újratöltés után.
 - Következő lépés a nitró kihasználtságának értékelése a futamjelentésben. Fizikai iPhone-os próba még szükséges.
+
+## Nitróhasználat értékelése
+- A futamjelentés és a súgó százalékos értékelést és használati tanácsot mutat. A felhasznált és a maradék idő ugyanabból a századmásodpercre kerekített értékből számolódik.
+- Chromium cups és landscape sikeres. Ellenőrizve a 0%, 50%, 99,7%, 100%, a kerekítés, a súgó egyezése, a túlcsordulás és a visszaállítás.
+- Következő lépés az első nitróhasználat idejének kijelzése a jelentésben. Fizikai iPhone-os próba még szükséges.
