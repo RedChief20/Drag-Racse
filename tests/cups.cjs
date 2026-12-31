@@ -1050,6 +1050,13 @@ assert.equal(await p.inputValue('#paint'),'#c52f3b')
 await p.reload()
 assert.equal(await p.evaluate(()=>api.state.money),350)
 assert.equal(await p.evaluate(()=>api.activeBuild().bodykit),1)
+await click('[data-tab=race]')
+for(const [level,percent] of [[2,38],[3,55]]){
+ await p.evaluate(level=>{api.activeBuild().nitroLevel=level},level)
+ await click('#openControls')
+ assert((await p.innerText('#nitroHelp')).includes('+'+percent+'%, 3 s'))
+ await p.keyboard.press('Escape')
+}
 assert(!errors.length)
 }finally{await b.close()}
 })()

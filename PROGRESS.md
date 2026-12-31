@@ -410,3 +410,8 @@ A hét szín mintával és állapotjelzéssel választható. Az arany keret az e
 - A rajt melletti kérdőjel megnyitja az érintéses és billentyűzetes útmutatót. A nitró erejét és időtartamát az autó alapján mutatja, felszerelés nélkül a Hajtás részhez irányít. A pedálok billentyűparancsait a képernyőolvasó is elérheti.
 - Chromium cups és landscape sikeres. A kis nézetben rejtett bezárógomb javítása után három fekvő méreten ellenőrizve a nyitás és bezárás, nitróval a +22% és 3 s, Escape és a súgógomb elrejtése rajtkor.
 - Következő lépés az útmutató ellenőrzése elfordításkor és erősebb nitróval. Fizikai iPhone-os próba szükséges.
+
+## Súgó visszaállítása fordítás után
+- Fekvő nézetbe visszatérve újra megnyílik az előzőleg nyitott útmutató a korábbi görgetési helyen. A Bezárás gomb görgetéskor is elérhető. A rajt és a váltás fordulatszámai a játék beállításaiból érkeznek.
+- Chromium cups és landscape sikeres. A +38% és +55% nitró, a két fordulatszám-tartomány, három szélességen 220 px magas nézetben a visszagörgetés, a megmaradt táv és a bezárás ellenőrizve.
+- Következő lépés a rajt előtti súgó kiegészítése a felszerelt váltó pontos váltási idejével. Fizikai iPhone-os próba szükséges.
